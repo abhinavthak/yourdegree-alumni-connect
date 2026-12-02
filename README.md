@@ -6,5 +6,8 @@ Live: https://abhinavthak.github.io/yourdegree-alumni-connect/
 
 - First call is 25% off; after that each alum's own price applies.
 - Saved alumni and bookings are kept in the browser (localStorage). Use the menu → **Reset demo** to start over.
-- All alumni, universities, reviews and numbers are sample data. Portraits other than the design's own are placeholders.
+- All alumni, universities, reviews and numbers are sample data. Akshita's photo comes from the design; other portraits are free Unsplash photos used as placeholders. They are not the people named.
+
+### Photo credits (Unsplash License)
+Kamal Dharma Teja Dasari · Gabriel Ogulu · Abhishek Rai · Fotos · Ratul Puri · Pargat Dhillon · Gabriel Arancibia · Skytech Aviation · DICSON · Sairaj Gandhe
 - Single static `index.html`, no build step.
