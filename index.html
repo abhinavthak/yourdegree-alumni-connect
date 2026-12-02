@@ -35,6 +35,8 @@ header.top{position:sticky;top:0;z-index:30;background:#fff}
 nav.main{position:absolute;left:calc(50% + 91px);transform:translateX(-50%);display:flex;gap:62px}
 nav.main a{text-decoration:none;font-weight:500;color:var(--ink2);font-size:16px;padding:8px 0 6px;border-bottom:2px solid transparent}
 nav.main a.on{color:var(--ink);font-weight:600;border-color:var(--ink)}
+nav.main a svg,nav.main .ls{display:none}
+.mbar{display:none}
 .me{margin-left:auto;display:flex;align-items:center;gap:6px;background:#f1f1f2;border-radius:40px;padding:4px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .me img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .me .burger{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
@@ -339,14 +341,26 @@ section.block{padding:52px 0 0}
   .wrap{padding:0 18px}
   .scroller{margin-right:-18px;padding-right:18px}
   nav.main{position:fixed;transform:none;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;gap:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:30}
-  nav.main a{font-size:12.5px;border:0;padding:6px 4px}
-  nav.main a.on{color:var(--brand)}
+  nav.main{padding:6px 0 calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.05)}
+  nav.main a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:500;border:0;padding:4px 2px;color:#6b6e74}
+  nav.main a svg{display:block;width:23px;height:23px}
+  nav.main .lf{display:none}nav.main .ls{display:block}
+  nav.main a.on{color:var(--brand);font-weight:600}
   .brand .ac,.brand .bar{display:block}
   .top .wrap{height:68px}
-  body{padding-bottom:64px}
+  body{padding-bottom:68px}
   .hero{border-radius:0 0 40px 40px}
   .hero .crumb{padding-top:20px}
-  .hero h1{font-size:32px;line-height:38px}
+  .hero h1{font-size:30px;line-height:36px;margin:16px auto 14px}
+  .hero p.sub{font-size:15px;line-height:24px}
+  .hero p.sub br{display:none}
+  .h2{font-size:24px;line-height:30px}
+  section.block{padding-top:36px}
+  .rowhead{margin:22px 0 12px}
+  .rowhead .arrows{display:none}
+  .feats{margin-left:0;margin-right:0}
+  .feat{padding:8px 10px}
+  .feat p{font-size:14px;line-height:20px}
   .feats{grid-template-columns:1fr 1fr;row-gap:28px;margin-top:36px}
   .feat:nth-child(3){border-left:0}
   .feat h3{font-size:18px}
@@ -356,7 +370,8 @@ section.block{padding:52px 0 0}
   .searchrow{gap:10px;padding-bottom:22px}
   .search{width:auto;flex:1}
   .search input{height:50px;font-size:15px}.search svg{top:13px}
-  .fbtn{height:50px;width:auto;padding:0 16px}
+  .fbtn{height:50px;width:auto;padding:0 16px;flex:none}
+  .search input::placeholder{font-size:14px}
   .prof{grid-template-columns:1fr;padding-top:24px}
   .book{position:static}
   .pfeats{grid-template-columns:1fr}
@@ -364,21 +379,56 @@ section.block{padding:52px 0 0}
   .ava img{width:90px;height:90px}
   .phead .who{flex:1 1 60%}
   .phead h1{font-size:26px;line-height:30px}
-  .bigrate{padding-top:0;text-align:left}
+  .bigrate{padding-top:0;text-align:left;display:flex;align-items:center;gap:10px;margin-left:112px;margin-top:-6px}
+  .bigrate b{font-size:20px;line-height:24px;gap:4px}.bigrate b svg{width:16px;height:16px}
+  .bigrate a{margin-top:0}
+  .pfeats{gap:18px;margin:28px 0 32px}
+  .pfeat img{width:44px;height:44px}
+  .pfeat b{font-size:16px}
+  .priceline{flex-wrap:wrap;row-gap:8px}
+  .priceline .for{white-space:nowrap}
+  .disc{margin-left:0}
+  .slots .slot{flex:1;min-width:90px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:25;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.06);padding:10px 18px;align-items:center;justify-content:space-between;gap:12px;transition:transform .2s,opacity .2s}
+  .mbar.away{transform:translateY(120%);opacity:0;pointer-events:none}
+  .mbar b{font-family:var(--disp);font-size:22px;letter-spacing:-.4px}
+  .mbar s{color:var(--muted);font-size:13px}
+  .mbar small{display:block;color:var(--muted);font-size:12.5px}
+  .mbar .btn-dark{height:44px;padding:0 22px;font-size:15px;flex:none}
+  .prof{padding-bottom:40px}
   .tabs{gap:0}
   .tabs button{flex:1;padding:8px 4px 10px;font-size:15px;justify-content:center}
   .done,.pay,.fm{width:100%}
+  .scrim{align-items:flex-end;padding:0}
+  .modal{border-radius:24px 24px 0 0;max-height:94vh;animation:sheet .25s ease-out}
+  @keyframes sheet{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+  .pay{padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+  .done{border-radius:28px 28px 0 0;overflow-y:auto}
+  .done img.bkimg{height:84px;margin-bottom:12px}
+  .done h2{font-size:28px}
   .done{padding:36px 20px 30px}
   .done .btn-dark{width:100%}
   .fm .mb{padding:0 20px}.fm .mf{padding:14px 20px}
   .bkrow{grid-template-columns:56px 1fr}
   .bkrow img{width:56px;height:56px}
-  .bkrow .acts{grid-column:1/-1}
+  .bkrow{padding:16px;gap:14px}
+  .bkrow .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bkrow .acts .btn-dark{grid-column:1/-1;justify-content:center}
+  .bkrow .acts .btn-line{justify-content:center;padding:0 10px}
+  .bkrow .pill{margin:4px 0 0;display:table}
+  .pagehead{padding:24px 0 18px}
 }
-@media (max-width:520px){
-  .stats b{font-size:12.5px}
-  .card .btn-dark{font-size:14px}
-  .card .nm{font-size:15px}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr;gap:16px}
+  .card{padding:6px 6px 12px}
+  .card .ph{aspect-ratio:4/3.4}
+  .card .ph>img{object-position:center 25%}
+  .card .nm{font-size:17px}
+  .stats{margin:14px 8px 16px}
+  .card .btn-dark{height:44px;font-size:16px}
+  .searchrow{gap:8px}
+  .fbtn{padding:0 14px;font-size:15px}
+  .fbtn svg{width:18px}
   .brand .ac{font-size:15px}
   .brand .ydlogo{height:40px}
 }
@@ -423,10 +473,10 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
       <img class="ydlogo" src="img/yourdegree-logo.svg" alt="YourDegree"><div class="bar"></div><div class="ac">Alumni Connect</div>
     </a>
     <nav class="main">
-      <a href="#/" data-r="home">Home</a>
-      <a href="#/browse" data-r="browse">Browse Alumni</a>
-      <a href="#/bookings" data-r="bookings">My Booking</a>
-      <a href="#/saved" data-r="saved">Saved Alumni</a>
+      <a href="#/" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6h-6v6H4z"/></svg><span class="lf">Home</span><span class="ls">Home</span></a>
+      <a href="#/browse" data-r="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lf">Browse Alumni</span><span class="ls">Browse</span></a>
+      <a href="#/bookings" data-r="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"/></svg><span class="lf">My Booking</span><span class="ls">Bookings</span></a>
+      <a href="#/saved" data-r="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="lf">Saved Alumni</span><span class="ls">Saved</span></a>
     </nav>
     <button class="me" id="meBtn" aria-label="Account menu">
       <img src="img/a6.jpg" alt="">
@@ -623,7 +673,7 @@ function Home(){
   <div class="hero"><div class="wrap">
     <div class="crumb">Home &nbsp;/&nbsp; <b>Alumni Connect</b></div>
     <h1>Talk to someone who's been where you're headed</h1>
-    <p class="sub">Browse alumni mentors by field and skill, then book a 1:1 session.<br>Get help with career moves, job hunts, interviews, portfolios and growing in your role.</p>
+    <p class="sub">Browse alumni mentors by field and skill, then book a 1:1 session. <br>Get help with career moves, job hunts, interviews, portfolios and growing in your role.</p>
     <div class="feats">
       <div class="feat"><img src="img/hero-phone.png" alt=""><h3>25% off your first call</h3><p>Then each alum's own price</p></div>
       <div class="feat"><img src="img/f-verified.png" alt=""><h3>Verified degrees</h3><p>Checked with the university or certificate</p></div>
@@ -809,11 +859,22 @@ function Profile(id){
         <div id="tabBody">${tabBody(a)}</div>
       </div>
       <aside class="book" id="book">${bookCard(a)}</aside>
-    </div></div>`;
+    </div></div>
+    <div class="mbar" id="mbar"></div>`;
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{P.tab=b.dataset.tab;Profile(id)});
   $('#toRev').onclick=()=>{P.tab='rv';Profile(id);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};
   const vm=$('#vmore'); if(vm) vm.onclick=()=>{P.reviewsShown+=3;Profile(id)};
   wireBook(a);
+  const mb=$('#mbar'), bk=$('#book');
+  if(window.__mbObs) window.__mbObs.disconnect();
+  window.__mbObs=new IntersectionObserver(es=>mb.classList.toggle('away',es[0].isIntersecting),{threshold:0.15});
+  window.__mbObs.observe(bk);
+}
+function updateMbar(a){
+  const mb=$('#mbar'); if(!mb) return;
+  const P=S.prof, fc=firstCall(), base=priceFor(a,P.dur), pay=fc?disc(base):base;
+  mb.innerHTML=`<div><b>${rupee(pay)}</b>${fc?` <s>${rupee(base)}</s>`:''}<small>${P.dur} min video call${P.slot?' · '+P.slot:''}</small></div><button class="btn-dark" id="mbGo">${P.slot?'Book a call':'Pick a time'}</button>`;
+  $('#mbGo').onclick=()=>{ if(P.slot){openPay(a)} else {$('#book').scrollIntoView({behavior:'smooth',block:'center'})} };
 }
 function tabBody(a){
   const P=S.prof;
@@ -881,6 +942,7 @@ function wireBook(a){
   el.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{P.slot=P.slot===b.dataset.slot?null:b.dataset.slot;re()});
   const cal=el.querySelector('#cal'); if(cal) cal.onclick=e=>e.stopPropagation();
   el.querySelector('#bookBtn').onclick=()=>openPay(a);
+  updateMbar(a);
 }
 document.addEventListener('click',e=>{
   if(S.prof.calOpen&&!e.target.closest('#cal')&&!e.target.closest('#dopen')){S.prof.calOpen=false;const el=$('#book');const a=get(curId);if(el&&a){el.innerHTML=bookCard(a);wireBook(a)}}
