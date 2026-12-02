@@ -239,11 +239,7 @@ section.block{padding:52px 0 0}
 .priceline s{color:var(--muted);font-size:15px}
 .priceline .for{color:var(--muted);font-size:14.5px}
 .disc{margin-left:auto;align-self:center;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:600;padding:5px 11px;border-radius:20px;white-space:nowrap}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:#e9e9ea;border-radius:40px;padding:3px;margin:20px 0 0}
-.seg button{height:42px;border-radius:40px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:500;color:#85868a}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.seg svg{width:18px;height:18px}
-.bsec{border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
+.bsec{padding-top:14px}
 .brow{display:flex;align-items:center;justify-content:space-between;padding:8px 0 12px;position:relative}
 .brow>span{font-size:16px;font-weight:500}
 .step{display:flex;align-items:center;gap:12px;font-size:16px}
@@ -260,8 +256,6 @@ section.block{padding:52px 0 0}
 .noslot{color:var(--muted);font-size:14px;padding:8px 0}
 .book .cta{border-top:1px solid var(--line);padding-top:20px}
 .book .cta .btn-dark{width:100%;height:48px;font-size:16px}
-.book textarea{width:100%;min-height:110px;border:1px solid #d9d9dc;border-radius:12px;padding:12px;resize:vertical;outline:none;font-size:14.5px;margin-top:6px}
-.book .hint{font-size:13px;color:var(--muted);margin:6px 0 20px}
 .cal{position:absolute;left:-21px;right:-21px;top:44px;background:#fff;border-radius:22px;box-shadow:0 16px 44px rgba(0,0,0,.16);padding:20px 30px 18px;z-index:10}
 .cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .cal .ch b{font-weight:500;font-size:16px}
@@ -322,7 +316,6 @@ section.block{padding:52px 0 0}
 .bkrow b{font-size:17px;font-weight:600}
 .bkrow .meta{color:var(--ink2);font-size:14px;margin-top:4px}
 .bkrow .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:#e4f7ee;color:#127a4b;margin-left:8px;vertical-align:2px}
-.bkrow .pill.dm{background:#eef1fe;color:#2f4bd0}
 .bkrow .acts{display:flex;gap:10px}
 .bkrow .btn-line{height:40px;font-size:14px;border-width:1px}
 .bkrow .btn-dark{height:40px;font-size:14px}
@@ -430,7 +423,6 @@ const I = {
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>',
   tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>',
   video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10.5 5-3v9l-5-3"/><circle cx="8" cy="10" r="1.4"/></svg>',
-  dm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5l2 2 2-2 2 2 2-2" stroke-linecap="round"/></svg>',
   cap:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1.5 8.5 12 14l8.5-4.4V16h2V8.5z"/><path d="M5.5 12.6V16c0 1.9 3 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-3.4L12 16z"/></svg>',
   bag:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6a2 2 0 0 1 2 2v1h2.5A2.5 2.5 0 0 1 22 8.5V12h-8v-.5a2 2 0 0 0-4 0v.5H2V8.5A2.5 2.5 0 0 1 4.5 6H7V5a2 2 0 0 1 2-2zm0 2v1h6V5z"/><path d="M2 13.5h8v.5a2 2 0 0 0 4 0v-.5h8v4A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5z"/></svg>',
   verified:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
@@ -516,9 +508,9 @@ const LS = 'yd-ac-v1';
 const saved0 = JSON.parse(localStorage.getItem(LS)||'null');
 const S = {
   saved: new Set(saved0?saved0.saved:A.filter(a=>['meera','ananya'].includes(a.id)).map(a=>a.id)),
-  bookings: saved0?saved0.bookings:[],
+  bookings: saved0?saved0.bookings.filter(b=>b.mode!=='dm'):[],
   q:'', f: blankF(),
-  prof: {tab:'ov', mode:'call', dur:15, date:null, slot:null, calOpen:false, calMonth:null, reviewsShown:3, q:''},
+  prof: {tab:'ov', dur:15, date:null, slot:null, calOpen:false, calMonth:null, reviewsShown:3},
 };
 function blankF(){return {unis:[], courses:[], mode:'any', topics:[], price:'any', sort:'rec'}}
 function persist(){localStorage.setItem(LS, JSON.stringify({saved:[...S.saved], bookings:S.bookings}))}
@@ -748,7 +740,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 let curId=null;
 function Profile(id){
   const a=get(id); if(!a){location.hash='#/browse';return}
-  if(curId!==id){curId=id;S.prof={tab:'ov',mode:'call',dur:15,date:nextAvail(a),slot:null,calOpen:false,calMonth:null,reviewsShown:3,q:''}}
+  if(curId!==id){curId=id;S.prof={tab:'ov',dur:15,date:nextAvail(a),slot:null,calOpen:false,calMonth:null,reviewsShown:3}}
   const P=S.prof;
   const nRev=Math.min(REVIEWS.length*Math.ceil(a.reviews/REVIEWS.length), a.reviews);
   $('#app').innerHTML=`<div class="wrap">
@@ -796,24 +788,19 @@ function tabBody(a){
 }
 function bookCard(a){
   const P=S.prof, fc=firstCall();
-  const base=P.mode==='call'?priceFor(a,P.dur):a.price, pay=fc?disc(base):base;
-  const durLabel=P.mode==='call'?`for ${P.dur} min`:'per question';
+  const base=priceFor(a,P.dur), pay=fc?disc(base):base;
+  const durLabel=`for ${P.dur} min`;
   const d=P.date;
   return `<h4>Book a session with ${a.first}</h4>
     <div class="priceline"><span class="p">${rupee(pay)}</span>${fc?`<s>${rupee(base)}</s>`:''}<span class="for">${durLabel}</span>${fc?'<span class="disc">25% off your first call</span>':''}</div>
-    <div class="seg"><button data-mode="call" class="${P.mode==='call'?'on':''}">${I.video} Video Call</button><button data-mode="dm" class="${P.mode==='dm'?'on':''}">${I.dm} Priority DM</button></div>
-    ${P.mode==='call'?`<div class="bsec">
-      <div class="brow"><span>Duration</span><div class="step"><button id="dm" ${P.dur<=15?'disabled':''} aria-label="Shorter">${I.minus}</button><b>${P.dur} Min</b><button id="dp" ${P.dur>=60?'disabled':''} aria-label="Longer">${I.plus}</button></div></div>
+    <div class="bsec">
+      <div class="brow"><span>Duration</span><div class="step"><button id="durMinus" ${P.dur<=15?'disabled':''} aria-label="Shorter">${I.minus}</button><b>${P.dur} Min</b><button id="durPlus" ${P.dur>=60?'disabled':''} aria-label="Longer">${I.plus}</button></div></div>
       <div class="brow"><span>Date</span><div class="datebtn"><button class="nav" id="dprev" aria-label="Previous day">${I.l}</button><button class="val" id="dopen">${d?fmtLong(d):'No dates available'}</button><button class="nav" id="dnext" aria-label="Next day">${I.r}</button></div>
         ${P.calOpen?calendar(a):''}</div>
       <div class="brow" style="padding-bottom:2px"><span>Time (IST)</span></div>
       <div class="slots">${d?a.slots.map(s=>`<button class="slot ${P.slot===s?'on':''}" data-slot="${s}" ${slotTaken(a,d,s)?'disabled title="Already booked"':''}>${s}</button>`).join(''):'<div class="noslot">Pick a date to see times</div>'}</div>
-    </div>`:`<div class="bsec">
-      <div class="brow" style="padding-bottom:0"><span>Your question</span></div>
-      <textarea id="dmq" placeholder="Ask ${a.first} anything about ${a.course} at ${a.uni}…">${esc(P.q)}</textarea>
-      <div class="hint">${a.first} replies within ${a.reply} hours. Full refund if there's no reply in 48 hours.</div>
-    </div>`}
-    <div class="cta"><button class="btn-dark" id="bookBtn" ${(P.mode==='call'?P.slot:P.q.trim().length>=10)?'':'disabled'}>${P.mode==='call'?'Book a call':'Send question'}</button></div>`;
+    </div>
+    <div class="cta"><button class="btn-dark" id="bookBtn" ${P.slot?'':'disabled'}>Book a call</button></div>`;
 }
 function slotTaken(a,d,s){
   if(d.getTime()===today.getTime()){const now=new Date();if(parseSlot(s)<=now.getHours()*60+now.getMinutes()+60)return true}
@@ -836,10 +823,9 @@ function calendar(a){
 }
 function wireBook(a){
   const P=S.prof, el=$('#book'), re=()=>{el.innerHTML=bookCard(a);wireBook(a)};
-  el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{P.mode=b.dataset.mode;P.calOpen=false;re()});
   const on=(s,fn)=>{const x=el.querySelector(s);if(x)x.onclick=e=>{e.stopPropagation();fn();re()}};
-  on('#dm',()=>{P.dur-=15});
-  on('#dp',()=>{P.dur+=15});
+  on('#durMinus',()=>{P.dur-=15});
+  on('#durPlus',()=>{P.dur+=15});
   on('#dprev',()=>{const d=new Date(P.date||today);for(let i=0;i<120;i++){d.setDate(d.getDate()-1);if(d<today)return;if(isAvail(a,d)){P.date=new Date(d);P.slot=null;P.calMonth=null;return}}});
   on('#dnext',()=>{const d=new Date(P.date||today);d.setDate(d.getDate()+1);const n=nextAvail(a,d);if(n){P.date=n;P.slot=null;P.calMonth=null}});
   on('#dopen',()=>{P.calOpen=!P.calOpen;P.pick=P.date;P.calMonth=null});
@@ -850,7 +836,6 @@ function wireBook(a){
   on('#cdone',()=>{if(P.pick){P.date=P.pick;P.slot=null}P.calOpen=false});
   const prev=el.querySelector('#dprev');if(prev&&P.date){const d=new Date(P.date);d.setDate(d.getDate()-1);let any=false;for(;d>=today;d.setDate(d.getDate()-1))if(isAvail(a,d)){any=true;break}prev.disabled=!any}
   el.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{P.slot=P.slot===b.dataset.slot?null:b.dataset.slot;re()});
-  const q=el.querySelector('#dmq'); if(q) q.oninput=e=>{P.q=e.target.value;el.querySelector('#bookBtn').disabled=P.q.trim().length<10};
   const cal=el.querySelector('#cal'); if(cal) cal.onclick=e=>e.stopPropagation();
   el.querySelector('#bookBtn').onclick=()=>openPay(a);
 }
@@ -862,49 +847,47 @@ document.addEventListener('click',e=>{
 /* ============ PAY + CONFIRM ============ */
 function openPay(a){
   const P=S.prof, fc=firstCall();
-  const base=P.mode==='call'?priceFor(a,P.dur):a.price, off=fc?base-disc(base):0, total=base-off;
+  const base=priceFor(a,P.dur), off=fc?base-disc(base):0, total=base-off;
   const root=$('#modalRoot');
   root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pay" role="dialog" aria-label="Confirm and pay">
     <div class="who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small>${a.course}'${a.yr} · ${a.uni}</small></div></div>
-    <div class="grp">${P.mode==='call'?`
+    <div class="grp">
       <div class="kv">Date<b>${fmtShort(P.date)}</b></div>
       <div class="kv">Time<b>${range(P.slot,P.dur)}</b></div>
-      <div class="kv">Session<b>${P.dur} min video call</b></div>`:`
-      <div class="kv">Session<b>Priority DM</b></div>
-      <div class="kv">Reply within<b>${a.reply} hours</b></div>`}
+      <div class="kv">Session<b>${P.dur} min video call</b></div>
     </div>
     <div class="grp"><div class="kv">Session fee<b>${rupee(base)}</b></div>${fc?`<div class="kv">First-call discount (25%)<b>–${rupee(off)}</b></div>`:''}</div>
     <div class="tot"><div><b>Total</b><small>Including taxes</small></div><span class="big">${rupee(total)}</span></div>
     <button class="btn-dark" id="payBtn">Pay ${rupee(total)}</button>
-    <div class="ok">${I.tick} Full refund if ${a.first} ${P.mode==='call'?"cancels or doesn't join":"doesn't reply in 48 hours"}</div>
+    <div class="ok">${I.tick} Full refund if ${a.first} cancels or doesn't join</div>
   </div></div>`;
   document.body.style.overflow='hidden';
   root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
   root.querySelector('#payBtn').onclick=e=>{
     const b=e.currentTarget;b.disabled=true;b.innerHTML='<span class="spin"></span> Processing payment…';
     setTimeout(()=>{
-      const bk={id:'YD-AC-'+(48000+Math.floor(Math.random()*1000)+S.bookings.length*7), aid:a.id, mode:P.mode, dur:P.dur,
-        date:P.mode==='call'?P.date.toDateString():null, slot:P.slot, paid:total, q:P.q, at:Date.now()};
+      const bk={id:'YD-AC-'+(48000+Math.floor(Math.random()*1000)+S.bookings.length*7), aid:a.id, mode:'call', dur:P.dur,
+        date:P.date.toDateString(), slot:P.slot, paid:total, at:Date.now()};
       S.bookings.unshift(bk); persist();
-      P.slot=null; P.q='';
+      P.slot=null;
       showDone(a,bk);
     },1100);
   };
 }
 function showDone(a,bk){
-  const root=$('#modalRoot'), d=bk.date?new Date(bk.date):null;
+  const root=$('#modalRoot'), d=new Date(bk.date);
   root.innerHTML=`<div class="scrim" id="scrim"><div class="modal done" role="dialog" aria-label="Booking confirmed">
     <button class="x" id="dx" aria-label="Close">${I.x}</button>
     <img class="bkimg" src="img/booked-book.png" alt="">
-    <h2>${bk.mode==='call'?'You’re booked!':'Question sent!'}</h2>
-    <p>${bk.mode==='call'?`Your call with <b>${a.name}</b> is confirmed.`:`<b>${a.name}</b> will reply within ${a.reply} hours.`} We’ve sent the details to your phone and email.</p>
+    <h2>You’re booked!</h2>
+    <p>Your call with <b>${a.name}</b> is confirmed. We’ve sent the details to your phone and email.</p>
     <div class="box">
       <div class="who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small>${a.course}'${a.yr} · ${a.uni}</small></div></div>
-      ${bk.mode==='call'?`<div class="kv">Date<b>${fmtShort(d)}</b></div><div class="kv">Time<b>${range(bk.slot,bk.dur)}</b></div><div class="kv">Session<b>${bk.dur} min video call</b></div>`:`<div class="kv">Session<b>Priority DM</b></div>`}
+      <div class="kv">Date<b>${fmtShort(d)}</b></div><div class="kv">Time<b>${range(bk.slot,bk.dur)}</b></div><div class="kv">Session<b>${bk.dur} min video call</b></div>
       <div class="kv">Paid<b>${rupee(bk.paid)}</b></div>
       <div class="kv">Booking ID<b>${bk.id}</b></div>
     </div>
-    ${bk.mode==='call'?`<button class="btn-dark" id="ics">Add to Calendar</button><br>`:`<a class="btn-dark" href="#/bookings">View My Booking</a><br>`}
+    <button class="btn-dark" id="ics">Add to Calendar</button><br>
     <a class="ulink" href="#/browse">Back to Browse Alumni</a>
   </div></div>`;
   root.querySelector('#dx').onclick=()=>{closeModal();Profile(a.id)};
@@ -925,12 +908,12 @@ function Bookings(){
   const list=S.bookings;
   $('#app').innerHTML=`<div class="wrap">
     <div class="pagehead"><div><h2 class="h2">My Booking</h2><p>${list.length?`${list.length} booking${list.length>1?'s':''}`:'Your calls and questions will show up here'}</p></div></div>
-    ${list.length?`<div class="bk-list">${list.map(b=>{const a=get(b.aid);const d=b.date?new Date(b.date):null;return `
+    ${list.length?`<div class="bk-list">${list.map(b=>{const a=get(b.aid);const d=new Date(b.date);return `
       <div class="bkrow"><img src="${a.img}" alt="">
-        <div><b>${a.name}</b><span class="pill ${b.mode==='dm'?'dm':''}">${b.mode==='call'?'Upcoming call':'Awaiting reply'}</span>
-          <div class="meta">${b.mode==='call'?`${fmtShort(d)} · ${range(b.slot,b.dur)} · ${b.dur} min video call`:`Priority DM · “${esc(b.q.slice(0,80))}${b.q.length>80?'…':''}”`}</div>
+        <div><b>${a.name}</b><span class="pill">Upcoming call</span>
+          <div class="meta">${fmtShort(d)} · ${range(b.slot,b.dur)} · ${b.dur} min video call</div>
           <div class="meta">Paid ${rupee(b.paid)} · ${b.id}</div></div>
-        <div class="acts">${b.mode==='call'?`<button class="btn-line" data-ics="${b.id}">Add to Calendar</button>`:''}<button class="btn-line" data-cancel="${b.id}">Cancel</button><a class="btn-dark" href="#/alumni/${a.id}">View profile</a></div>
+        <div class="acts"><button class="btn-line" data-ics="${b.id}">Add to Calendar</button><button class="btn-line" data-cancel="${b.id}">Cancel</button><a class="btn-dark" href="#/alumni/${a.id}">View profile</a></div>
       </div>`}).join('')}</div>`:`<div class="empty"><b>No bookings yet</b>Your first call is 25% off.<br><br><a class="btn-dark" href="#/browse">Browse Alumni</a></div>`}
   </div>`;
   document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>{const bk=S.bookings.find(x=>x.id===b.dataset.ics);downloadICS(get(bk.aid),bk)});
