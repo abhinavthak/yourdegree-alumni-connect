@@ -340,15 +340,17 @@ section.block{padding:52px 0 0}
 @media (max-width:860px){
   .wrap{padding:0 18px}
   .scroller{margin-right:-18px;padding-right:18px}
-  nav.main{position:fixed;transform:none;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;gap:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:30}
-  nav.main{padding:6px 0 calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.05)}
-  nav.main a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:500;border:0;padding:4px 2px;color:#6b6e74}
-  nav.main a svg{display:block;width:23px;height:23px}
+  nav.main{position:fixed;transform:none;left:24px;right:24px;bottom:calc(25px + env(safe-area-inset-bottom));height:53px;background:#666;border:0;border-radius:40px;justify-content:space-between;align-items:center;gap:0;padding:0 6px;z-index:30;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+  nav.main a{flex:1;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;line-height:14px;border:0;padding:0;border-radius:30px;color:#fff;transition:background .2s,color .2s}
+  nav.main a svg{display:block;width:20px;height:20px}
+  nav.main a svg .f{display:none}
+  nav.main a.on svg .f{display:inline}nav.main a.on svg .o{display:none}
   nav.main .lf{display:none}nav.main .ls{display:block}
-  nav.main a.on{color:var(--brand);font-weight:600}
+  nav.main a.on{background:#fff;color:var(--brand);font-weight:500;max-width:74px}
   .brand .ac,.brand .bar{display:block}
   .top .wrap{height:68px}
-  body{padding-bottom:68px}
+  body{padding-bottom:0}
+  footer.yf{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   .hero{border-radius:0 0 40px 40px}
   .hero .crumb{padding-top:20px}
   .hero h1{font-size:30px;line-height:36px;margin:16px auto 14px}
@@ -389,7 +391,7 @@ section.block{padding:52px 0 0}
   .priceline .for{white-space:nowrap}
   .disc{margin-left:0}
   .slots .slot{flex:1;min-width:90px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:25;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.06);padding:10px 18px;align-items:center;justify-content:space-between;gap:12px;transition:transform .2s,opacity .2s}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom));z-index:25;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.06);padding:10px 18px;align-items:center;justify-content:space-between;gap:12px;transition:transform .2s,opacity .2s}
   .mbar.away{transform:translateY(120%);opacity:0;pointer-events:none}
   .mbar b{font-family:var(--disp);font-size:22px;letter-spacing:-.4px}
   .mbar s{color:var(--muted);font-size:13px}
@@ -473,10 +475,10 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
       <img class="ydlogo" src="img/yourdegree-logo.svg" alt="YourDegree"><div class="bar"></div><div class="ac">Alumni Connect</div>
     </a>
     <nav class="main">
-      <a href="#/" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6h-6v6H4z"/></svg><span class="lf">Home</span><span class="ls">Home</span></a>
-      <a href="#/browse" data-r="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lf">Browse Alumni</span><span class="ls">Browse</span></a>
-      <a href="#/bookings" data-r="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"/></svg><span class="lf">My Booking</span><span class="ls">Bookings</span></a>
-      <a href="#/saved" data-r="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="lf">Saved Alumni</span><span class="ls">Saved</span></a>
+      <a href="#/" data-r="home"><svg viewBox="0 0 24 24"><path class="o" d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="f" d="M3.6 9.6 11 3.9a1.6 1.6 0 0 1 2 0l7.4 5.7c.4.3.6.8.6 1.3V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8.1c0-.5.2-1 .6-1.3Z" fill="currentColor"/><rect class="f" x="11.1" y="15" width="1.8" height="3" rx=".9" fill="#fff"/></svg><span class="lf">Home</span><span class="ls">Home</span></a>
+      <a href="#/browse" data-r="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6.2 4.6 18.6 3.4a2 2 0 0 1 2.1 2.4l-2.2 12.3a2 2 0 0 1-1.7 1.6L4.4 20.6a2 2 0 0 1-2.1-2.4L4.5 6.2a2 2 0 0 1 1.7-1.6Z"/><circle cx="11.5" cy="12" r="3"/></svg><span class="lf">Browse Alumni</span><span class="ls">Browse</span></a>
+      <a href="#/bookings" data-r="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5"/><circle cx="9" cy="13.5" r=".6" fill="currentColor"/><circle cx="9" cy="16.5" r=".6" fill="currentColor"/><circle cx="12" cy="13.5" r=".6" fill="currentColor"/></svg><span class="lf">My Booking</span><span class="ls">Booking</span></a>
+      <a href="#/saved" data-r="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.6 13.3A5 5 0 0 1 12 6.6a5 5 0 0 1 8.2 4.9"/><circle cx="18" cy="17.5" r="3.6"/><path d="M18 15.9v3.2M16.4 17.5h3.2"/></svg><span class="lf">Saved Alumni</span><span class="ls">Saved</span></a>
     </nav>
     <button class="me" id="meBtn" aria-label="Account menu">
       <img src="img/a6.jpg" alt="">
