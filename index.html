@@ -29,8 +29,7 @@ img{display:block;max-width:100%}
 header.top{position:sticky;top:0;z-index:30;background:#fff}
 .top .wrap{display:flex;align-items:center;height:92px;position:relative}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-.brand .yd{font-family:var(--disp);font-weight:700;color:#6e1606;font-size:25.5px;line-height:29px;letter-spacing:-.3px}
-.brand .yd i{font-style:normal;color:var(--brand)}
+.brand .ydlogo{height:52px;width:auto;display:block}
 .brand .bar{width:2px;height:44px;background:var(--brand)}
 .brand .ac{font-weight:600;color:var(--brand);font-size:20px;letter-spacing:-.1px}
 nav.main{position:absolute;left:calc(50% + 91px);transform:translateX(-50%);display:flex;gap:62px}
@@ -381,7 +380,7 @@ section.block{padding:52px 0 0}
   .card .btn-dark{font-size:14px}
   .card .nm{font-size:15px}
   .brand .ac{font-size:15px}
-  .brand .yd{font-size:19px;line-height:22px}
+  .brand .ydlogo{height:40px}
 }
 </style>
 </head>
@@ -389,7 +388,7 @@ section.block{padding:52px 0 0}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#/">
-      <div class="yd">Your<i>.</i><br>Degree</div><div class="bar"></div><div class="ac">Alumni Connect</div>
+      <img class="ydlogo" src="img/yourdegree-logo.svg" alt="YourDegree"><div class="bar"></div><div class="ac">Alumni Connect</div>
     </a>
     <nav class="main">
       <a href="#/" data-r="home">Home</a>
