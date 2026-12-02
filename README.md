@@ -1,6 +1,6 @@
 # YourDegree · Alumni Connect — prototype
 
-Clickable prototype built from the **YOUR DEGREE_NEW-5** design screens: Home, Browse Alumni, Filters, Alumni profile (Overview / Curriculum Vitae / Review), booking card (video call or priority DM, duration, date picker, time slots), payment summary, booking confirmation, My Booking and Saved Alumni.
+Clickable prototype built from the **YOUR DEGREE_NEW-5** design screens: Home, Browse Alumni, Filters, Alumni profile (Overview / Background / Review), booking card (video call or priority DM, duration, date picker, time slots), payment summary, booking confirmation, My Booking and Saved Alumni.
 
 Live: https://abhinavthak.github.io/yourdegree-alumni-connect/
 
