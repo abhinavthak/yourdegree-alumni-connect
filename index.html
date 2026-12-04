@@ -821,6 +821,114 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
 .atc a{text-decoration:underline;color:#555}
 .asw{text-align:center;font-size:14px;margin:16px 0 0;color:var(--ink2)}
 @media (max-width:860px){.auth{width:100%;padding:12px 24px calc(22px + env(safe-area-inset-bottom))}.auth .ax{top:26px}.auth h3{margin-top:10px}}
+
+/* ---- alum onboarding ---- */
+.menu button.mob small{display:block;font-size:12px;color:#b26b00;margin-top:1px}
+.ob{max-width:720px;margin:0 auto;padding:40px 0 90px}
+.ob h1{font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.7px;margin:0 0 8px}
+.ob .ob-sub{color:var(--ink2);font-size:15.5px;line-height:23px;margin:0 0 24px}
+.ob-steps{display:flex;gap:8px;margin-bottom:36px}
+.ob-steps>div{flex:1;display:flex;align-items:center;gap:8px;padding-top:12px;border-top:3px solid #e6e7ea;font-size:13.5px;color:var(--muted)}
+.ob-steps>div span{width:22px;height:22px;border-radius:50%;background:#eeeff1;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.ob-steps>div span svg{width:13px;height:13px}
+.ob-steps>div b{font-weight:500;white-space:nowrap}
+.ob-steps>div.on{border-color:var(--ink);color:var(--ink)}.ob-steps>div.on span{background:var(--ink);color:#fff}
+.ob-steps>div.ok{border-color:#1a9a5a;color:var(--ink)}.ob-steps>div.ok span{background:#1a9a5a;color:#fff}
+.ob-opts{display:grid;gap:14px}
+.ob-opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:1px solid #dfe1e6;border-radius:16px;padding:18px 20px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.ob-opt:hover{border-color:#b9bcc2;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.ob-opt.on{border-color:var(--ink)}
+.ob-opt .oi{width:46px;height:46px;border-radius:12px;background:#f4f4f5;display:grid;place-items:center;flex:none}
+.ob-opt .oi svg{width:22px;height:22px}
+.ob-opt .oi.li{background:#0a66c2;color:#fff;font-weight:700;font-size:20px;font-family:Arial,sans-serif;letter-spacing:-.5px}
+.ob-opt>div{flex:1;min-width:0}
+.ob-opt b{display:block;font-size:16px;font-weight:600}
+.ob-opt small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.ob-opt .go svg{width:16px;height:16px;color:var(--muted)}
+.ob-opt em{font-style:normal;font-size:13px;color:#1a9a5a;font-weight:500;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ob-busy{display:flex;align-items:center;gap:12px;margin-top:20px;padding:14px 16px;border-radius:12px;background:#f7f7f8;font-size:14.5px}
+.ob-busy .spin{width:18px;height:18px;border:2px solid rgba(0,0,0,.15);border-top-color:var(--ink);border-radius:50%;animation:sp .7s linear infinite;flex:none}
+.ob-auto{display:flex;align-items:center;gap:8px;background:#effaf3;color:#11683d;border-radius:10px;padding:11px 14px;font-size:14px;margin:-8px 0 20px}
+.ob-auto svg{width:16px;height:16px;flex:none}
+.ob-card{border:1px solid #e6e7ea;border-radius:18px;padding:22px 24px 8px;margin-bottom:18px;background:#fff}
+.ob-card h3{font-size:18px;font-weight:600;margin:0 0 4px}
+.ob-hint{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.ob-l{font-size:14px;font-weight:500;margin:0 0 8px}
+.ob .ain{margin-bottom:16px}
+select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px;cursor:pointer}
+.ob-g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.ob-g2.tight{gap:10px}
+.ob .chips{gap:8px;margin-bottom:18px}
+.ob .chip{height:38px;font-size:14.5px;padding:0 14px}
+.ob .chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.ob-chk{display:flex;align-items:center;gap:10px;font-size:14.5px;margin:0 0 16px;height:44px;cursor:pointer}
+.ob-chk input{width:18px;height:18px;accent-color:var(--ink)}
+.ob-chk.big{height:auto;margin:6px 0 0;align-items:flex-start;line-height:20px}
+.ob-drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px dashed #c9cbd0;border-radius:14px;padding:24px 16px;text-align:center;cursor:pointer;background:#fafafb;margin-bottom:4px}
+.ob-drop:hover{border-color:var(--ink)}
+.ob-drop svg{width:26px;height:26px}
+.ob-drop b{font-size:15px;font-weight:600}
+.ob-drop small{font-size:13px;color:var(--muted)}
+.ob-file{display:flex;align-items:center;gap:12px;border:1px solid #e6e7ea;border-radius:12px;padding:12px 14px;margin-bottom:4px}
+.ob-file .fi{width:38px;height:38px;border-radius:10px;background:#fff1f1;color:#da202f;display:grid;place-items:center;flex:none}
+.ob-file .fi svg{width:20px;height:20px}
+.ob-file>div{flex:1;min-width:0}
+.ob-file b{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-file small{font-size:12.5px;color:var(--muted)}
+.ob-file .ulink{font-size:13.5px}
+.ob-or{display:flex;align-items:center;gap:12px;margin:18px 0 14px;font-size:13px;color:var(--muted)}
+.ob-or:before,.ob-or:after{content:"";flex:1;height:1px;background:var(--line)}
+.ob-em{display:flex;gap:10px}
+.ob-em .ain{flex:1}
+.ob-em .btn-line{height:44px;padding:0 18px;font-size:14.5px;border-width:1px;flex:none}
+.ob-em .btn-line:disabled{opacity:.45;cursor:not-allowed}
+.ob-sent{display:flex;gap:10px;align-items:flex-start;background:#effaf3;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.ob-sent>svg{width:18px;height:18px;color:#1a9a5a;flex:none;margin-top:1px}
+.ob-sent>div{flex:1;min-width:0}
+.ob-sent b{display:block;font-size:14px;font-weight:500;word-break:break-all}
+.ob-sent small{font-size:12.5px;color:var(--ink2)}
+.ob-sent .ulink{font-size:13px}
+.ob-foot{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.ob-foot>*{height:50px;padding:0 30px}
+.ob-foot .btn-dark:disabled{opacity:.35;cursor:not-allowed}
+.ob-rev{padding-bottom:16px}
+.ob-rev .rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ob-rev dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0;font-size:14.5px}
+.ob-rev dt{color:var(--muted)}.ob-rev dd{margin:0;font-weight:500}
+.ob-done{text-align:center;max-width:620px}
+.ob-ill{width:96px;margin:10px auto 18px;display:block}
+.ob-done .st-pill{margin-bottom:14px}
+.ob-done h1{font-size:28px}
+.ob-tl{text-align:left;padding:8px 22px}
+.ob-tl .t{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.ob-tl .t:last-child{border:0}
+.ob-tl .d{width:24px;height:24px;border-radius:50%;border:2px solid #d4d4d7;display:grid;place-items:center;flex:none;margin-top:1px}
+.ob-tl .t.ok .d{background:#1a9a5a;border-color:#1a9a5a;color:#fff}
+.ob-tl .t.ok .d svg{width:13px;height:13px}
+.ob-tl .t.wip .d{border-color:#e8a317;border-top-color:transparent;animation:sp 1s linear infinite}
+.ob-tl .t>div{flex:1;min-width:0}
+.ob-tl b{display:block;font-size:15px;font-weight:600}
+.ob-tl small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:18px}
+.ob-tl em{font-style:normal;font-size:12.5px;font-weight:500;color:#9a6200;background:#fff6e3;border-radius:20px;padding:3px 10px;flex:none}
+.ob-acts{display:flex;gap:12px;justify-content:center;margin-top:24px}
+.ob-acts>*{height:48px;padding:0 26px}
+@media (max-width:860px){
+  .ob{padding:22px 0 120px}
+  .ob h1{font-size:24px}
+  .ob-steps{margin-bottom:26px;gap:6px}
+  .ob-steps>div b{display:none}
+  .ob-steps>div.on b{display:inline}
+  .ob-card{padding:18px 16px 4px;border-radius:16px}
+  .ob-g2{grid-template-columns:1fr;gap:0}
+  .ob-g2.tight{grid-template-columns:1fr 1fr;gap:10px}
+  .ob-opt{padding:16px}
+  .ob-foot{position:sticky;bottom:96px;background:#fff;padding:12px 0;margin-top:16px}
+  .ob-foot>*{flex:1;padding:0 12px;height:48px;justify-content:center}
+  .ob-foot .btn-line{flex:0 0 96px}
+  .ob-em{flex-direction:column;gap:0}.ob-em .btn-line{margin-bottom:16px;justify-content:center}
+  .ob-rev dl{grid-template-columns:90px 1fr}
+  .ob-acts{flex-direction:column}.ob-acts>*{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -863,6 +971,9 @@ const I = {
   heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>',
   starO:'<svg viewBox="0 0 24 24" fill="#d9d9dc"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
   x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   xs:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
@@ -1046,6 +1157,7 @@ function route(){
   if(r==='alumni') return Profile(arg);
   if(r==='bookings') return Bookings();
   if(r==='saved') return Saved();
+  if(r==='onboarding') return Onboarding();
   Home();
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -1586,6 +1698,138 @@ function openReview(id){
   draw(); document.body.style.overflow='hidden';
 }
 
+
+/* ============ ALUM ONBOARDING ============ */
+const PROOF_W=['Offer letter','Payslip','Employee ID card','Experience letter'];
+const PROOF_E=['Degree certificate','Final-year marksheet','Provisional certificate'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ALL_COURSES=Object.values(COURSES).flat().map(c=>c[0]);
+function saveUser(){const u=AUTH.user;const i=AUTH.accounts.findIndex(x=>x.phone===u.phone);if(i>=0)AUTH.accounts[i]=u;else AUTH.accounts.push(u);saveAuth()}
+function blankOnb(){return {step:0,src:'',srcFile:'',auto:false,
+  role:{title:'',co:'',field:'',sm:'',sy:'',cur:true,doc:'',file:null,email:'',emailSent:false},
+  edu:{uni:'',course:'',yr:'',mode:'Online',doc:'',file:null,email:'',emailSent:false},status:''}}
+function Onboarding(){
+  const u=AUTH.user;
+  if(!u){location.hash='#/';setTimeout(()=>openAuth({mode:'signup'}),50);return}
+  if(u.role!=='alum'){location.hash='#/';return}
+  if(!u.onb){u.onb=blankOnb();saveUser()}
+  const O=u.onb;
+  if(O.status) return obStatus(u);
+  const STEPS=['Get started','Latest role','Education','Review'];
+  const fsz=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+  const fileBox=(k,docs,hint)=>{const x=O[k];return `
+    <div class="ob-l">Type of document</div>
+    <div class="chips ob-docs">${docs.map(d=>`<button class="chip ${x.doc===d?'on':''}" data-doc="${k}|${d}">${d}</button>`).join('')}</div>
+    ${x.file?`<div class="ob-file"><span class="fi">${I.doc}</span><div><b>${esc(x.file.name)}</b><small>${x.file.size} · ${x.doc||'Document'}</small></div><button class="ulink" data-rmf="${k}">Remove</button></div>`
+      :`<label class="ob-drop"><input type="file" accept=".pdf,.jpg,.jpeg,.png" data-file="${k}" hidden>${I.upload}<b>Upload ${x.doc?x.doc.toLowerCase():'a document'}</b><small>${hint} · PDF, JPG or PNG, up to 5 MB</small></label>`}
+    <div class="ob-or"><span>or verify with your ${k==='role'?'work':'university'} email</span></div>
+    ${x.emailSent?`<div class="ob-sent">${I.tick}<div><b>Verification link sent to ${esc(x.email)}</b><small>Open the link in that inbox to confirm. You can continue meanwhile.</small></div><button class="ulink" data-reml="${k}">Change</button></div>`
+      :`<div class="ob-em"><input class="ain" type="email" placeholder="${k==='role'?'you@company.com':'you@university.edu.in'}" data-em="${k}" value="${esc(x.email)}"><button class="btn-line" data-send="${k}" disabled>Send link</button></div>`}`};
+  const okEm=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const proofOk=x=>!!(x.file&&x.doc)||x.emailSent;
+  const roleOk=()=>{const r=O.role;return r.title.trim()&&r.co.trim()&&r.field&&r.sm&&r.sy&&proofOk(r)};
+  const eduOk=()=>{const e=O.edu;return e.uni&&e.course&&e.yr&&proofOk(e)};
+  const autoNote=()=>O.auto?`<div class="ob-auto">${I.tick} Filled from ${O.src==='linkedin'?'your LinkedIn profile':'your resume'}. Check the details and add proof below.</div>`:'';
+  const draw=()=>{
+    const st=O.step; let body='';
+    if(st===0) body=`<h1>Set up your alum profile</h1>
+      <p class="ob-sub">Hi ${esc(u.name.split(' ')[0])}! Learners book alumni they can trust, so we verify your <b>latest role</b> and <b>degree</b> before your profile goes live. Start by bringing in your details.</p>
+      <div class="ob-opts">
+        <label class="ob-opt ${O.src==='resume'?'on':''}"><input type="file" accept=".pdf,.doc,.docx" id="obRes" hidden><span class="oi">${I.doc}</span><div><b>Upload your resume</b><small>We’ll read it and fill in your role and education</small></div>${O.src==='resume'&&O.srcFile?`<em>${esc(O.srcFile)}</em>`:'<span class="go">'+I.r+'</span>'}</label>
+        <button class="ob-opt ${O.src==='linkedin'?'on':''}" id="obLi"><span class="oi li">in</span><div><b>Connect LinkedIn</b><small>Import your experience and education in one click</small></div>${O.src==='linkedin'?'<em>Connected</em>':'<span class="go">'+I.r+'</span>'}</button>
+        <button class="ob-opt ${O.src==='manual'?'on':''}" id="obMan"><span class="oi">${I.edit}</span><div><b>Add details manually</b><small>Type in your latest role and education</small></div><span class="go">${I.r}</span></button>
+      </div>
+      <div id="obBusy"></div>`;
+    if(st===1){const r=O.role;body=`<h1>Your latest role</h1><p class="ob-sub">Where do you work now? Learners see this on your profile.</p>${autoNote()}
+      <div class="ob-card"><div class="ob-g2">
+        <div><div class="ob-l">Job title*</div><input class="ain" data-r="title" placeholder="e.g. Product Manager" value="${esc(r.title)}"></div>
+        <div><div class="ob-l">Company*</div><input class="ain" data-r="co" placeholder="e.g. Razorpay" value="${esc(r.co)}"></div></div>
+        <div class="ob-l">Job field*</div><div class="chips ob-fields">${FIELDS.map(f=>`<button class="chip ${r.field===f[0]?'on':''}" data-fld="${f[0]}">${f[1]}</button>`).join('')}</div>
+        <div class="ob-g2"><div><div class="ob-l">Started*</div><div class="ob-g2 tight">
+          <select class="ain" data-r="sm"><option value="">Month</option>${MONTHS.map(m=>`<option ${r.sm===m?'selected':''}>${m}</option>`).join('')}</select>
+          <select class="ain" data-r="sy"><option value="">Year</option>${Array.from({length:30},(_,i)=>2026-i).map(y=>`<option ${r.sy==y?'selected':''}>${y}</option>`).join('')}</select></div></div>
+          <label class="ob-chk"><input type="checkbox" data-r="cur" ${r.cur?'checked':''}> I currently work here</label></div></div>
+      <div class="ob-card"><h3>Proof of work</h3><p class="ob-hint">Shows you hold this role. Only our verification team sees it, never learners.</p>${fileBox('role',PROOF_W,'A recent document with your name, title and company')}</div>`}
+    if(st===2){const e=O.edu;body=`<h1>Your education</h1><p class="ob-sub">The degree learners will ask you about.</p>${autoNote()}
+      <div class="ob-card"><div class="ob-l">University*</div>
+        <select class="ain" data-e="uni"><option value="">Select your university</option>${UNIS.map(x=>`<option ${e.uni===x?'selected':''}>${x}</option>`).join('')}</select>
+        <div class="ob-g2"><div><div class="ob-l">Course*</div><select class="ain" data-e="course"><option value="">Select course</option>${ALL_COURSES.map(x=>`<option ${e.course===x?'selected':''}>${x}</option>`).join('')}</select></div>
+          <div><div class="ob-l">Graduation year*</div><select class="ain" data-e="yr"><option value="">Select year</option>${Array.from({length:30},(_,i)=>2026-i).map(y=>`<option ${e.yr==y?'selected':''}>${y}</option>`).join('')}</select></div></div>
+        <div class="ob-l">How you studied</div><div class="chips">${['Online','On-campus','Distance'].map(m=>`<button class="chip ${e.mode===m?'on':''}" data-mode2="${m}">${m}</button>`).join('')}</div></div>
+      <div class="ob-card"><h3>Proof of education</h3><p class="ob-hint">Must be from ${e.uni?esc(e.uni):'the university above'} and show your name and course.</p>${fileBox('edu',PROOF_E,'Your certificate or marksheet')}</div>`}
+    if(st===3){const r=O.role,e=O.edu;const pf=x=>x.file&&x.doc?`${x.doc} · ${esc(x.file.name)}`:`Email link · ${esc(x.email)}`;
+      body=`<h1>Review and submit</h1><p class="ob-sub">Check everything looks right. You can edit until verification starts.</p>
+      <div class="ob-card ob-rev"><div class="rh"><h3>Latest role</h3><button class="ulink" data-jump="1">Edit</button></div>
+        <dl><dt>Role</dt><dd>${esc(r.title)} at ${esc(r.co)}</dd><dt>Job field</dt><dd>${FIELDS.find(f=>f[0]===r.field)[1]}</dd><dt>Since</dt><dd>${r.sm} ${r.sy}${r.cur?' · Current':''}</dd><dt>Proof</dt><dd>${pf(r)}</dd></dl></div>
+      <div class="ob-card ob-rev"><div class="rh"><h3>Education</h3><button class="ulink" data-jump="2">Edit</button></div>
+        <dl><dt>Degree</dt><dd>${e.course} · ${e.yr}</dd><dt>University</dt><dd>${esc(e.uni)}</dd><dt>Mode</dt><dd>${e.mode}</dd><dt>Proof</dt><dd>${pf(e)}</dd></dl></div>
+      <label class="ob-chk big"><input type="checkbox" id="obDecl"> I confirm these details are true and the documents are mine</label>`}
+    const can=st===1?roleOk():st===2?eduOk():st===3?!!(document.querySelector('#obDecl')||{}).checked:false;
+    $('#app').innerHTML=`<div class="wrap"><div class="ob">
+      <div class="ob-steps">${STEPS.map((x,i)=>`<div class="${i<st?'ok':i===st?'on':''}"><span>${i<st?I.tick:i+1}</span><b>${x}</b></div>`).join('')}</div>
+      ${body}
+      ${st>0?`<div class="ob-foot"><button class="btn-line" id="obBack">Back</button><button class="btn-dark" id="obNext" ${can?'':'disabled'}>${st===3?'Submit for verification':'Continue'}</button></div>`:''}
+    </div></div>`;
+    wire();
+  };
+  const persistO=()=>saveUser();
+  const refresh=()=>{const n=$('#obNext');if(!n)return;const st=O.step;n.disabled=!(st===1?roleOk():st===2?eduOk():st===3?$('#obDecl').checked:false);
+    document.querySelectorAll('[data-send]').forEach(b=>{b.disabled=!okEm(O[b.dataset.send].email)})};
+  const autofill=src=>{
+    const r=O.role,e=O.edu;
+    Object.assign(r,{title:'Senior Product Designer',co:'Swiggy',field:'design',sm:'Mar',sy:'2023',cur:true});
+    Object.assign(e,{uni:'Vindhya University',course:'MBA',yr:'2021',mode:'Online'});
+    O.auto=true;O.src=src;O.step=1;persistO();draw();toast(src==='linkedin'?'LinkedIn connected · details imported':'Resume read · details filled in');};
+  const busy=msg=>{const b=$('#obBusy');if(b)b.innerHTML=`<div class="ob-busy"><span class="spin dark"></span>${msg}</div>`;document.querySelectorAll('.ob-opt').forEach(x=>x.style.pointerEvents='none')};
+  const wire=()=>{
+    const q=x=>$(x), all=(x,f)=>document.querySelectorAll(x).forEach(f);
+    const res=q('#obRes'); if(res) res.onchange=()=>{const f=res.files[0];if(!f)return;O.srcFile=f.name;busy(`Reading ${esc(f.name)}…`);setTimeout(()=>autofill('resume'),1400)};
+    const li=q('#obLi'); if(li) li.onclick=()=>{busy('Connecting to LinkedIn…');setTimeout(()=>autofill('linkedin'),1400)};
+    const mn=q('#obMan'); if(mn) mn.onclick=()=>{O.src='manual';O.auto=false;O.step=1;persistO();draw()};
+    const bk=q('#obBack'); if(bk) bk.onclick=()=>{O.step--;persistO();draw();scrollTo(0,0)};
+    const nx=q('#obNext'); if(nx) nx.onclick=()=>{ if(O.step<3){O.step++;persistO();draw();scrollTo(0,0);return}
+      O.status='review';O.submitted=Date.now();persistO();drawMe();scrollTo(0,0);toast('Submitted for verification');Onboarding()};
+    all('[data-r]',el=>{const k=el.dataset.r;const f=()=>{O.role[k]=el.type==='checkbox'?el.checked:el.value;persistO();refresh()};el.oninput=f;el.onchange=f});
+    all('[data-e]',el=>{const k=el.dataset.e;el.onchange=()=>{O.edu[k]=el.value;persistO();if(k==='uni')draw();else refresh()}});
+    all('[data-fld]',b=>b.onclick=()=>{O.role.field=b.dataset.fld;persistO();draw()});
+    all('[data-mode2]',b=>b.onclick=()=>{O.edu.mode=b.dataset.mode2;persistO();draw()});
+    all('[data-doc]',b=>b.onclick=()=>{const [k,d]=b.dataset.doc.split('|');O[k].doc=d;persistO();draw()});
+    all('[data-file]',inp=>inp.onchange=()=>{const k=inp.dataset.file,f=inp.files[0];if(!f)return;
+      if(!/\.(pdf|jpe?g|png)$/i.test(f.name)){toast('Please upload a PDF, JPG or PNG');return}
+      if(f.size>5*1048576){toast('That file is over 5 MB');return}
+      O[k].file={name:f.name,size:fsz(f.size)};if(!O[k].doc)O[k].doc=(k==='role'?PROOF_W:PROOF_E)[0];persistO();draw()});
+    all('[data-rmf]',b=>b.onclick=()=>{O[b.dataset.rmf].file=null;persistO();draw()});
+    all('[data-em]',el=>el.oninput=()=>{O[el.dataset.em].email=el.value.trim();persistO();refresh()});
+    all('[data-send]',b=>b.onclick=()=>{const k=b.dataset.send;O[k].emailSent=true;persistO();draw();toast('Verification link sent')});
+    all('[data-reml]',b=>b.onclick=()=>{O[b.dataset.reml].emailSent=false;persistO();draw()});
+    all('[data-jump]',b=>b.onclick=()=>{O.step=+b.dataset.jump;persistO();draw();scrollTo(0,0)});
+    const dc=q('#obDecl'); if(dc) dc.onchange=refresh;
+    refresh();
+  };
+  draw();
+}
+function obStatus(u){
+  const O=u.onb,r=O.role,e=O.edu,v=O.status==='verified';
+  const d=new Date(O.submitted||Date.now());
+  const pf=x=>x.file&&x.doc?`${x.doc} uploaded`:v?`Confirmed via ${esc(x.email)}`:`Waiting for you to confirm the link sent to ${esc(x.email)}`;
+  $('#app').innerHTML=`<div class="wrap"><div class="ob ob-done">
+    <img class="ob-ill" src="img/f-verified.png" alt="">
+    <span class="st-pill" style="--c:${v?'#1a9a5a':'#e8a317'}">${v?'Verified':'Verification in progress'}</span>
+    <h1>${v?'You’re verified! Your profile is live':'Thanks! We’re verifying your details'}</h1>
+    <p class="ob-sub">${v?'Learners can now find and book you on Alumni Connect.':`This usually takes <b>24–48 hours</b>. We’ll message you at +91 ${u.phone} and ${esc(u.email)} as soon as it’s done.`}</p>
+    <div class="ob-card ob-tl">
+      <div class="t ok"><span class="d">${I.tick}</span><div><b>Profile submitted</b><small>${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small></div></div>
+      <div class="t ${v?'ok':'wip'}"><span class="d">${v?I.tick:''}</span><div><b>${v?'Role verified':'Checking your role'}</b><small>${esc(r.title)} at ${esc(r.co)} · ${pf(r)}</small></div>${v?'':'<em>In review</em>'}</div>
+      <div class="t ${v?'ok':'wip'}"><span class="d">${v?I.tick:''}</span><div><b>${v?'Degree verified':'Checking your degree'}</b><small>${e.course} ${e.yr}, ${esc(e.uni)} · ${pf(e)}</small></div>${v?'':'<em>In review</em>'}</div>
+      <div class="t ${v?'ok':''}"><span class="d">${v?I.tick:''}</span><div><b>Profile goes live</b><small>Learners can book calls with you</small></div></div>
+    </div>
+    <div class="ob-acts"><a class="btn-dark" href="#/browse">Browse Alumni</a>${v?'':'<button class="btn-line" id="obEdit">Edit details</button>'}</div>
+    ${v?'':`<button class="demo-ap" id="obDemo">Demo: mark as verified</button>`}
+  </div></div>`;
+  const ed=$('#obEdit'); if(ed) ed.onclick=()=>{O.status='';O.step=3;saveUser();drawMe();Onboarding()};
+  const dm=$('#obDemo'); if(dm) dm.onclick=()=>{O.status='verified';saveUser();toast('Verified · your profile is live');Onboarding()};
+}
+
 /* ============ SIGN UP / LOG IN ============ */
 function openAuth(o){
   const st={mode:o.mode||'signup',role:'learner',name:'',phone:'',email:'',otpSent:false,verified:false,otp:'',err:'',t:0};
@@ -1654,7 +1898,8 @@ function openAuth(o){
         AUTH.user=find(st.phone); saveAuth(); clearInterval(timer); closeModal(); drawMe(); toast(`Welcome back, ${AUTH.user.name.split(' ')[0]}!`); if(o.then)o.then(); else route(); return}
       const u={name:st.name.trim(),phone:st.phone,email:st.email,role:st.role};
       AUTH.accounts.push(u); AUTH.user=u; saveAuth(); clearInterval(timer); closeModal(); drawMe();
-      toast(st.role==='alum'?`Welcome, ${u.name.split(' ')[0]}! We’ll verify your degree next`:`Welcome, ${u.name.split(' ')[0]}! Your account is ready`);
+      if(st.role==='alum'){toast(`Welcome, ${u.name.split(' ')[0]}! Let’s set up your alum profile`);if(location.hash==='#/onboarding')route();else location.hash='#/onboarding';return}
+      toast(`Welcome, ${u.name.split(' ')[0]}! Your account is ready`);
       if(o.then)o.then(); else route();
     };
     refresh();
@@ -1669,6 +1914,7 @@ $('#meBtn').onclick=()=>{
   const u=AUTH.user;
   m.innerHTML=(u?`<div class="mu"><b>${esc(u.name)}</b><small>+91 ${u.phone} · ${u.role==='alum'?'Alum':'Learner'}</small></div>`
     :`<div class="mauth"><button class="btn-red" id="mSign">Sign up</button><button class="btn-line" id="mLog">Log in</button></div>`)+
+    (u&&u.role==='alum'?`<button data-h="#/onboarding" class="mob">Alum profile<small>${!u.onb||!u.onb.status?'Finish setting up':u.onb.status==='verified'?'Verified ✓':'Verification in progress'}</small></button>`:'')+
     `<button data-h="#/bookings">My Booking</button><button data-h="#/saved">Saved Alumni</button>${u?'<button id="mOut">Log out</button>':''}<button id="rst">Reset demo</button>`;
   document.body.appendChild(m);
   const mb=(id,fn)=>{const x=m.querySelector(id);if(x)x.onclick=()=>{m.remove();fn()}};
