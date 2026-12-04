@@ -799,14 +799,20 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
 .aph.ok{border-color:#1a9a5a}
 .aph .vok{display:flex;align-items:center;gap:4px;margin-right:12px;color:#1a9a5a;font-size:14px;font-weight:600;flex:none}
 .aph .vok svg{width:16px;height:16px}
-.otpw{margin:-4px 0 14px;padding:14px;border-radius:10px;background:#f7f7f8}
-.otpw label{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:10px}
-.otp{display:flex;gap:10px}
-.otp input{width:48px;height:48px;border:1px solid #dfe1e6;border-radius:8px;text-align:center;font-size:20px;font-weight:600;outline:none;background:#fff;font-family:inherit}
-.otp input:focus{border-color:#1a202c}
-.otpf{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--muted)}
-.otpw .hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+.otpw{margin:2px 0 20px}
+.otpl{font-size:14px;color:var(--ink2);margin:0 0 12px;line-height:20px}
+.otpl b{color:var(--ink);font-weight:600;white-space:nowrap}
+.otp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.otp input{width:100%;height:56px;border:1px solid #dfe1e6;border-radius:10px;text-align:center;font-size:22px;font-weight:600;outline:none;background:#fff;font-family:inherit;color:var(--ink);caret-color:#da202f;transition:border-color .15s,box-shadow .15s}
+.otp input.f{border-color:#b9bcc2}
+.otp input:focus{border-color:#1a202c;box-shadow:0 0 0 3px rgba(26,32,44,.08)}
+.otpw.bad .otp input{border-color:#e5484d}
+.otpf{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.otpf .ulink{font-size:13px}
+.otpf .hint{font-size:12px;color:#a0a4ab}
+.pedit{margin-right:12px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;flex:none}
 .aerr{color:#d93a1f;font-size:13px;margin:8px 0 0}
+.otpw .aerr{margin:10px 0 -2px}
 .auth>.aerr{margin:-6px 0 12px}
 .anote{font-size:13px;color:var(--ink2);background:#f7f7f8;border-radius:8px;padding:10px 12px;margin:-2px 0 14px;line-height:18px}
 .abtn{width:100%;height:44px;border-radius:8px;background:linear-gradient(#ee2c3c,#da202f);color:#fff;font-size:18px;font-weight:500}
@@ -1586,15 +1592,15 @@ function openAuth(o){
   const root=$('#modalRoot'); let timer=null;
   const okPhone=()=>/^[6-9]\d{9}$/.test(st.phone), okEmail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(st.email);
   const find=ph=>AUTH.accounts.find(x=>x.phone===ph);
-  const tick=()=>{clearInterval(timer);st.t=30;timer=setInterval(()=>{st.t--;const r=root.querySelector('#rs');if(r)r.innerHTML=st.t>0?`Resend code in 0:${String(st.t).padStart(2,'0')}`:'<a class="ulink" id="rsend">Resend code</a>';wireRs();if(st.t<=0)clearInterval(timer)},1000)};
-  const wireRs=()=>{const x=root.querySelector('#rsend');if(x)x.onclick=()=>{tick();toast('New code sent · demo code 1234');draw()}};
-  const otpBox=()=>`<div class="otpw"><label>Enter the 4-digit code sent to +91 ${st.phone.slice(0,2)}••••••${st.phone.slice(-2)}</label>
-      <div class="otp">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" data-o="${i}" value="${st.otp[i]||''}" aria-label="Digit ${i+1}">`).join('')}</div>
-      <div class="otpf"><span id="rs">${st.t>0?`Resend code in 0:${String(st.t).padStart(2,'0')}`:'<a class="ulink" id="rsend">Resend code</a>'}</span><a class="ulink" id="chg">Change number</a></div>
-      <p class="hint">Demo prototype: use code <b>1234</b></p>${st.err?`<p class="aerr">${st.err}</p>`:''}</div>`;
+  const tick=()=>{clearInterval(timer);st.t=30;timer=setInterval(()=>{st.t--;const r=root.querySelector('#rs');if(r)r.innerHTML=`${st.t>0?`Didn’t get it? Resend in 0:${String(st.t).padStart(2,'0')}`:'Didn’t get it? <a class="ulink" id="rsend">Resend code</a>'}`;wireRs();if(st.t<=0)clearInterval(timer)},1000)};
+  const wireRs=()=>{const x=root.querySelector('#rsend');if(x)x.onclick=()=>{tick();toast('New code sent');draw()}};
+  const otpBox=()=>`<div class="otpw ${st.err?'bad':''}"><p class="otpl">Enter the 4-digit code sent to <b>+91 ${st.phone.slice(0,5)} ${st.phone.slice(5)}</b></p>
+      <div class="otp">${[0,1,2,3].map(i=>`<input inputmode="numeric" autocomplete="${i?'off':'one-time-code'}" maxlength="1" data-o="${i}" value="${st.otp[i]||''}" class="${st.otp[i]?'f':''}" aria-label="Digit ${i+1}">`).join('')}</div>
+      ${st.err?`<p class="aerr">${st.err}</p>`:''}
+      <div class="otpf"><span id="rs">${st.t>0?`Didn’t get it? Resend in 0:${String(st.t).padStart(2,'0')}`:'Didn’t get it? <a class="ulink" id="rsend">Resend code</a>'}</span><span class="hint">Demo code: 1234</span></div></div>`;
   const phoneRow=(btn)=>`<div class="aph ${st.verified?'ok':''}"><span class="cc">🇮🇳 +91 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></span>
       <input id="aPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Phone Number*" value="${st.phone}" ${st.otpSent||st.verified?'disabled':''}>
-      ${st.verified?`<span class="vok">${I.tick} Verified</span>`:btn?`<button class="vfy" id="vfy" ${okPhone()&&!st.otpSent?'':'disabled'}>Verify</button>`:''}</div>`;
+      ${st.verified?`<span class="vok">${I.tick} Verified</span>`:st.otpSent?'<button class="pedit" id="chg">Edit</button>':btn?`<button class="vfy" id="vfy" ${okPhone()?'':'disabled'}>Verify</button>`:''}</div>`;
   const draw=()=>{
     let body;
     if(st.mode==='signup'){
@@ -1628,7 +1634,7 @@ function openAuth(o){
     const nm=q('#aName'); if(nm) nm.oninput=e=>{st.name=e.target.value;refresh()};
     const em=q('#aEmail'); if(em) em.oninput=e=>{st.email=e.target.value.trim();refresh()};
     const ph=q('#aPhone'); if(ph) ph.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);st.phone=e.target.value;st.err='';refresh()};
-    const sendOtp=()=>{st.otpSent=true;st.otp='';st.err='';tick();toast(`Code sent to +91 ${st.phone} · demo code 1234`);draw();const f=q('[data-o="0"]');if(f)f.focus()};
+    const sendOtp=()=>{st.otpSent=true;st.otp='';st.err='';tick();toast('Code sent');draw();const f=q('[data-o="0"]');if(f)f.focus()};
     const v=q('#vfy'); if(v) v.onclick=()=>{if(find(st.phone)){st.err='';toast('This number already has an account · log in instead');st.mode='login';sendOtp();return}sendOtp()};
     const g=q('#aOtp'); if(g) g.onclick=()=>{if(!find(st.phone)){st.err='No account with this number yet. Sign up to get started.';draw();return}sendOtp()};
     const c=q('#chg'); if(c) c.onclick=()=>{st.otpSent=false;st.otp='';st.err='';clearInterval(timer);draw();q('#aPhone').focus()};
@@ -1638,7 +1644,7 @@ function openAuth(o){
       if(st.otp!=='1234'){st.err='That code isn’t right. Try again.';st.otp='';draw();q('[data-o="0"]').focus();return}
       if(st.mode==='signup'){st.verified=true;st.otpSent=false;st.err='';clearInterval(timer);draw();toast('Phone number verified');const e=q('#aEmail');if(e&&!st.email)e.focus()} else refresh(); };
     boxes.forEach((b,i)=>{
-      b.oninput=()=>{b.value=b.value.replace(/\D/g,'').slice(-1);st.otp=boxes.map(x=>x.value).join('');st.err='';if(b.value&&boxes[i+1])boxes[i+1].focus();refresh();if(st.mode==='signup')check()};
+      b.oninput=()=>{b.value=b.value.replace(/\D/g,'').slice(-1);b.classList.toggle('f',!!b.value);st.otp=boxes.map(x=>x.value).join('');st.err='';if(b.value&&boxes[i+1])boxes[i+1].focus();refresh();if(st.mode==='signup')check()};
       b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&boxes[i-1])boxes[i-1].focus()};
       b.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(!t)return;e.preventDefault();t.split('').forEach((d,j)=>{if(boxes[j])boxes[j].value=d});st.otp=t;refresh();if(st.mode==='signup')check()};});
     const tl=q('#toLog'); if(tl) tl.onclick=()=>{st.mode='login';st.otpSent=false;st.otp='';st.err='';clearInterval(timer);draw()};
