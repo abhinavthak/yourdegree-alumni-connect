@@ -952,6 +952,67 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .btn-dark.sm{height:38px;padding:0 20px;font-size:14px}
 .ob-add{width:100%;height:46px;border:1.5px dashed #c9cbd0;border-radius:12px;font-size:14.5px;font-weight:500;color:var(--ink)}
 .ob-add:hover{border-color:var(--ink)}
+
+/* ---- alum settings ---- */
+.menu button.mob small.g{color:#1a7f4b}
+.as{padding:36px 0 120px}
+.as-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.as-head h1{font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.7px;margin:0 0 6px}
+.as-head p{color:var(--ink2);margin:0;font-size:15px}
+.as-head .btn-line{height:44px;padding:0 20px;font-size:15px;border-width:1px;flex:none}
+.as-live{display:flex;align-items:center;gap:14px;border-radius:16px;background:#effaf3;padding:16px 18px;margin-bottom:22px}
+.as-live .dot{width:10px;height:10px;border-radius:50%;background:#1a9a5a;box-shadow:0 0 0 4px rgba(26,154,90,.18);flex:none}
+.as-live>div{flex:1}.as-live b{display:block;font-size:15.5px}.as-live small{font-size:13.5px;color:var(--ink2)}
+.as-live.off{background:#f4f4f5}.as-live.off .dot{background:#8b8c8f;box-shadow:0 0 0 4px rgba(0,0,0,.08)}
+.sw{width:50px;height:30px;border-radius:30px;background:#c9cbd0;position:relative;flex:none;transition:background .15s}
+.sw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.sw.on{background:#1a9a5a}.sw.on span{left:23px}
+.as-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.as .ob-card{padding:22px 24px 10px}
+.as .ob-card h3{font-size:19px;margin-bottom:4px}
+.as .chips{gap:8px;margin-bottom:18px}
+.as .chip{height:38px;font-size:14.5px;padding:0 14px}
+.as .chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.as .chip.on svg{color:#fff}
+.as .ain{margin-bottom:16px}
+.as-n{font-weight:400;color:var(--muted);margin-left:6px}
+.as-price{display:flex;align-items:center;gap:8px;border:1px solid #dfe1e6;border-radius:12px;height:58px;padding:0 16px;max-width:260px;margin-bottom:14px}
+.as-price:focus-within{border-color:var(--ink)}
+.as-price span{font-size:24px;font-weight:600}
+.as-price input{width:90px;border:0;outline:none;font-size:26px;font-weight:700;font-family:inherit;background:none}
+.as-price small{color:var(--muted);font-size:14px}
+.as-tbl{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.as-tbl>div{flex:1;min-width:90px;background:#f7f7f8;border-radius:10px;padding:10px 12px}
+.as-tbl small{display:block;font-size:12.5px;color:var(--muted)}.as-tbl b{font-size:17px}
+.as-opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.as-opt button{border:1px solid #dfe1e6;border-radius:12px;padding:12px 14px;text-align:left;background:#fff}
+.as-opt button b{display:block;font-size:14.5px}.as-opt button small{font-size:12.5px;color:var(--muted);line-height:17px;display:block;margin-top:2px}
+.as-opt button.on{border:1.5px solid var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
+.as-photo{display:flex;align-items:center;gap:16px;margin:6px 0 18px}
+.as-photo img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}
+.as-photo>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.as-photo small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.btn-line.sm{height:38px;padding:0 16px;font-size:14px;border-width:1px;cursor:pointer}
+.as-ta{height:auto;min-height:120px;resize:vertical;line-height:21px;padding:12px 14px}
+.as-prev{position:sticky;top:110px}
+.as-prev .card{pointer-events:none}
+.as-bar{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--dark);color:#fff;border-radius:16px;padding:10px 10px 10px 20px;display:flex;align-items:center;gap:24px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:30;transition:transform .2s;width:min(620px,calc(100% - 32px));justify-content:space-between}
+.as-bar.show{transform:translate(-50%,0)}
+.as-bar>div{display:flex;align-items:center;gap:16px}
+.as-bar .ulink{color:#fff;font-size:14px}
+.as-bar .btn-dark{background:#fff;color:var(--ink);height:42px;padding:0 20px;font-size:15px}
+.as-bar .btn-dark:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:860px){
+  .as{padding:22px 0 140px}
+  .as-head{flex-direction:column;align-items:stretch}.as-head h1{font-size:24px}
+  .as-head .btn-line{justify-content:center}
+  .as-grid{grid-template-columns:1fr}
+  .as-prev{position:static;order:-1}
+  .as-prev .card{max-width:320px;margin:0 auto 6px}
+  .as .ob-card{padding:18px 16px 6px}
+  .as-opt{grid-template-columns:1fr}
+  .as-bar{bottom:96px;padding:8px 8px 8px 16px;gap:10px}.as-bar>span{font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -1181,6 +1242,7 @@ function route(){
   if(r==='bookings') return Bookings();
   if(r==='saved') return Saved();
   if(r==='onboarding') return Onboarding();
+  if(r==='alum') return AlumSettings();
   Home();
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -1226,7 +1288,7 @@ function Home(){
       <div class="rowhead rh-rec" style="margin-top:20px"><h2 class="h2">Recommended to meet</h2><div style="display:flex;gap:22px;align-items:center">${arrows('rc')}<a class="ulink" href="#/browse">See All</a></div></div>
       <div class="scroller" id="rc">${rec.map(a=>`
         <div class="rec" data-go="${a.id}">
-          <div class="ph"><img src="${a.img}" alt="">${a.fav?'<span class="tag">Student Favourite</span>':''}<span class="rate">${I.star}${a.rating}<i>(${a.reviews})</i></span></div>
+          <div class="ph"><img src="${a.img}" alt="">${a.fav?'<span class="tag">Student Favourite</span>':''}<span class="rate">${a.isNew?'New':`${I.star}${a.rating}<i>(${a.reviews})</i>`}</span></div>
           <div class="nm">${a.name}</div><div class="sm"><b>${a.role}</b> at <b>${a.co}</b></div><div class="st">Studied at <b>${a.uni}</b></div>
         </div>`).join('')}</div>
       <div class="viewall"><a class="btn-line" href="#/browse">View All</a></div>
@@ -1262,7 +1324,7 @@ function card(a,saved){
     <div class="sm"><b>${a.role}</b> at <b>${a.co}</b></div>
     <div class="st">Studied at <b>${a.uni}</b></div>
     <div class="stats">
-      <div><b>${I.star}${a.rating}</b><span>Rating (${a.reviews})</span></div>
+      <div>${a.isNew?'<b>New</b><span>No reviews yet</span>':`<b>${I.star}${a.rating}</b><span>Rating (${a.reviews})</span>`}</div>
       <div><b>${a.course}'${a.yr}</b><span>Degree</span></div>
       <div><b>₹ ${p}${p!==a.price?` <s>₹${a.price}</s>`:''}</b><span>for 15 Min</span></div>
     </div>
@@ -1393,13 +1455,13 @@ function Profile(id){
         <div class="phead">
           <div class="ava"><img src="${a.img}" alt=""><span class="vb">${I.verified}</span></div>
           <div class="who"><h1>${a.name}</h1><div class="role">${a.role} <span>at</span> ${a.co}</div><div class="edu">${a.course}'${a.yr} · ${a.uni}</div></div>
-          <div class="bigrate"><b>${I.star}${a.rating}</b><a id="toRev">${a.reviews} Reviews</a></div>
+          <div class="bigrate">${a.isNew?'<b>New</b><a id="toRev">No reviews yet</a>':`<b>${I.star}${a.rating}</b><a id="toRev">${a.reviews} Reviews</a>`}</div>
         </div>
         <div class="pfeats">
           ${a.fav?`<div class="pfeat"><img src="img/f-favourite.png" alt=""><div><b>Student favourite</b><p>One of the most-loved alumni on Alumni Connect, based on ratings and reviews.</p></div></div>`:''}
           <div class="pfeat"><img src="img/f-verified.png" alt=""><div><b>Verified alumni</b><p>Education verified with a university email and degree certificate.</p></div></div>
           <div class="pfeat"><img src="img/f-protected.png" alt=""><div><b>Protected booking on YourDegree</b><p>We hold your payment until the call ends. If ${a.first} cancels or doesn't join, you get a full refund.</p></div></div>
-          <div class="pfeat"><img src="img/f-replies.png" alt=""><div><b>Replies within ${a.reply} hours</b><p>${a.calls} calls completed with students and parents.</p></div></div>
+          <div class="pfeat"><img src="img/f-replies.png" alt=""><div><b>Replies within ${a.reply} hours</b><p>${a.calls?`${a.calls} calls completed with students and parents.`:'New on Alumni Connect and ready for first calls.'}</p></div></div>
         </div>
         <div class="tabs">
           <button data-tab="ov" class="${P.tab==='ov'?'on':''}">Overview</button>
@@ -1475,7 +1537,7 @@ function bookCard(a){
   return `<h4>Book a session with ${a.first}</h4>
     <div class="priceline"><span class="p">${rupee(pay)}</span>${fc?`<s>${rupee(base)}</s>`:''}<span class="for">${durLabel}</span>${fc?'<span class="disc">25% off your first call</span>':''}</div>
     <div class="bsec">
-      <div class="brow"><span>Duration</span><div class="step"><button id="durMinus" ${P.dur<=15?'disabled':''} aria-label="Shorter">${I.minus}</button><b>${P.dur} Min</b><button id="durPlus" ${P.dur>=60?'disabled':''} aria-label="Longer">${I.plus}</button></div></div>
+      <div class="brow"><span>Duration</span><div class="step"><button id="durMinus" ${P.dur<=15?'disabled':''} aria-label="Shorter">${I.minus}</button><b>${P.dur} Min</b><button id="durPlus" ${P.dur>=(a.maxDur||60)?'disabled':''} aria-label="Longer">${I.plus}</button></div></div>
       <div class="brow"><span>Date</span><div class="datebtn"><button class="nav" id="dprev" aria-label="Previous day">${I.l}</button><button class="val" id="dopen">${d?fmtLong(d):'No dates available'}</button><button class="nav" id="dnext" aria-label="Next day">${I.r}</button></div>
         ${P.calOpen?calendar(a):''}</div>
       <div class="brow" style="padding-bottom:2px"><span>Time (IST)</span></div>
@@ -1484,7 +1546,7 @@ function bookCard(a){
     <div class="cta"><button class="btn-dark" id="bookBtn" ${P.slot?'':'disabled'}>Book a call</button></div>`;
 }
 function slotTaken(a,d,s){
-  if(d.getTime()===today.getTime()){const now=new Date();if(parseSlot(s)<=now.getHours()*60+now.getMinutes()+60)return true}
+  {const t=new Date(d);t.setMinutes(parseSlot(s));if(t-Date.now()<(a.notice||1)*3600e3)return true}
   return S.bookings.some(b=>b.aid===a.id&&b.date===d.toDateString()&&b.slot===s);
 }
 function calendar(a){
@@ -1863,18 +1925,115 @@ function obStatus(u){
     <img class="ob-ill" src="img/f-verified.png" alt="">
     <span class="st-pill" style="--c:${v?'#1a9a5a':'#e8a317'}">${v?'Verified':'Verification in progress'}</span>
     <h1>${v?'You’re verified! Your profile is live':'Thanks! We’re verifying your details'}</h1>
-    <p class="ob-sub">${v?'Learners can now find and book you on Alumni Connect.':`This usually takes <b>24–48 hours</b>. We’ll message you at +91 ${u.phone} and ${esc(u.email)} as soon as it’s done.`}</p>
+    <p class="ob-sub">${v?'Learners can now find and book you on Alumni Connect. Set your price, the times you’re free and how bookings work.':`This usually takes <b>24–48 hours</b>. We’ll message you at +91 ${u.phone} and ${esc(u.email)} as soon as it’s done.`}</p>
     <div class="ob-card ob-tl">
       <div class="t ok"><span class="d">${I.tick}</span><div><b>Profile submitted</b><small>${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}</small></div></div>
       <div class="t ${v?'ok':'wip'}"><span class="d">${v?I.tick:''}</span><div><b>${v?'Role verified':'Checking your role'}</b><small>${esc(r.title)} at ${esc(r.co)} · ${pf(r)}</small></div>${v?'':'<em>In review</em>'}</div>
       <div class="t ${v?'ok':'wip'}"><span class="d">${v?I.tick:''}</span><div><b>${v?'Degree verified':'Checking your degree'}</b><small>${e.course} ${e.yr}, ${esc(e.uni)} · ${pf(e)}</small></div>${v?'':'<em>In review</em>'}</div>
       <div class="t ${v?'ok':''}"><span class="d">${v?I.tick:''}</span><div><b>Profile goes live</b><small>Learners can book calls with you</small></div></div>
     </div>
-    <div class="ob-acts"><a class="btn-dark" href="#/browse">Browse Alumni</a>${v?'':'<button class="btn-line" id="obEdit">Edit details</button>'}</div>
+    <div class="ob-acts">${v?'<a class="btn-dark" href="#/alum">Set up your price and availability</a><a class="btn-line" href="#/alumni/me'+u.phone+'">View your profile</a>':'<a class="btn-dark" href="#/browse">Browse Alumni</a><button class="btn-line" id="obEdit">Edit details</button>'}</div>
     ${v?'':`<button class="demo-ap" id="obDemo">Demo: mark as verified</button>`}
   </div></div>`;
   const ed=$('#obEdit'); if(ed) ed.onclick=()=>{O.status='';O.step=3;saveUser();drawMe();Onboarding()};
-  const dm=$('#obDemo'); if(dm) dm.onclick=()=>{O.status='verified';saveUser();toast('Verified · your profile is live');Onboarding()};
+  const dm=$('#obDemo'); if(dm) dm.onclick=()=>{O.status='verified';u.alum=u.alum||defaultAlum(u);saveUser();syncAlumni();toast('Verified · your profile is live');Onboarding()};
+}
+
+
+/* ============ ALUM PROFILE SETTINGS (after verification) ============ */
+const ALL_SLOTS=['07:00 AM','08:00 AM','09:00 AM','12:00 PM','01:00 PM','05:00 PM','06:00 PM','06:30 PM','07:00 PM','08:00 PM','09:00 PM','09:30 PM','10:00 PM'];
+function defaultAlum(u){const o=u.onb;return {price:149,maxDur:60,off:[0],slots:['07:00 PM','08:00 PM','09:00 PM'],instant:true,notice:3,reply:6,
+  topics:['career','place','work'],headline:'',about:'',photo:'',paused:false}}
+function avatarURI(name){const t=initials(name);return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#f3e7e4"/><text x="200" y="235" font-family="Arial,sans-serif" font-size="130" font-weight="700" fill="#b3261e" text-anchor="middle">${t}</text></svg>`)}
+function alumFromUser(u){
+  const o=u.onb,c=u.alum,r=o.role,e=o.edu,yy=(+e.yr)%100;
+  const cf=(Object.values(COURSES).flat().find(x=>x[0]===e.course)||[0,e.course])[1];
+  const a={id:'me'+u.phone,mine:true,isNew:true,name:u.name,first:u.name.split(' ')[0],img:c.photo||avatarURI(u.name),role:r.title,co:r.co,course:e.course,yr:yy,uni:e.uni,mode:e.mode,
+    rating:0,reviews:0,calls:0,reply:c.reply,price:+c.price,fav:false,topics:c.topics,off:c.off,slots:[...c.slots].sort((x,y)=>parseSlot(x)-parseSlot(y)),field:r.field,maxDur:c.maxDur,notice:c.notice,instant:c.instant,courseFull:cf};
+  a.headline=c.headline.trim()||`${a.role} at ${a.co} · ${a.course}'${String(yy).padStart(2,'0')}, ${a.uni} (${a.mode})`;
+  a.about=c.about.trim()?c.about.trim().split(/\n\s*\n/):[`I studied ${a.course} at ${a.uni} (${a.mode.toLowerCase()}) and now work as ${a.role} at ${a.co}.`,`Happy to talk honestly about what the programme is really like and what it took to get where I am.`];
+  a.edu=[[a.uni,cf,`Graduated ${e.yr} · ${a.mode}`,''],...(o.edu2||[]).map(x=>[x.uni,x.course,`Graduated ${x.yr}`,''])];
+  a.exp=[[r.title,r.co,`${r.sm} ${r.sy} - ${r.cur?'Present':''}`],...(o.past||[]).map(x=>[x.title,x.co,`${x.from} - ${x.to}`])];
+  return a}
+function syncAlumni(){
+  for(let i=A.length-1;i>=0;i--) if(A[i].mine) A.splice(i,1);
+  const list=[...AUTH.accounts]; if(AUTH.user&&!list.some(x=>x.phone===AUTH.user.phone)) list.push(AUTH.user);
+  list.forEach(u=>{const x=AUTH.user&&AUTH.user.phone===u.phone?AUTH.user:u;
+    if(x.role==='alum'&&x.onb&&x.onb.status==='verified'&&x.alum&&!x.alum.paused) A.push(alumFromUser(x))});
+}
+function AlumSettings(){
+  const u=AUTH.user;
+  if(!u||u.role!=='alum'){location.hash='#/';return}
+  if(!u.onb||u.onb.status!=='verified'){location.hash='#/onboarding';return}
+  if(!u.alum){u.alum=defaultAlum(u);saveUser();syncAlumni()}
+  let c=JSON.parse(JSON.stringify(u.alum)); let dirty=false;
+  const DAYS=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
+  const valid=()=>c.price>=49&&c.price<=999&&c.slots.length&&c.off.length<7&&c.topics.length;
+  const draw=()=>{
+    const a=alumFromUser({...u,alum:c});
+    $('#app').innerHTML=`<div class="wrap"><div class="as">
+      <div class="as-head"><div><h1>Your alum profile</h1><p>Set your price, when you’re free and how learners can book you.</p></div>
+        <a class="btn-line" href="#/alumni/${a.id}">View public profile</a></div>
+      <div class="as-live ${c.paused?'off':''}"><span class="dot"></span><div><b>${c.paused?'Bookings paused':'Live · accepting bookings'}</b><small>${c.paused?'Your profile is hidden from Browse Alumni until you turn bookings back on.':'Learners can find you in Browse Alumni and book a call.'}</small></div>
+        <button class="sw ${c.paused?'':'on'}" id="asPause" role="switch" aria-checked="${!c.paused}" aria-label="Accepting bookings"><span></span></button></div>
+      <div class="as-grid"><div>
+        <section class="ob-card"><h3>Price</h3><p class="ob-hint">What learners pay for a 15-minute call. Longer calls are priced in proportion.</p>
+          <div class="as-price"><span>₹</span><input id="asPrice" inputmode="numeric" value="${c.price}" aria-label="Price for 15 minutes"><small>for 15 min</small></div>
+          <div class="chips">${[99,149,199,249,299].map(v=>`<button class="chip ${+c.price===v?'on':''}" data-pv="${v}">₹${v}</button>`).join('')}</div>
+          ${c.price<49||c.price>999?'<p class="aerr" style="margin:-8px 0 14px">Set a price between ₹49 and ₹999</p>':''}
+          <div class="ob-l">Longest call you’ll take</div>
+          <div class="chips">${[15,30,45,60].map(v=>`<button class="chip ${c.maxDur===v?'on':''}" data-md="${v}">${v} min</button>`).join('')}</div>
+          <div class="as-tbl">${[15,30,45,60].filter(d=>d<=c.maxDur).map(d=>`<div><small>${d} min</small><b>${rupee(Math.round(c.price*d/15))}</b></div>`).join('')}</div>
+          <p class="ob-hint" style="margin-top:-4px">Learners booking their first call see a 25% first-call discount on YourDegree.</p></section>
+        <section class="ob-card"><h3>Availability</h3><p class="ob-hint">Days and times learners can book. Times are in IST.</p>
+          <div class="ob-l">Days</div><div class="chips">${DAYS.map(([d,n])=>`<button class="chip ${c.off.includes(d)?'':'on'}" data-day="${d}">${n}</button>`).join('')}</div>
+          ${c.off.length===7?'<p class="aerr" style="margin:-8px 0 14px">Pick at least one day</p>':''}
+          <div class="ob-l">Time slots <small class="as-n">${c.slots.length} selected</small></div><div class="chips">${ALL_SLOTS.map(sl=>`<button class="chip ${c.slots.includes(sl)?'on':''}" data-sl="${sl}">${sl}</button>`).join('')}</div>
+          ${c.slots.length?'':'<p class="aerr" style="margin:-8px 0 14px">Pick at least one time slot</p>'}</section>
+        <section class="ob-card"><h3>Booking settings</h3>
+          <div class="ob-l">How learners book</div>
+          <div class="as-opt">${[[true,'Instant booking','Learners book any open slot straight away'],[false,'Approve each request','You accept or decline within your reply time']].map(([v,t,d])=>`<button class="${c.instant===v?'on':''}" data-inst="${v}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+          <div class="ob-g2"><div><div class="ob-l">Minimum notice</div><select class="ain" id="asNotice">${[1,3,6,12,24].map(h=>`<option value="${h}" ${c.notice===h?'selected':''}>${h} hour${h>1?'s':''} before the call</option>`).join('')}</select></div>
+            <div><div class="ob-l">Usual reply time</div><select class="ain" id="asReply">${[2,4,6,12,24].map(h=>`<option value="${h}" ${c.reply===h?'selected':''}>Within ${h} hours</option>`).join('')}</select></div></div></section>
+        <section class="ob-card"><h3>Your profile</h3>
+          <div class="as-photo"><img src="${a.img}" alt=""><div><label class="btn-line sm"><input type="file" accept="image/*" id="asPhoto" hidden>${c.photo?'Change photo':'Upload photo'}</label>${c.photo?'<button class="ulink" id="asPhotoRm">Remove</button>':''}<small>A clear, friendly photo gets more bookings</small></div></div>
+          <div class="ob-l">Headline</div><input class="ain" id="asHead" maxlength="120" placeholder="${esc(a.headline)}" value="${esc(c.headline)}">
+          <div class="ob-l">About you</div><textarea class="ain as-ta" id="asAbout" rows="5" placeholder="What you studied, what you do now, and what learners can ask you about">${esc(c.about)}</textarea>
+          <div class="ob-l">Can help with</div><div class="chips">${TOPICS.map(t=>`<button class="chip ${c.topics.includes(t.id)?'on':''}" data-tp="${t.id}">${T[t.id]||''}${t.n}</button>`).join('')}</div>
+          ${c.topics.length?'':'<p class="aerr" style="margin:-8px 0 14px">Pick at least one topic</p>'}</section>
+      </div>
+      <aside class="as-prev"><div class="ob-l">How learners see you</div>${card(a)}</aside></div>
+      <div class="as-bar ${dirty?'show':''}"><span>You have unsaved changes</span><div><button class="ulink" id="asReset">Discard</button><button class="btn-dark" id="asSave" ${valid()?'':'disabled'}>Save changes</button></div></div>
+    </div></div>`;
+    wire();
+  };
+  const ch=fn=>{fn();dirty=true;draw()};
+  const wire=()=>{
+    const q=x=>$(x),all=(x,f)=>document.querySelectorAll(x).forEach(f);
+    document.querySelectorAll('.as-prev button,.as-prev [data-go]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation()}});
+    q('#asPause').onclick=()=>ch(()=>{c.paused=!c.paused});
+    const pr=q('#asPrice');pr.oninput=()=>{pr.value=pr.value.replace(/\D/g,'').slice(0,3);c.price=+pr.value||0;dirty=true;
+      const bar=q('.as-bar');bar.classList.add('show');const sv=q('#asSave');sv.disabled=!valid();
+      const t=q('.as-tbl');t.innerHTML=[15,30,45,60].filter(d=>d<=c.maxDur).map(d=>`<div><small>${d} min</small><b>${rupee(Math.round(c.price*d/15))}</b></div>`).join('')};
+    pr.onchange=()=>setTimeout(()=>{if(document.contains(pr))draw()},0);
+    all('[data-pv]',b=>b.onclick=()=>ch(()=>{c.price=+b.dataset.pv}));
+    all('[data-md]',b=>b.onclick=()=>ch(()=>{c.maxDur=+b.dataset.md}));
+    all('[data-day]',b=>b.onclick=()=>ch(()=>{const d=+b.dataset.day;c.off=c.off.includes(d)?c.off.filter(x=>x!==d):[...c.off,d]}));
+    all('[data-sl]',b=>b.onclick=()=>ch(()=>{const v=b.dataset.sl;c.slots=c.slots.includes(v)?c.slots.filter(x=>x!==v):[...c.slots,v]}));
+    all('[data-inst]',b=>b.onclick=()=>ch(()=>{c.instant=b.dataset.inst==='true'}));
+    all('[data-tp]',b=>b.onclick=()=>ch(()=>{const v=b.dataset.tp;c.topics=c.topics.includes(v)?c.topics.filter(x=>x!==v):[...c.topics,v]}));
+    q('#asNotice').onchange=e=>ch(()=>{c.notice=+e.target.value});
+    q('#asReply').onchange=e=>ch(()=>{c.reply=+e.target.value});
+    const hd=q('#asHead');hd.oninput=()=>{c.headline=hd.value;dirty=true;q('.as-bar').classList.add('show')};
+    const ab=q('#asAbout');ab.oninput=()=>{c.about=ab.value;dirty=true;q('.as-bar').classList.add('show')};
+    const ph=q('#asPhoto');ph.onchange=()=>{const f=ph.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Please choose an image');return}
+      const im=new Image();im.onload=()=>{const z=360,cv=document.createElement('canvas');cv.width=cv.height=z;const k=Math.min(im.width,im.height);
+        cv.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);ch(()=>{c.photo=cv.toDataURL('image/jpeg',.82)});URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+    const prm=q('#asPhotoRm');if(prm)prm.onclick=()=>ch(()=>{c.photo=''});
+    q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));dirty=false;draw()};
+    q('#asSave').onclick=()=>{if(!valid())return;u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
+  };
+  draw();
 }
 
 /* ============ SIGN UP / LOG IN ============ */
@@ -1944,7 +2103,7 @@ function openAuth(o){
       if(st.mode==='login'){ if(st.otp!=='1234'){st.err='That code isn’t right. Try again.';st.otp='';draw();return}
         AUTH.user=find(st.phone); saveAuth(); clearInterval(timer); closeModal(); drawMe(); toast(`Welcome back, ${AUTH.user.name.split(' ')[0]}!`); if(o.then)o.then(); else route(); return}
       const u={name:st.name.trim(),phone:st.phone,email:st.email,role:st.role};
-      AUTH.accounts.push(u); AUTH.user=u; saveAuth(); clearInterval(timer); closeModal(); drawMe();
+      AUTH.accounts.push(u); AUTH.user=u; saveAuth(); clearInterval(timer); closeModal(); drawMe(); syncAlumni();
       if(st.role==='alum'){toast(`Welcome, ${u.name.split(' ')[0]}! Let’s set up your alum profile`);if(location.hash==='#/onboarding')route();else location.hash='#/onboarding';return}
       toast(`Welcome, ${u.name.split(' ')[0]}! Your account is ready`);
       if(o.then)o.then(); else route();
@@ -1961,7 +2120,7 @@ $('#meBtn').onclick=()=>{
   const u=AUTH.user;
   m.innerHTML=(u?`<div class="mu"><b>${esc(u.name)}</b><small>+91 ${u.phone} · ${u.role==='alum'?'Alum':'Learner'}</small></div>`
     :`<div class="mauth"><button class="btn-red" id="mSign">Sign up</button><button class="btn-line" id="mLog">Log in</button></div>`)+
-    (u&&u.role==='alum'?`<button data-h="#/onboarding" class="mob">Alum profile<small>${!u.onb||!u.onb.status?'Finish setting up':u.onb.status==='verified'?'Verified ✓':'Verification in progress'}</small></button>`:'')+
+    (u&&u.role==='alum'?(u.onb&&u.onb.status==='verified'?`<button data-h="#/alum" class="mob">Alum profile<small class="g">Price, availability and settings</small></button>`:`<button data-h="#/onboarding" class="mob">Alum profile<small>${!u.onb||!u.onb.status?'Finish setting up':'Verification in progress'}</small></button>`):'')+
     `<button data-h="#/bookings">My Booking</button><button data-h="#/saved">Saved Alumni</button>${u?'<button id="mOut">Log out</button>':''}<button id="rst">Reset demo</button>`;
   document.body.appendChild(m);
   const mb=(id,fn)=>{const x=m.querySelector(id);if(x)x.onclick=()=>{m.remove();fn()}};
@@ -1973,6 +2132,7 @@ $('#meBtn').onclick=()=>{
 
 document.querySelectorAll('.yf h4').forEach(h=>h.onclick=()=>{if(matchMedia('(max-width:860px)').matches)h.parentElement.classList.toggle('open')});
 drawMe();
+syncAlumni();
 route();
 </script>
 </body>
