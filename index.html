@@ -707,6 +707,23 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
 .bsheet.qb.calmode .bx,.bsheet.qb.calmode .qbv{display:none}
 .qbv{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.bsheet.qb{width:100%;padding:10px 24px calc(20px + env(safe-area-inset-bottom))}.bsheet.qb .bx{top:34px;right:20px}.bsheet.qb .book h4{font-size:16px}}
+
+/* ---- Browse sort ---- */
+.sortbar{display:flex;align-items:center;justify-content:space-between;margin:-18px 0 20px}
+.sortbar #rcount{font-size:15px;color:var(--ink2)}
+.sortdd{position:relative}
+.sortbtn{display:flex;align-items:center;gap:6px;height:42px;padding:0 16px;border:1px solid #d9d9dc;border-radius:40px;font-size:15px;background:#fff}
+.sortbtn .sl{color:var(--muted)}
+.sortbtn b{font-weight:600}
+.sortbtn svg{width:16px;height:16px;transition:transform .15s}
+.sortbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sortmenu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:20;background:#fff;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.16);padding:8px;min-width:230px}
+.sortmenu.open{display:block}
+.sortmenu button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:11px 12px;border-radius:10px;font-size:15px}
+.sortmenu button:hover{background:#f4f4f5}
+.sortmenu button.on{font-weight:600}
+.sortmenu svg{width:16px;height:16px}
+@media (max-width:860px){.sortbar{margin:-6px 0 14px}.sortbtn{height:38px;padding:0 12px;font-size:14px}.sortbar #rcount{font-size:14px}}
 </style>
 </head>
 <body>
@@ -790,7 +807,7 @@ const TOPICS = [
 ];
 const MODES = [{id:'any',n:'Any mode'},{id:'Online',n:'Online',i:'laptop'},{id:'On-campus',n:'On-campus',i:'home'},{id:'Distance',n:'Distance',i:'book'}];
 const PRICES = [{id:'any',n:'Any',v:1e9},{id:100,n:'Up to ₹100',v:100},{id:200,n:'Up to ₹200',v:200},{id:300,n:'Up to ₹300',v:300}];
-const SORTS = [{id:'rec',n:'Recommended'},{id:'rating',n:'Highest rated'},{id:'price',n:'Lowest price'},{id:'batch',n:'Most recent batch'}];
+const SORTS=[['rec','Recommended'],['rating','Highest rated'],['reviews','Most reviewed'],['plow','Price: low to high'],['phigh','Price: high to low'],['batch','Most recent batch'],['reply','Fastest reply']];
 const COURSES = {
   Postgraduate:[['MBA','Master of Business Administration (MBA)','mba'],['MA','Master of Arts (MA)','ma'],['MCA','Master of Computer Applications (MCA)','mca'],['M.Com','Master of Commerce (M.Com)','mcom'],['M.Sc','Master of Science (M.Sc)','msc'],['MLIS','Master of Library and Information Science (MLIS)','mlis'],['MSW','Master of Social Work (MSW)','msw'],['PGDCA','Post Graduate Diploma in Computer Applications (PGDCA)','pgdca']],
   Undergraduate:[['BBA','Bachelor of Business Administration (BBA)','bba'],['BCA','Bachelor of Computer Applications (BCA)','bca'],['B.Com','Bachelor of Commerce (B.Com)','bcom'],['BA','Bachelor of Arts (BA)','ba'],['BLIS','Bachelor of Library and Information Science (BLIS)','blis'],['B.Ed','Bachelor of Education (B.Ed)','bed'],['B.Sc','Bachelor of Science (B.Sc)','bsc'],['BSW','Bachelor of Social Work (BSW)','bsw']],
@@ -845,7 +862,7 @@ const saved0 = JSON.parse(localStorage.getItem(LS)||'null');
 const S = {
   saved: new Set(saved0?saved0.saved:A.filter(a=>['meera','ananya'].includes(a.id)).map(a=>a.id)),
   bookings: saved0?saved0.bookings.filter(b=>b.mode!=='dm'):[],
-  q:'', f: blankF(),
+  q:'', f: blankF(), sort:'rec',
   prof: {tab:'ov', dur:15, date:null, slot:null, calOpen:false, calMonth:null, reviewsShown:3},
   pending: saved0&&saved0.pending?saved0.pending:demoPending(),
   history: saved0&&saved0.history?saved0.history:demoHistory(),
@@ -906,10 +923,10 @@ function filtered(f=S.f,q=S.q){
     if(f.price!=='any' && p>f.price) return false;
     return true;
   });
-  const by={rating:(x,y)=>y.rating-x.rating||y.reviews-x.reviews, price:(x,y)=>x.price-y.price, batch:(x,y)=>y.yr-x.yr, rec:(x,y)=>(y.fav-x.fav)||(y.rating*Math.log(y.reviews+1)-x.rating*Math.log(x.reviews+1))};
-  return r.sort(by[f.sort]);
+  const by={rating:(x,y)=>y.rating-x.rating||y.reviews-x.reviews, reviews:(x,y)=>y.reviews-x.reviews, plow:(x,y)=>x.price-y.price, phigh:(x,y)=>y.price-x.price, batch:(x,y)=>y.yr-x.yr, reply:(x,y)=>x.reply-y.reply||y.rating-x.rating, rec:(x,y)=>(y.fav-x.fav)||(y.rating*Math.log(y.reviews+1)-x.rating*Math.log(x.reviews+1))};
+  return r.sort(by[S.sort]||by.rec);
 }
-const fCount = f=>(f.unis.length?1:0)+(f.courses.length?1:0)+(f.mode!=='any'?1:0)+f.topics.length+(f.price!=='any'?1:0)+(f.sort!=='rec'?1:0);
+const fCount = f=>(f.unis.length?1:0)+(f.courses.length?1:0)+(f.mode!=='any'?1:0)+f.topics.length+(f.price!=='any'?1:0);
 
 /* ============ router ============ */
 function route(){
@@ -1016,13 +1033,23 @@ function Browse(){
       <label class="search">${I.search}<input id="q" placeholder="Search by Name, Company and College" value="${esc(S.q)}"></label>
       <button class="fbtn ${n?'act':''}" id="fbtn" aria-label="Filters">${I.filter}<span class="ft"> Filters</span>${n?`<span class="cnt">${n}</span>`:''}</button>
     </div>
+    <div class="sortbar"><span id="rcount"></span>
+      <div class="sortdd"><button class="sortbtn" id="sortbtn" aria-haspopup="listbox" aria-expanded="false"><span class="sl">Sort by:</span> <b id="sortlbl"></b>${I.chev}</button>
+      <div class="sortmenu" id="sortmenu" role="listbox"></div></div></div>
     <div id="res"></div>
   </div>`;
+  const drawSort=()=>{$('#sortlbl').textContent=SORTS.find(x=>x[0]===S.sort)[1];
+    $('#sortmenu').innerHTML=SORTS.map(x=>`<button role="option" aria-selected="${S.sort===x[0]}" class="${S.sort===x[0]?'on':''}" data-sort="${x[0]}">${x[1]}${S.sort===x[0]?I.tick:''}</button>`).join('');
+    document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.sort=b.dataset.sort;closeSort();drawSort();draw()})};
+  const closeSort=()=>{$('#sortmenu').classList.remove('open');$('#sortbtn').setAttribute('aria-expanded','false')};
+  $('#sortbtn').onclick=e=>{e.stopPropagation();const m=$('#sortmenu');m.classList.toggle('open');$('#sortbtn').setAttribute('aria-expanded',m.classList.contains('open'))};
+  document.onclick=e=>{if(!e.target.closest('.sortdd')&&$('#sortmenu'))closeSort()};
   const draw=()=>{const r=filtered();
+    $('#rcount').textContent=`${r.length} alumni`;
     $('#res').innerHTML=r.length?`<div class="grid" style="padding-bottom:80px">${r.map(a=>card(a)).join('')}</div>`:
       `<div class="empty"><b>No alumni match these filters</b>Try removing a filter or searching for something else.<br><br><button class="btn-line" id="clr">Clear all filters</button></div>`;
     wireCards(); const c=$('#clr'); if(c)c.onclick=()=>{S.f=blankF();S.q='';Browse()};};
-  draw();
+  drawSort(); draw();
   $('#q').oninput=e=>{S.q=e.target.value;draw()};
   $('#fbtn').onclick=openFilters;
 }
@@ -1046,7 +1073,6 @@ function openFilters(){
     if(f.mode!=='any') s.push(['mode',f.mode,f.mode]);
     f.topics.forEach(t=>s.push(['topic',t,TOPICS.find(x=>x.id===t).n]));
     if(f.price!=='any') s.push(['price',f.price,'Up to ₹'+f.price]);
-    if(f.sort!=='rec') s.push(['sort',f.sort,SORTS.find(x=>x.id===f.sort).n]);
     return s;
   };
   const draw=()=>{
@@ -1074,7 +1100,6 @@ function openFilters(){
         <div class="sec"><h3>How they studied</h3><div class="chips">${MODES.map(m=>chip(f.mode===m.id,m.n,m.i,`data-mode="${m.id}"`)).join('')}</div></div>
         <div class="sec"><h3>What you want to ask about</h3><div class="chips">${TOPICS.map(t=>chip(f.topics.includes(t.id),t.n,t.id,`data-topic="${t.id}"`)).join('')}</div></div>
         <div class="sec"><h3>Call price <small>(for 15 min)</small></h3><div class="chips">${PRICES.map(p=>chip(f.price===p.id,p.n,null,`data-price="${p.id}"`)).join('')}</div></div>
-        <div class="sec"><h3>Sort by</h3><div class="chips">${SORTS.map(s=>chip(f.sort===s.id,s.n,null,`data-sort="${s.id}"`)).join('')}</div></div>
       </div>
       <div class="mf"><button class="ulink" id="fclr">Clear all</button><button class="btn-red" id="fgo" ${n?'':'disabled'}>Show ${n} alumni</button></div>
     </div></div>`;
@@ -1088,7 +1113,6 @@ function openFilters(){
     on('[data-mode]',b=>{f.mode=b.dataset.mode;openDD=null});
     on('[data-topic]',b=>{const t=b.dataset.topic;f.topics=f.topics.includes(t)?f.topics.filter(x=>x!==t):[...f.topics,t];openDD=null});
     on('[data-price]',b=>{f.price=b.dataset.price==='any'?'any':+b.dataset.price;openDD=null});
-    on('[data-sort]',b=>{f.sort=b.dataset.sort;openDD=null});
     on('[data-rm]',b=>{const [k,v]=b.dataset.rm.split('|');
       if(k==='uni')f.unis=f.unis.filter(x=>x!==v); if(k==='course')f.courses=f.courses.filter(x=>x!==v);
       if(k==='mode')f.mode='any'; if(k==='topic')f.topics=f.topics.filter(x=>x!==v); if(k==='price')f.price='any'; if(k==='sort')f.sort='rec';});
