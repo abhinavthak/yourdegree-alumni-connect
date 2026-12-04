@@ -375,7 +375,6 @@ section.block{padding:52px 0 0}
   .searchrow{gap:10px;padding-bottom:22px}
   .search{width:auto;flex:1}
   .search input{height:50px;font-size:15px}.search svg{top:13px}
-  .fbtn{height:50px;width:auto;padding:0 16px;flex:none}
   .search input::placeholder{font-size:14px}
   .prof{grid-template-columns:1fr;padding-top:24px}
   .book{position:static}
@@ -557,11 +556,6 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
   .searchrow{gap:10px;padding:8px 0 20px}
   .search input{height:46px;font-size:14.5px;padding-left:42px;border-width:1px}
   .search svg{left:15px;top:12px;width:20px;height:20px}
-  .fbtn{width:46px;height:46px;padding:0;border-radius:50%;border:1.5px solid var(--ink);flex:none;gap:0}
-  .fbtn .ft{display:none}
-  .fbtn svg{width:22px;height:22px}
-  .fbtn.act{border-width:3px}
-  .fbtn .cnt{top:-5px;right:-5px;width:20px;height:20px;font-size:11px}
   /* home */
   .block .h2{text-align:center}
   .rowhead.rh-rec{justify-content:center}
@@ -708,22 +702,38 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
 .qbv{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.bsheet.qb{width:100%;padding:10px 24px calc(20px + env(safe-area-inset-bottom))}.bsheet.qb .bx{top:34px;right:20px}.bsheet.qb .book h4{font-size:16px}}
 
-/* ---- Browse sort ---- */
-.sortbar{display:flex;align-items:center;justify-content:space-between;margin:-18px 0 20px}
-.sortbar #rcount{font-size:15px;color:var(--ink2)}
+/* ---- Browse controls: Filters + Sort by (same pill style) ---- */
+.searchrow{align-items:center}
+.ctrls{display:flex;gap:12px;align-items:center}
 .sortdd{position:relative}
-.sortbtn{display:flex;align-items:center;gap:6px;height:42px;padding:0 16px;border:1px solid #d9d9dc;border-radius:40px;font-size:15px;background:#fff}
+.sortbtn{position:relative;display:flex;align-items:center;gap:8px;height:56px;width:auto;padding:0 22px;border:1.5px solid #d4d4d7;border-radius:40px;font-size:16px;font-weight:400;background:#fff;white-space:nowrap}
 .sortbtn .sl{color:var(--muted)}
 .sortbtn b{font-weight:600}
-.sortbtn svg{width:16px;height:16px;transition:transform .15s}
-.sortbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sortbtn svg{width:18px;height:18px;flex:none}
+.sortdd .sortbtn>svg{transition:transform .15s}
+.sortbtn[aria-expanded="true"]>svg{transform:rotate(180deg)}
+.fbtn.act{border:1.5px solid var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fbtn .cnt{position:absolute;top:-6px;right:-6px;background:var(--dark);color:#fff;border-radius:50%;width:22px;height:22px;font-size:11.5px;display:grid;place-items:center;border:2px solid #fff}
 .sortmenu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:20;background:#fff;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.16);padding:8px;min-width:230px}
 .sortmenu.open{display:block}
 .sortmenu button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:11px 12px;border-radius:10px;font-size:15px}
 .sortmenu button:hover{background:#f4f4f5}
 .sortmenu button.on{font-weight:600}
 .sortmenu svg{width:16px;height:16px}
-@media (max-width:860px){.sortbar{margin:-6px 0 14px}.sortbtn{height:38px;padding:0 12px;font-size:14px}.sortbar #rcount{font-size:14px}}
+@media (max-width:1100px){.searchrow{gap:12px}.search{flex:1;width:auto}}
+@media (max-width:860px){
+  .searchrow{flex-wrap:wrap;gap:10px;padding:8px 0 18px}
+  .search{flex:1 1 100%}
+  .ctrls{width:100%;gap:10px}
+  .ctrls>.fbtn{flex:none}
+  .sortdd{flex:1;min-width:0}
+  .sortbtn{height:42px;padding:0 14px;font-size:14px;border-width:1px;gap:6px}
+  .sortdd .sortbtn{width:100%;justify-content:space-between}
+  .sortdd .sortbtn b{margin-right:auto}
+  .sortbtn svg{width:16px;height:16px}
+  .fbtn.act{border-width:1px}
+  .fbtn .cnt{top:-5px;right:-5px;width:19px;height:19px;font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -1031,11 +1041,10 @@ function Browse(){
   $('#app').innerHTML=`<div class="wrap">
     <div class="searchrow">
       <label class="search">${I.search}<input id="q" placeholder="Search by Name, Company and College" value="${esc(S.q)}"></label>
-      <button class="fbtn ${n?'act':''}" id="fbtn" aria-label="Filters">${I.filter}<span class="ft"> Filters</span>${n?`<span class="cnt">${n}</span>`:''}</button>
-    </div>
-    <div class="sortbar"><span id="rcount"></span>
+      <div class="ctrls"><button class="sortbtn fbtn ${n?'act':''}" id="fbtn" aria-label="Filters">${I.filter}<b class="ft">Filters</b>${n?`<span class="cnt">${n}</span>`:''}</button>
       <div class="sortdd"><button class="sortbtn" id="sortbtn" aria-haspopup="listbox" aria-expanded="false"><span class="sl">Sort by:</span> <b id="sortlbl"></b>${I.chev}</button>
       <div class="sortmenu" id="sortmenu" role="listbox"></div></div></div>
+    </div>
     <div id="res"></div>
   </div>`;
   const drawSort=()=>{$('#sortlbl').textContent=SORTS.find(x=>x[0]===S.sort)[1];
@@ -1045,7 +1054,6 @@ function Browse(){
   $('#sortbtn').onclick=e=>{e.stopPropagation();const m=$('#sortmenu');m.classList.toggle('open');$('#sortbtn').setAttribute('aria-expanded',m.classList.contains('open'))};
   document.onclick=e=>{if(!e.target.closest('.sortdd')&&$('#sortmenu'))closeSort()};
   const draw=()=>{const r=filtered();
-    $('#rcount').textContent=`${r.length} alumni`;
     $('#res').innerHTML=r.length?`<div class="grid" style="padding-bottom:80px">${r.map(a=>card(a)).join('')}</div>`:
       `<div class="empty"><b>No alumni match these filters</b>Try removing a filter or searching for something else.<br><br><button class="btn-line" id="clr">Clear all filters</button></div>`;
     wireCards(); const c=$('#clr'); if(c)c.onclick=()=>{S.f=blankF();S.q='';Browse()};};
