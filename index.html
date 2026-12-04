@@ -1125,7 +1125,7 @@ function card(a,saved){
       <div><b>${a.course}'${a.yr}</b><span>Degree</span></div>
       <div><b>₹ ${p}${p!==a.price?` <s>₹${a.price}</s>`:''}</b><span>for 15 Min</span></div>
     </div>
-    ${saved?`<button class="btn-dark" data-book="${a.id}">${I.video} Book Call</button>`:`<div class="ctas"><button class="btn-dark" data-book="${a.id}">${I.video} Book Call</button><button class="btn-line" data-go="${a.id}">View Details</button></div>`}
+    <div class="ctas"><button class="btn-dark" data-book="${a.id}">${I.video} Book Call</button><button class="btn-line" data-go="${a.id}">View Details</button></div>
   </div>`;
 }
 function wireCards(rerender){
