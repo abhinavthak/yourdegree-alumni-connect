@@ -764,6 +764,57 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
 .deg.jf img{height:62px}
 @media (max-width:860px){.deg.jf img{height:42px}.deg.jf b{font-size:13.5px;line-height:16px;padding:0 6px}}
 .jfblock{padding-top:10px}
+
+/* ---- header account avatar ---- */
+.me .ava{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink2)}
+.me .ava svg{width:22px;height:22px}
+.me .ava.in{background:var(--brand);color:#fff;font-weight:600;font-size:15px;letter-spacing:.3px}
+.menu .mu{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu .mu b{display:block;font-size:15px}.menu .mu small{color:var(--muted);font-size:12.5px}
+.menu .mauth{display:flex;gap:8px;padding:6px 6px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.menu .mauth>*{flex:1;height:40px;padding:0 14px;font-size:14.5px;justify-content:center}
+.menu .mauth .btn-line{border-width:1px}
+.empty2 .alt{margin:16px 0 0;font-size:14.5px}
+/* ---- sign up / log in (yourdegree.com lead-form style) ---- */
+.auth{width:420px;max-width:100%;padding:28px 32px 26px;position:relative;overflow-y:auto}
+.auth h3{text-align:center;font-size:20px;font-weight:600;margin:0 0 6px}
+.auth .asub{text-align:center;color:var(--ink2);font-size:14px;line-height:20px;margin:0 8px 18px}
+.auth .ax{position:absolute;right:18px;top:18px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.auth .ax svg{width:16px;height:16px}
+.arole{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.arole button{border:1px solid #dfe1e6;border-radius:10px;padding:11px 12px;text-align:left;background:#fff}
+.arole button b{display:block;font-size:14.5px;font-weight:600}
+.arole button small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:16px}
+.arole button.on{border:1.5px solid #da202f;background:#fff5f5;box-shadow:inset 0 0 0 .5px #da202f}
+.ain{width:100%;height:44px;border:1px solid #dfe1e6;border-radius:8px;padding:8px 14px;font-size:16px;color:#1a202c;outline:none;margin-bottom:14px;font-family:inherit;background:#fff}
+.ain:focus,.aph:focus-within{border-color:#1a202c}
+.ain::placeholder,.aph input::placeholder{color:#a0a4ab}
+.aph{display:flex;align-items:center;height:44px;border:1px solid #dfe1e6;border-radius:8px;margin-bottom:14px;background:#fff}
+.aph .cc{display:flex;align-items:center;gap:4px;padding:0 12px 0 14px;font-size:15px;border-right:1px solid #dfe1e6;height:24px;flex:none}
+.aph .cc svg{width:14px;height:14px}
+.aph input{flex:1;min-width:0;height:100%;border:0;outline:none;padding:0 12px;font-size:16px;background:none;font-family:inherit;color:#1a202c}
+.aph input:disabled{color:#1a202c;-webkit-text-fill-color:#1a202c;opacity:1}
+.aph .vfy{margin-right:6px;height:32px;padding:0 14px;border-radius:6px;background:#1a202c;color:#fff;font-size:14px;font-weight:500;flex:none}
+.aph .vfy:disabled{background:#e6e7ea;color:#9a9ca1;cursor:not-allowed}
+.aph.ok{border-color:#1a9a5a}
+.aph .vok{display:flex;align-items:center;gap:4px;margin-right:12px;color:#1a9a5a;font-size:14px;font-weight:600;flex:none}
+.aph .vok svg{width:16px;height:16px}
+.otpw{margin:-4px 0 14px;padding:14px;border-radius:10px;background:#f7f7f8}
+.otpw label{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:10px}
+.otp{display:flex;gap:10px}
+.otp input{width:48px;height:48px;border:1px solid #dfe1e6;border-radius:8px;text-align:center;font-size:20px;font-weight:600;outline:none;background:#fff;font-family:inherit}
+.otp input:focus{border-color:#1a202c}
+.otpf{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--muted)}
+.otpw .hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+.aerr{color:#d93a1f;font-size:13px;margin:8px 0 0}
+.auth>.aerr{margin:-6px 0 12px}
+.anote{font-size:13px;color:var(--ink2);background:#f7f7f8;border-radius:8px;padding:10px 12px;margin:-2px 0 14px;line-height:18px}
+.abtn{width:100%;height:44px;border-radius:8px;background:linear-gradient(#ee2c3c,#da202f);color:#fff;font-size:18px;font-weight:500}
+.abtn:disabled{opacity:.5;cursor:not-allowed}
+.atc{text-align:center;font-size:12px;color:#8a8d93;margin:10px 0 0}
+.atc a{text-decoration:underline;color:#555}
+.asw{text-align:center;font-size:14px;margin:16px 0 0;color:var(--ink2)}
+@media (max-width:860px){.auth{width:100%;padding:12px 24px calc(22px + env(safe-area-inset-bottom))}.auth .ax{top:26px}.auth h3{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -779,7 +830,7 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
       <a href="#/saved" data-r="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.6 13.3A5 5 0 0 1 12 6.6a5 5 0 0 1 8.2 4.9"/><circle cx="18" cy="17.5" r="3.6"/><path d="M18 15.9v3.2M16.4 17.5h3.2"/></svg><span class="lf">Saved Alumni</span><span class="ls">Saved</span></a>
     </nav>
     <button class="me" id="meBtn" aria-label="Account menu">
-      <img src="img/a6.jpg" alt="">
+      <span class="ava" id="meAva"></span>
       <span class="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
     </button>
   </div>
@@ -926,6 +977,13 @@ function demoHistory(){return [
 function blankF(){return {unis:[], courses:[], fields:[], mode:'any', topics:[], price:'any', sort:'rec'}}
 function persist(){localStorage.setItem(LS, JSON.stringify({saved:[...S.saved], bookings:S.bookings, pending:S.pending, history:S.history}))}
 const isM=()=>matchMedia('(max-width:860px)').matches;
+const LSA='yd-ac-auth';
+const AUTH=JSON.parse(localStorage.getItem(LSA)||'null')||{user:null,accounts:[{name:'Aarav Gupta',phone:'9876543210',email:'aarav@example.com',role:'learner'}]};
+const saveAuth=()=>localStorage.setItem(LSA,JSON.stringify(AUTH));
+const initials=n=>n.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+function drawMe(){const u=AUTH.user,el=$('#meAva');
+  el.className='ava'+(u?' in':'');
+  el.innerHTML=u?initials(u.name):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>';}
 const firstCall = () => S.bookings.length===0;
 
 /* ============ helpers ============ */
@@ -1318,7 +1376,7 @@ function wireBook(a){
   const prev=el.querySelector('#dprev');if(prev&&P.date){const d=new Date(P.date);d.setDate(d.getDate()-1);let any=false;for(;d>=today;d.setDate(d.getDate()-1))if(isAvail(a,d)){any=true;break}prev.disabled=!any}
   el.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{P.slot=P.slot===b.dataset.slot?null:b.dataset.slot;re()});
   const cal=el.querySelector('#cal'); if(cal) cal.onclick=e=>e.stopPropagation();
-  const bb=el.querySelector('#bookBtn'); if(bb) bb.onclick=()=>openPay(a);
+  const bb=el.querySelector('#bookBtn'); if(bb) bb.onclick=()=>{if(AUTH.user)return openPay(a);restoreBook();openAuth({mode:'signup',why:`to book your call with ${a.first}`,then:()=>openPay(a)})};
   updateMbar(a);
 }
 document.addEventListener('click',e=>{
@@ -1396,6 +1454,8 @@ function dtile(ds){const d=new Date(ds);return `<div class="dt"><small>${DOW[d.g
 function who(a,tile){return `<div class="bc-top">${tile||''}<img src="${a.img}" alt=""><div><b class="nm">${a.name}</b><span class="rl">${a.role} at ${a.co}</span><span class="rl rl2">Studied at ${a.uni}</span></div></div>`}
 const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],cxl_alum:['Cancelled by {f}','#8b8c8f'],ns_alum:['No-show · {f} didn’t join','#d93a1f'],ns_you:['No-show · You didn’t join','#d93a1f']};
 function Bookings(){
+  if(!AUTH.user){$('#app').innerHTML=`<div class="wrap"><div class="bk-page"><h1>Bookings</h1><div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Log in to see your bookings</h3><p>Your upcoming calls, requests and past sessions live here.</p><button class="btn-dark" id="bkLog">Log in</button><p class="alt">New here? <a class="ulink" id="bkSign">Sign up</a></p></div></div></div>`;
+    $('#bkLog').onclick=()=>openAuth({mode:'login',then:Bookings});$('#bkSign').onclick=()=>openAuth({mode:'signup',then:Bookings});return}
   const up=S.bookings.filter(b=>new Date(b.date)>=today&&!(b.rs&&b.rs.state==='pending')).sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
   const past=S.bookings.filter(b=>new Date(b.date)<today&&!(b.rs&&b.rs.state==='pending')).map(b=>({...b,st:'done',own:1}));
   const hist=[...past,...S.history].sort((x,y)=>new Date(y.date)-new Date(x.date));
@@ -1520,17 +1580,101 @@ function openReview(id){
   draw(); document.body.style.overflow='hidden';
 }
 
+/* ============ SIGN UP / LOG IN ============ */
+function openAuth(o){
+  const st={mode:o.mode||'signup',role:'learner',name:'',phone:'',email:'',otpSent:false,verified:false,otp:'',err:'',t:0};
+  const root=$('#modalRoot'); let timer=null;
+  const okPhone=()=>/^[6-9]\d{9}$/.test(st.phone), okEmail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(st.email);
+  const find=ph=>AUTH.accounts.find(x=>x.phone===ph);
+  const tick=()=>{clearInterval(timer);st.t=30;timer=setInterval(()=>{st.t--;const r=root.querySelector('#rs');if(r)r.innerHTML=st.t>0?`Resend code in 0:${String(st.t).padStart(2,'0')}`:'<a class="ulink" id="rsend">Resend code</a>';wireRs();if(st.t<=0)clearInterval(timer)},1000)};
+  const wireRs=()=>{const x=root.querySelector('#rsend');if(x)x.onclick=()=>{tick();toast('New code sent · demo code 1234');draw()}};
+  const otpBox=()=>`<div class="otpw"><label>Enter the 4-digit code sent to +91 ${st.phone.slice(0,2)}••••••${st.phone.slice(-2)}</label>
+      <div class="otp">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" data-o="${i}" value="${st.otp[i]||''}" aria-label="Digit ${i+1}">`).join('')}</div>
+      <div class="otpf"><span id="rs">${st.t>0?`Resend code in 0:${String(st.t).padStart(2,'0')}`:'<a class="ulink" id="rsend">Resend code</a>'}</span><a class="ulink" id="chg">Change number</a></div>
+      <p class="hint">Demo prototype: use code <b>1234</b></p>${st.err?`<p class="aerr">${st.err}</p>`:''}</div>`;
+  const phoneRow=(btn)=>`<div class="aph ${st.verified?'ok':''}"><span class="cc">🇮🇳 +91 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></span>
+      <input id="aPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Phone Number*" value="${st.phone}" ${st.otpSent||st.verified?'disabled':''}>
+      ${st.verified?`<span class="vok">${I.tick} Verified</span>`:btn?`<button class="vfy" id="vfy" ${okPhone()&&!st.otpSent?'':'disabled'}>Verify</button>`:''}</div>`;
+  const draw=()=>{
+    let body;
+    if(st.mode==='signup'){
+      body=`<h3>Sign up</h3>${o.why?`<p class="asub">Create your free account ${o.why}</p>`:'<p class="asub">Talk to alumni who’ve done your degree, or help others as an alum</p>'}
+      <div class="arole" role="radiogroup" aria-label="I am joining as">
+        <button role="radio" aria-checked="${st.role==='learner'}" class="${st.role==='learner'?'on':''}" data-role="learner"><b>I’m a learner</b><small>I want to talk to alumni</small></button>
+        <button role="radio" aria-checked="${st.role==='alum'}" class="${st.role==='alum'?'on':''}" data-role="alum"><b>I’m an alum</b><small>I want to mentor learners</small></button></div>
+      <input class="ain" id="aName" placeholder="Full Name*" autocomplete="name" value="${esc(st.name)}">
+      ${phoneRow(true)}${st.otpSent&&!st.verified?otpBox():''}
+      <input class="ain" id="aEmail" type="email" placeholder="Email*" autocomplete="email" value="${esc(st.email)}">
+      ${st.role==='alum'?'<p class="anote">Next, we’ll verify your degree with your university email or certificate before your profile goes live.</p>':''}
+      <button class="abtn" id="aGo">Sign up</button>
+      <p class="atc">By clicking, I accept the <a>T&amp;C</a> and <a>Privacy Policy</a></p>
+      <p class="asw">Already have an account? <a class="ulink" id="toLog">Log in</a></p>`;
+    } else {
+      body=`<h3>Log in</h3><p class="asub">${o.why?`Log in ${o.why}`:'Welcome back! Log in with your phone number'}</p>
+      ${phoneRow(false)}${st.otpSent?otpBox():''}
+      ${st.otpSent?'':`${st.err?`<p class="aerr">${st.err}</p>`:''}<button class="abtn" id="aOtp">Get OTP</button>`}
+      ${st.otpSent?'<button class="abtn" id="aGo">Log in</button>':''}
+      <p class="asw">New to YourDegree? <a class="ulink" id="toSign">Sign up</a></p>`;
+    }
+    root.innerHTML=`<div class="scrim" id="scrim"><div class="modal auth" role="dialog" aria-label="${st.mode==='signup'?'Sign up':'Log in'}"><div class="grab"></div><button class="ax" id="ax" aria-label="Close">${I.x}</button>${body}</div></div>`;
+    document.body.style.overflow='hidden';
+    const q=x=>root.querySelector(x);
+    const refresh=()=>{const go=q('#aGo');
+      if(go) go.disabled=st.mode==='signup'?!(st.name.trim().length>1&&st.verified&&okEmail()):st.otp.length<4;
+      const v=q('#vfy'); if(v) v.disabled=!okPhone()||st.otpSent;
+      const g=q('#aOtp'); if(g) g.disabled=!okPhone();};
+    q('#ax').onclick=()=>{clearInterval(timer);closeModal()};
+    q('#scrim').onclick=e=>{if(e.target.id==='scrim'){clearInterval(timer);closeModal()}};
+    root.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{st.role=b.dataset.role;draw()});
+    const nm=q('#aName'); if(nm) nm.oninput=e=>{st.name=e.target.value;refresh()};
+    const em=q('#aEmail'); if(em) em.oninput=e=>{st.email=e.target.value.trim();refresh()};
+    const ph=q('#aPhone'); if(ph) ph.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);st.phone=e.target.value;st.err='';refresh()};
+    const sendOtp=()=>{st.otpSent=true;st.otp='';st.err='';tick();toast(`Code sent to +91 ${st.phone} · demo code 1234`);draw();const f=q('[data-o="0"]');if(f)f.focus()};
+    const v=q('#vfy'); if(v) v.onclick=()=>{if(find(st.phone)){st.err='';toast('This number already has an account · log in instead');st.mode='login';sendOtp();return}sendOtp()};
+    const g=q('#aOtp'); if(g) g.onclick=()=>{if(!find(st.phone)){st.err='No account with this number yet. Sign up to get started.';draw();return}sendOtp()};
+    const c=q('#chg'); if(c) c.onclick=()=>{st.otpSent=false;st.otp='';st.err='';clearInterval(timer);draw();q('#aPhone').focus()};
+    wireRs();
+    const boxes=[...root.querySelectorAll('[data-o]')];
+    const check=()=>{ if(st.otp.length<4) return;
+      if(st.otp!=='1234'){st.err='That code isn’t right. Try again.';st.otp='';draw();q('[data-o="0"]').focus();return}
+      if(st.mode==='signup'){st.verified=true;st.otpSent=false;st.err='';clearInterval(timer);draw();toast('Phone number verified');const e=q('#aEmail');if(e&&!st.email)e.focus()} else refresh(); };
+    boxes.forEach((b,i)=>{
+      b.oninput=()=>{b.value=b.value.replace(/\D/g,'').slice(-1);st.otp=boxes.map(x=>x.value).join('');st.err='';if(b.value&&boxes[i+1])boxes[i+1].focus();refresh();if(st.mode==='signup')check()};
+      b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&boxes[i-1])boxes[i-1].focus()};
+      b.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(!t)return;e.preventDefault();t.split('').forEach((d,j)=>{if(boxes[j])boxes[j].value=d});st.otp=t;refresh();if(st.mode==='signup')check()};});
+    const tl=q('#toLog'); if(tl) tl.onclick=()=>{st.mode='login';st.otpSent=false;st.otp='';st.err='';clearInterval(timer);draw()};
+    const ts=q('#toSign'); if(ts) ts.onclick=()=>{st.mode='signup';st.otpSent=false;st.verified=false;st.otp='';st.err='';clearInterval(timer);draw()};
+    const go=q('#aGo'); if(go) go.onclick=()=>{
+      if(st.mode==='login'){ if(st.otp!=='1234'){st.err='That code isn’t right. Try again.';st.otp='';draw();return}
+        AUTH.user=find(st.phone); saveAuth(); clearInterval(timer); closeModal(); drawMe(); toast(`Welcome back, ${AUTH.user.name.split(' ')[0]}!`); if(o.then)o.then(); else route(); return}
+      const u={name:st.name.trim(),phone:st.phone,email:st.email,role:st.role};
+      AUTH.accounts.push(u); AUTH.user=u; saveAuth(); clearInterval(timer); closeModal(); drawMe();
+      toast(st.role==='alum'?`Welcome, ${u.name.split(' ')[0]}! We’ll verify your degree next`:`Welcome, ${u.name.split(' ')[0]}! Your account is ready`);
+      if(o.then)o.then(); else route();
+    };
+    refresh();
+  };
+  draw();
+}
+
 /* ============ account menu ============ */
 $('#meBtn').onclick=()=>{
   if(document.querySelector('.menu'))return document.querySelector('.menu').remove();
   const m=document.createElement('div');m.className='menu';
-  m.innerHTML=`<button data-h="#/bookings">My Booking</button><button data-h="#/saved">Saved Alumni</button><button id="rst">Reset demo</button>`;
+  const u=AUTH.user;
+  m.innerHTML=(u?`<div class="mu"><b>${esc(u.name)}</b><small>+91 ${u.phone} · ${u.role==='alum'?'Alum':'Learner'}</small></div>`
+    :`<div class="mauth"><button class="btn-red" id="mSign">Sign up</button><button class="btn-line" id="mLog">Log in</button></div>`)+
+    `<button data-h="#/bookings">My Booking</button><button data-h="#/saved">Saved Alumni</button>${u?'<button id="mOut">Log out</button>':''}<button id="rst">Reset demo</button>`;
   document.body.appendChild(m);
+  const mb=(id,fn)=>{const x=m.querySelector(id);if(x)x.onclick=()=>{m.remove();fn()}};
+  mb('#mSign',()=>openAuth({mode:'signup'}));mb('#mLog',()=>openAuth({mode:'login'}));
+  mb('#mOut',()=>{AUTH.user=null;saveAuth();drawMe();toast('Logged out');route()});
   m.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h;m.remove()});
-  m.querySelector('#rst').onclick=()=>{localStorage.removeItem(LS);location.hash='#/';location.reload()};
+  m.querySelector('#rst').onclick=()=>{localStorage.removeItem(LS);localStorage.removeItem(LSA);location.hash='#/';location.reload()};
 };
 
 document.querySelectorAll('.yf h4').forEach(h=>h.onclick=()=>{if(matchMedia('(max-width:860px)').matches)h.parentElement.classList.toggle('open')});
+drawMe();
 route();
 </script>
 </body>
