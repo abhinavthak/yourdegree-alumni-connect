@@ -760,6 +760,10 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
   .fm .mf .ulink{font-size:14px}
   .fm .btn-red{height:46px;padding:0 28px;font-size:15px}
 }
+.deg.jf b{font-size:16px;text-align:center;line-height:20px;padding:0 8px}
+.deg.jf img{height:62px}
+@media (max-width:860px){.deg.jf img{height:42px}.deg.jf b{font-size:13.5px;line-height:16px;padding:0 6px}}
+.jfblock{padding-top:10px}
 </style>
 </head>
 <body>
@@ -879,6 +883,9 @@ const A = [
   {id:'neha', name:'Neha Kulkarni', first:'Neha', img:'img/a11.jpg', role:'Assistant Professor', co:'Pune College of Arts', course:'MA', yr:19, uni:'Aravali Open University', mode:'Distance', rating:4.9, reviews:47, calls:66, reply:6, price:129, fav:true, topics:['faculty','exams','recog','admit'], off:[0,2], slots:['04:00 PM','06:00 PM','08:00 PM']},
   {id:'dev', name:'Dev Patel', first:'Dev', img:'img/a12.jpg', role:'Business Analyst', co:'KPMG', course:'B.Com', yr:24, uni:'Ganga Open University', mode:'Online', rating:4.6, reviews:19, calls:24, reply:11, price:99, fav:false, topics:['work','fees','place','career'], off:[0], slots:['07:00 PM','08:00 PM']},
 ];
+const FIELDS=[['product','Product'],['tech','Tech'],['data','Data & Analytics'],['design','Design'],['marketing','Marketing'],['finance','Finance'],['commerce','Commerce'],['hr','HR & People'],['education','Education']];
+const FIELD_OF={akshita:'design',rahul:'product',meera:'tech',arjun:'data',priya:'hr',vikram:'finance',ananya:'tech',karan:'marketing',sana:'education',rohan:'tech',neha:'education',dev:'commerce'};
+A.forEach(a=>a.field=FIELD_OF[a.id]||'');
 // fill generic profile content for alumni without hand-written details
 A.forEach(a=>{
   const c = Object.values(COURSES).flat().find(x=>x[0]===a.course);
@@ -916,7 +923,7 @@ function demoHistory(){return [
   {id:'H-4',aid:'karan',date:dOff(-37),slot:'09:00 PM',dur:15,st:'ns_you'},
   {id:'H-5',aid:'akshita',date:dOff(-44),slot:'07:00 PM',dur:15,st:'cxl_alum'},
   {id:'H-6',aid:'rahul',date:dOff(-53),slot:'06:00 PM',dur:15,st:'done'}]}
-function blankF(){return {unis:[], courses:[], mode:'any', topics:[], price:'any', sort:'rec'}}
+function blankF(){return {unis:[], courses:[], fields:[], mode:'any', topics:[], price:'any', sort:'rec'}}
 function persist(){localStorage.setItem(LS, JSON.stringify({saved:[...S.saved], bookings:S.bookings, pending:S.pending, history:S.history}))}
 const isM=()=>matchMedia('(max-width:860px)').matches;
 const firstCall = () => S.bookings.length===0;
@@ -953,6 +960,7 @@ function filtered(f=S.f,q=S.q){
     if(qq && !(a.name+' '+a.co+' '+a.uni+' '+a.course+' '+a.role).toLowerCase().includes(qq)) return false;
     if(f.unis.length && !f.unis.includes(a.uni)) return false;
     if(f.courses.length && !f.courses.includes(a.course)) return false;
+    if(f.fields&&f.fields.length && !f.fields.includes(a.field)) return false;
     if(f.mode!=='any' && a.mode!==f.mode) return false;
     if(f.topics.length && !f.topics.every(t=>a.topics.includes(t))) return false;
     const p=firstCall()?disc(a.price):a.price;
@@ -962,7 +970,7 @@ function filtered(f=S.f,q=S.q){
   const by={rating:(x,y)=>y.rating-x.rating||y.reviews-x.reviews, reviews:(x,y)=>y.reviews-x.reviews, plow:(x,y)=>x.price-y.price, phigh:(x,y)=>y.price-x.price, batch:(x,y)=>y.yr-x.yr, reply:(x,y)=>x.reply-y.reply||y.rating-x.rating, rec:(x,y)=>(y.fav-x.fav)||(y.rating*Math.log(y.reviews+1)-x.rating*Math.log(x.reviews+1))};
   return r.sort(by[S.sort]||by.rec);
 }
-const fCount = f=>(f.unis.length?1:0)+(f.courses.length?1:0)+(f.mode!=='any'?1:0)+f.topics.length+(f.price!=='any'?1:0);
+const fCount = f=>(f.unis.length?1:0)+(f.courses.length?1:0)+((f.fields||[]).length)+(f.mode!=='any'?1:0)+f.topics.length+(f.price!=='any'?1:0);
 
 /* ============ router ============ */
 function route(){
@@ -1009,6 +1017,12 @@ function Home(){
         <div class="scroller" id="d${i}">${list.map(c=>`<button class="deg" data-course="${c[0]}"><img src="img/deg-${c[2]}.png" alt=""><b>${c[0]}</b></button>`).join('')}</div>
         <div class="below">${arrows('d'+i)}</div>`).join('')}
     </section>
+    <section class="block jfblock">
+      <h2 class="h2">Browse Alumni By Job Field</h2>
+      <div class="rowhead"><span class="lab">What they do today</span>${arrows('jf')}</div>
+      <div class="scroller" id="jf">${FIELDS.map(x=>`<button class="deg jf" data-field="${x[0]}"><img src="img/job-${x[0]}.png" alt=""><b>${x[1]}</b></button>`).join('')}</div>
+      <div class="below">${arrows('jf')}</div>
+    </section>
     <section class="block" style="padding:94px 0 90px">
       <div class="rowhead rh-rec" style="margin-top:20px"><h2 class="h2">Recommended to meet</h2><div style="display:flex;gap:22px;align-items:center">${arrows('rc')}<a class="ulink" href="#/browse">See All</a></div></div>
       <div class="scroller" id="rc">${rec.map(a=>`
@@ -1024,7 +1038,8 @@ function Home(){
     <div class="faq-list">${FAQS.map((f,i)=>`<div class="faq-item${i===0?' open':''}"><h3><button type="button" class="faq-q" aria-expanded="${i===0}" aria-controls="faq-${i}">${f[0]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-${i}" role="region"><p>${f[1]}</p></div></div>`).join('')}</div>
   </div></section>`;
   document.querySelectorAll('.faq-q').forEach(b=>b.onclick=()=>{const it=b.closest('.faq-item'),open=!it.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false')});if(open){it.classList.add('open');b.setAttribute('aria-expanded','true')}});
-  document.querySelectorAll('.deg').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.courses=[b.dataset.course];S.q='';location.hash='#/browse'});
+  document.querySelectorAll('.deg[data-course]').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.courses=[b.dataset.course];S.q='';location.hash='#/browse'});
+  document.querySelectorAll('.deg[data-field]').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.fields=[b.dataset.field];S.q='';location.hash='#/browse'});
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash='#/alumni/'+b.dataset.go);
   wireArrows();
 }
@@ -1103,7 +1118,7 @@ function openFilters(){
   const chip=(on,label,icon,attrs)=>`<button class="chip ${on?'on':''}" ${attrs}>${icon?T[icon]:''}${label}</button>`;
   const selected=()=>{
     const s=[];
-    f.unis.forEach(u=>s.push(['uni',u,u])); f.courses.forEach(c=>s.push(['course',c,c]));
+    f.unis.forEach(u=>s.push(['uni',u,u])); f.courses.forEach(c=>s.push(['course',c,c])); (f.fields||[]).forEach(x=>s.push(['field',x,FIELDS.find(y=>y[0]===x)[1]]));
     if(f.mode!=='any') s.push(['mode',f.mode,f.mode]);
     f.topics.forEach(t=>s.push(['topic',t,TOPICS.find(x=>x.id===t).n]));
     if(f.price!=='any') s.push(['price',f.price,'Up to ₹'+f.price]);
@@ -1131,6 +1146,7 @@ function openFilters(){
               ${Object.entries(COURSES).map(([g,l])=>`<div class="grp">${g}</div>${l.map(c=>`<button class="opt ${f.courses.includes(c[0])?'on':''}" data-c="${c[0]}"><span class="cb">${I.check}</span>${c[1]}</button>`).join('')}`).join('')}</div>`:''}
           </div>
         </div>
+        <div class="sec"><h3>Job field</h3><div class="chips">${FIELDS.map(x=>chip((f.fields||[]).includes(x[0]),x[1],null,`data-field="${x[0]}"`)).join('')}</div></div>
         <div class="sec"><h3>How they studied</h3><div class="chips">${MODES.map(m=>chip(f.mode===m.id,m.n,m.i,`data-mode="${m.id}"`)).join('')}</div></div>
         <div class="sec"><h3>What you want to ask about</h3><div class="chips">${TOPICS.map(t=>chip(f.topics.includes(t.id),t.n,t.id,`data-topic="${t.id}"`)).join('')}</div></div>
         <div class="sec"><h3>Call price <small>(for 15 min)</small></h3><div class="chips">${PRICES.map(p=>chip(f.price===p.id,p.n,null,`data-price="${p.id}"`)).join('')}</div></div>
@@ -1145,10 +1161,11 @@ function openFilters(){
     on('[data-c]',b=>{const c=b.dataset.c;f.courses=f.courses.includes(c)?f.courses.filter(x=>x!==c):[...f.courses,c]});
     on('[data-allc]',()=>{f.courses=f.courses.length===allC.length?[]:[...allC]});
     on('[data-mode]',b=>{f.mode=b.dataset.mode;openDD=null});
+    on('[data-field]',b=>{const x=b.dataset.field;f.fields=f.fields||[];f.fields=f.fields.includes(x)?f.fields.filter(y=>y!==x):[...f.fields,x];openDD=null});
     on('[data-topic]',b=>{const t=b.dataset.topic;f.topics=f.topics.includes(t)?f.topics.filter(x=>x!==t):[...f.topics,t];openDD=null});
     on('[data-price]',b=>{f.price=b.dataset.price==='any'?'any':+b.dataset.price;openDD=null});
     on('[data-rm]',b=>{const [k,v]=b.dataset.rm.split('|');
-      if(k==='uni')f.unis=f.unis.filter(x=>x!==v); if(k==='course')f.courses=f.courses.filter(x=>x!==v);
+      if(k==='field')f.fields=f.fields.filter(x=>x!==v); if(k==='uni')f.unis=f.unis.filter(x=>x!==v); if(k==='course')f.courses=f.courses.filter(x=>x!==v);
       if(k==='mode')f.mode='any'; if(k==='topic')f.topics=f.topics.filter(x=>x!==v); if(k==='price')f.price='any'; if(k==='sort')f.sort='rec';});
     on('#fclr',()=>{Object.assign(f,blankF());openDD=null});
     const uqi=root.querySelector('#uq'); if(uqi){uqi.onclick=e=>e.stopPropagation();uqi.oninput=e=>{uq=e.target.value;draw();const x=root.querySelector('#uq');x.focus();x.setSelectionRange(uq.length,uq.length)}}
