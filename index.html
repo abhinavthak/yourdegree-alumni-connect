@@ -482,7 +482,7 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
 }
 
 /* ================= YD-6 mobile design ================= */
-.grab,.below,.viewall,.bsheet{display:none}
+.grab,.below,.viewall,.bsheet:not(.qb){display:none}
 .card .btn-dark svg{width:18px;height:18px;flex:none}
 /* bookings page (all sizes) */
 .bk-page{max-width:720px;padding-bottom:70px}
@@ -617,6 +617,96 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
   .brand .ac{font-size:15px}
   .brand .ydlogo{height:40px}
 }
+
+/* ---- Bookings: shared structure (mobile look) ---- */
+.rl2{display:none!important}
+.bc-time .ap{margin-top:10px}
+.bc .bc-acts{flex-wrap:wrap;row-gap:10px}
+.bc .bc-acts .jn{flex-basis:100%}
+.bc .bst{margin:0 0 4px}
+.resch>div>s,.resch>div>b{display:block}
+.hi{display:grid;grid-template-columns:1fr auto;grid-template-areas:"who who" "when when" "st again" "wr wr";align-items:center}
+.hi>.bc-top{grid-area:who}.hi>.when{grid-area:when}.hi>.hst{grid-area:st;margin-top:10px}
+.hi .ha{display:contents}.hi .again{grid-area:again;margin-top:10px}.hi .wr{grid-area:wr}
+.hh{display:none}
+/* ---- Bookings + Saved: desktop (YOUR DEGREE_NEW-7) ---- */
+@media (min-width:861px){
+  .bk-page{max-width:none}
+  .bk-page h1{font-size:32px;margin:56px 0 24px}
+  .btabs{display:flex;gap:40px;margin-bottom:28px}
+  .btabs button{padding:12px 20px 14px;font-weight:500}
+  .btabs button.on{font-weight:500}
+  .bsec-h{font-size:22px;margin:0 0 18px}
+  .bc{display:grid;align-items:center;column-gap:28px;padding:16px;border-radius:16px;margin-bottom:18px}
+  .bc .bc-top{gap:24px}
+  .bc .dt{width:72px;height:72px}
+  .bc .dt small{font-size:10px}
+  .bc .dt b{font-size:22px;margin:5px 0}
+  .bc-top img{width:56px;height:56px}
+  .bc .bc-top img{margin-left:0}
+  .bc-top .nm{font-size:20px;line-height:26px}
+  .bc-top .rl{font-size:14.5px;line-height:20px;margin-top:2px}
+  .rl:not(.rl2){display:none}.rl2{display:block!important}
+  .bc-time{margin:0}
+  .bc-time b{font-size:16px}
+  .bc-time small{font-size:14px}
+  .bc-time .xm{display:none}
+  .bc-time .ap{margin-top:8px}
+  .bc .bc-acts{flex-wrap:nowrap;justify-content:flex-end;gap:12px}
+  .bc .bc-acts>*{flex:none;height:48px;padding:0 28px;font-size:16px}
+  .bc .bc-acts .jn{flex-basis:auto}
+  .bu{grid-template-columns:minmax(0,1fr) 240px 400px}
+  .bw{grid-template-columns:minmax(0,1fr) 220px 230px 200px}
+  .bst .note{margin:6px 0 0;font-size:14px}
+  .bst{margin:0}
+  .bst .st-pill{font-size:13.5px}
+  .bc .resch{display:flex;align-items:center;gap:56px;background:none;padding:0;margin:0}
+  .bc .resch svg{transform:rotate(-90deg);width:22px;height:22px;margin:0}
+  .bc .resch small{font-size:13.5px;margin-bottom:2px}
+  .bc .resch s{font-size:16px}
+  .bc .resch b{font-size:16px;font-weight:600}
+  .br{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;grid-template-areas:"lead lead lead" "who resch acts" "foot foot foot";padding:20px 16px 18px;border-radius:18px}
+  .br .lead{grid-area:lead;margin:0 0 14px}.br>.bc-top{grid-area:who}.br .resch{grid-area:resch}.br .bc-acts{grid-area:acts}.br .foot{grid-area:foot;margin:14px 0 0;font-size:13px}
+  .bq{grid-template-columns:minmax(220px,1fr) auto 230px 190px;grid-template-areas:"who resch st acts" "who resch st demo"}
+  .bq>.bc-top{grid-area:who}.bq .resch{grid-area:resch;gap:20px}.bq .resch>div{white-space:nowrap}.bq .bst{grid-area:st}.bq .bc-acts{grid-area:acts}.bq .demo-ap{grid-area:demo;margin:6px 0 0;justify-self:end}
+  .hchips{gap:10px;margin-bottom:40px}
+  .hchips .chip{height:42px;padding:0 20px;font-size:16px}
+  .hlist{padding:0 20px;border-radius:18px}
+  .hh,.hi{display:grid;grid-template-columns:minmax(0,1fr) 240px 240px 280px;grid-template-areas:none;column-gap:24px;align-items:center}
+  .hh{padding:22px 0 16px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+  .hi{padding:16px 0}
+  .hi>*{grid-area:auto!important}
+  .hi .bc-top{gap:16px}
+  .hi .bc-top img{width:46px;height:46px}
+  .hi .when b{margin:0;font-size:16px}
+  .hi .when small{font-size:14px}
+  .hi>.hst{margin:0}
+  .hi .amt{font-size:12.5px;margin-top:6px}
+  .hi .ha{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+  .hi .again{margin:0;font-size:16px}
+  .hi .wr{margin:0}
+  .hi .wr .btn-line{height:48px;padding:0 24px;font-size:16px}
+  .empty2{padding:120px 12px 100px}
+  .empty2 img{width:170px;margin-bottom:44px}
+  .empty2 h3{font-size:32px;letter-spacing:-.8px;margin-bottom:14px}
+  .empty2 p{font-size:18px;line-height:26px;max-width:720px;margin-bottom:28px}
+  .empty2 .btn-dark{width:272px;height:56px}
+}
+
+/* ---- card CTAs + quick-book popup ---- */
+.card .ctas{display:flex;gap:8px;margin:auto 6px 0}
+.card .ctas>*{flex:1;height:40px;padding:0 10px;font-size:15px;justify-content:center;white-space:nowrap;margin:0}
+.card .ctas .btn-line{border-width:1px}
+.bsheet.qb{display:flex;flex-direction:column;width:440px;max-width:100%;padding:28px 28px 22px;position:relative;overflow-y:auto}
+.bsheet.qb .bx{position:absolute;right:22px;top:26px;width:28px;height:28px;display:grid;place-items:center;z-index:2}
+.bsheet.qb .bx svg{width:16px;height:16px}
+.bsheet.qb .book{position:static;border:0;box-shadow:none;padding:0;display:block;border-radius:0;width:auto}
+.bsheet.qb .book h4{font-size:18px;margin:0 0 16px;padding-right:36px}
+.bsheet.qb .cal{position:static;box-shadow:none;padding:4px 0 0;border-radius:0;width:auto}
+.bsheet.qb .cal+*{display:none}
+.bsheet.qb.calmode .bx,.bsheet.qb.calmode .qbv{display:none}
+.qbv{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.bsheet.qb{width:100%;padding:10px 24px calc(20px + env(safe-area-inset-bottom))}.bsheet.qb .bx{top:34px;right:20px}.bsheet.qb .book h4{font-size:16px}}
 </style>
 </head>
 <body>
@@ -909,12 +999,12 @@ function card(a,saved){
       <div><b>${a.course}'${a.yr}</b><span>Degree</span></div>
       <div><b>₹ ${p}${p!==a.price?` <s>₹${a.price}</s>`:''}</b><span>for 15 Min</span></div>
     </div>
-    ${saved?`<button class="btn-dark" data-book="${a.id}">${I.video} Book Call</button>`:`<button class="btn-dark" data-go="${a.id}">View Details</button>`}
+    ${saved?`<button class="btn-dark" data-book="${a.id}">${I.video} Book Call</button>`:`<div class="ctas"><button class="btn-dark" data-book="${a.id}">${I.video} Book Call</button><button class="btn-line" data-go="${a.id}">View Details</button></div>`}
   </div>`;
 }
 function wireCards(rerender){
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-save]'))return;location.hash='#/alumni/'+b.dataset.go});
-  document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{S.autoBook=true;location.hash='#/alumni/'+b.dataset.book});
+  document.querySelectorAll('[data-book]').forEach(b=>b.onclick=e=>{e.stopPropagation();openQuickBook(get(b.dataset.book))});
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.save;
     if(S.saved.has(id)){S.saved.delete(id);toast('Removed from Saved Alumni')}else{S.saved.add(id);toast('Saved to Saved Alumni')}
     persist(); rerender?rerender():b.classList.toggle('on')});
@@ -929,7 +1019,7 @@ function Browse(){
     <div id="res"></div>
   </div>`;
   const draw=()=>{const r=filtered();
-    $('#res').innerHTML=r.length?`<div class="grid" style="padding-bottom:80px">${r.map(card).join('')}</div>`:
+    $('#res').innerHTML=r.length?`<div class="grid" style="padding-bottom:80px">${r.map(a=>card(a)).join('')}</div>`:
       `<div class="empty"><b>No alumni match these filters</b>Try removing a filter or searching for something else.<br><br><button class="btn-line" id="clr">Clear all filters</button></div>`;
     wireCards(); const c=$('#clr'); if(c)c.onclick=()=>{S.f=blankF();S.q='';Browse()};};
   draw();
@@ -939,7 +1029,7 @@ function Browse(){
 function Saved(){
   const r=A.filter(a=>S.saved.has(a.id));
   $('#app').innerHTML=`<div class="wrap">
-    <div class="pagehead"><div><h2 class="h2">Saved Alumni</h2><p>${r.length} saved · tap Book Call to pick a time</p></div></div>
+    <div class="pagehead"><div><h2 class="h2">Saved Alumni</h2></div></div>
     ${r.length?`<div class="grid" style="padding-bottom:80px">${r.map(a=>card(a,true)).join('')}</div>`:empty2('No favourites yet','Tap the heart on any alum you like and they’ll wait for you here.')}
   </div>`;
   wireCards(Saved);
@@ -1017,6 +1107,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 /* ============ PROFILE ============ */
 let curId=null;
 function Profile(id){
+  window.__qb=false;
   const a=get(id); if(!a){location.hash='#/browse';return}
   if(curId!==id){curId=id;S.prof={tab:'ov',dur:15,date:nextAvail(a),slot:null,calOpen:false,calMonth:null,reviewsShown:3}}
   const P=S.prof;
@@ -1066,6 +1157,17 @@ function openBookSheet(a){
   root.querySelector('#bx').onclick=closeModal;
   root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
 }
+function openQuickBook(a){
+  if(curId!==a.id){curId=a.id;S.prof={tab:'ov',dur:15,date:nextAvail(a),slot:null,calOpen:false,calMonth:null,reviewsShown:3}}
+  S.prof.calOpen=false; window.__bookHome=null; window.__qb=true;
+  const root=$('#modalRoot');
+  root.innerHTML=`<div class="scrim" id="scrim"><div class="modal bsheet qb" role="dialog" aria-label="Book a call"><div class="grab"></div><button class="bx" id="bx" aria-label="Close">${I.x}</button>
+    <aside class="book" id="book"></aside><a class="qbv" href="#/alumni/${a.id}">View ${a.first}’s full profile</a></div></div>`;
+  $('#book').innerHTML=bookCard(a); wireBook(a);
+  document.body.style.overflow='hidden';
+  root.querySelector('#bx').onclick=closeModal;
+  root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+}
 function restoreBook(){const bk=document.querySelector('#modalRoot #book');if(bk&&window.__bookHome)window.__bookHome.appendChild(bk)}
 function updateMbar(a){
   const mb=$('#mbar'); if(!mb) return;
@@ -1092,8 +1194,9 @@ function bookCard(a){
   const base=priceFor(a,P.dur), pay=fc?disc(base):base;
   const durLabel=`for ${P.dur} min`;
   const d=P.date;
-  const sh=document.querySelector('.bsheet'); if(sh) sh.classList.toggle('calmode',!!(P.calOpen&&isM()));
-  if(P.calOpen&&isM()) return calendar(a);
+  const inl=isM()||!!document.querySelector('#modalRoot #book');
+  const sh=document.querySelector('.bsheet'); if(sh) sh.classList.toggle('calmode',!!(P.calOpen&&inl));
+  if(P.calOpen&&inl) return calendar(a);
   return `<h4>Book a session with ${a.first}</h4>
     <div class="priceline"><span class="p">${rupee(pay)}</span>${fc?`<s>${rupee(base)}</s>`:''}<span class="for">${durLabel}</span>${fc?'<span class="disc">25% off your first call</span>':''}</div>
     <div class="bsec">
@@ -1195,8 +1298,9 @@ function showDone(a,bk){
     <button class="btn-dark" id="ics">Add to Calendar</button><br>
     <a class="ulink" href="#/browse">Back to Browse Alumni</a>
   </div></div>`;
-  root.querySelector('#dx').onclick=()=>{closeModal();Profile(a.id)};
-  root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim'){closeModal();Profile(a.id)}};
+  const back=()=>{closeModal();if(window.__qb){window.__qb=false;route()}else Profile(a.id)};
+  root.querySelector('#dx').onclick=back;
+  root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim')back()};
   const ics=root.querySelector('#ics'); if(ics) ics.onclick=()=>downloadICS(a,bk);
 }
 function downloadICS(a,bk){
@@ -1214,7 +1318,7 @@ const dShort=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${
 const dFull=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`};
 const tShort=sl=>fmtMin(parseSlot(sl));
 function dtile(ds){const d=new Date(ds);return `<div class="dt"><small>${DOW[d.getDay()].slice(0,3).toUpperCase()}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0,3).toUpperCase()}</small></div>`}
-function who(a,tile){return `<div class="bc-top">${tile||''}<img src="${a.img}" alt=""><div><b class="nm">${a.name}</b><span class="rl">${a.role} at ${a.co}</span></div></div>`}
+function who(a,tile){return `<div class="bc-top">${tile||''}<img src="${a.img}" alt=""><div><b class="nm">${a.name}</b><span class="rl">${a.role} at ${a.co}</span><span class="rl rl2">Studied at ${a.uni}</span></div></div>`}
 const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],cxl_alum:['Cancelled by {f}','#8b8c8f'],ns_alum:['No-show · {f} didn’t join','#d93a1f'],ns_you:['No-show · You didn’t join','#d93a1f']};
 function Bookings(){
   const up=S.bookings.filter(b=>new Date(b.date)>=today&&!(b.rs&&b.rs.state==='pending')).sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
@@ -1222,35 +1326,33 @@ function Bookings(){
   const hist=[...past,...S.history].sort((x,y)=>new Date(y.date)-new Date(x.date));
   const T0=S.btab;
   let body='';
+  const asked=ds=>`${new Date(ds).getDate()} ${MON[new Date(ds).getMonth()].slice(0,3)}`;
   if(T0==='up'){
     body=up.length?up.map((b,i)=>{const a=get(b.aid);return `${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
-      <div class="bc">${who(a,dtile(b.date))}<div class="bc-time"><b>${range(b.slot,b.dur)}</b><small>${b.dur} min video call · Paid ${rupee(b.paid)} · ${b.id}</small></div>
-      ${b.rs&&b.rs.state==='approved'?`<p style="margin:-4px 0 14px"><span class="st-pill" style="--c:#1a9a5a">Reschedule approved</span></p>`:''}
-      <div class="bc-acts"><button class="btn-line" data-cancel="${b.id}">Cancel</button><button class="btn-line" data-resched="${b.id}">Reschedule</button></div>
-      ${i===0?`<div class="bc-acts" style="margin-top:10px"><button class="btn-dark" data-join="${b.id}">Join call</button></div>`:''}</div>`}).join('')
+      <div class="bc bu">${who(a,dtile(b.date))}<div class="bc-time"><b>${range(b.slot,b.dur)}</b><small>${b.dur} min video call<span class="xm"> · Paid ${rupee(b.paid)} · ${b.id}</span></small>
+      ${b.rs&&b.rs.state==='approved'?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}</div>
+      <div class="bc-acts"><button class="btn-line" data-cancel="${b.id}">Cancel</button><button class="btn-line" data-resched="${b.id}">Reschedule</button>${i===0?`<button class="btn-dark jn" data-join="${b.id}">Join Call</button>`:''}</div></div>`}).join('')
       :S.bookings.some(b=>b.rs&&b.rs.state==='pending')?`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Waiting on a new time</h3><p>Your reschedule request is with the alum. It’ll show up here once they approve it.</p><button class="btn-dark" data-bt="pend">View Pending</button></div>`:empty2('Your calendar’s looking empty','Book a quick call with an alum and fill it with something good.');
   }
   if(T0==='pend'){
     const rs=S.pending.filter(p=>p.kind==='resched'), wt=S.pending.filter(p=>p.kind==='wait');
     const rq=S.bookings.filter(b=>b.rs&&b.rs.state==='pending');
     body=(S.pending.length||rq.length)?`${rs.length?'<h2 class="bsec-h">Needs your reply</h2>':''}${rs.map(p=>{const a=get(p.aid),fee=a.price;return `
-      <div class="bc hl"><p class="lead">${a.first} suggested a new time</p>${who(a)}
-        <div class="resch"><small>You picked</small><s>${dShort(p.old.date)} · ${tShort(p.old.slot)}</s>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
-          <small>New time</small><b>${dShort(p.date)} · ${tShort(p.slot)} IST</b></div>
+      <div class="bc hl br"><p class="lead">${a.first} suggested a new time</p>${who(a)}
+        <div class="resch"><div><small>You picked</small><s>${dShort(p.old.date)} · ${tShort(p.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+          <div><small>New time</small><b>${dShort(p.date)} · ${tShort(p.slot)} IST</b></div></div>
         <div class="bc-acts"><button class="btn-line" data-decline="${p.id}">Decline</button><button class="btn-dark" data-accept="${p.id}">Accept new time</button></div>
         <p class="foot">Declining cancels this booking and refunds ${rupee(fee)} in full.</p></div>`}).join('')}
       ${(wt.length||rq.length)?`<h2 class="bsec-h" style="margin-top:${rs.length?28:6}px">Waiting for the alum</h2>`:''}${rq.map(b=>{const a=get(b.aid);return `
-      <div class="bc">${who(a,dtile(b.rs.date))}
-        <div class="resch"><small>Current time</small><s>${dShort(b.date)} · ${tShort(b.slot)}</s>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
-          <small>Requested time</small><b>${dShort(b.rs.date)} · ${range(b.rs.slot,b.dur)}</b></div>
-        <span class="st-pill" style="--c:#e8a317">Reschedule pending approval</span>
-        <p class="note">Requested on ${new Date(b.rs.at).getDate()} ${MON[new Date(b.rs.at).getMonth()].slice(0,3)} · ${a.first} usually replies within ${a.reply} hours</p>
+      <div class="bc bq">${who(a,dtile(b.rs.date))}
+        <div class="resch"><div><small>Current time</small><s>${dShort(b.date)} · ${tShort(b.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+          <div><small>Requested time</small><b>${dShort(b.rs.date)} · ${tShort(b.rs.slot)} IST</b></div></div>
+        <div class="bst"><span class="st-pill" style="--c:#e8a317">Reschedule pending approval</span>
+        <p class="note">Requested on ${asked(b.rs.at)} · ${a.first} usually replies within ${a.reply} hours</p></div>
         <div class="bc-acts"><button class="btn-line" data-withdraw="${b.id}">Withdraw request</button></div>
         <button class="demo-ap" data-approve="${b.id}">Demo: approve as ${a.first}</button></div>`}).join('')}${wt.map(p=>{const a=get(p.aid);return `
-      <div class="bc">${who(a,dtile(p.date))}<div class="bc-time"><b>${range(p.slot,p.dur)}</b><small>${p.dur} min video call</small></div>
-        <span class="st-pill" style="--c:#e8a317">Waiting for ${a.first}</span><p class="note">Asked on ${new Date(p.asked).getDate()} ${MON[new Date(p.asked).getMonth()].slice(0,3)}</p>
+      <div class="bc bw">${who(a,dtile(p.date))}<div class="bc-time"><b>${range(p.slot,p.dur)}</b><small>${p.dur} min video call</small></div>
+        <div class="bst"><span class="st-pill" style="--c:#e8a317">Waiting for ${a.first}</span><p class="note">Asked on ${asked(p.asked)}</p></div>
         <div class="bc-acts"><button class="btn-line" data-creq="${p.id}">Cancel request</button></div></div>`}).join('')}`
       :empty2('No one’s keeping you waiting','Ask an alum for a call and it’ll show up here until they say yes.');
   }
@@ -1258,11 +1360,12 @@ function Bookings(){
     const F={all:()=>1,done:h=>h.st==='done',cxl:h=>h.st.startsWith('cxl'),ns:h=>h.st.startsWith('ns')};
     const L=hist.filter(F[S.hf]);
     body=hist.length?`<div class="hchips">${[['all','All'],['done','Completed'],['cxl','Cancelled'],['ns','No-show']].map(c=>`<button class="chip ${S.hf===c[0]?'on':''}" data-hf="${c[0]}">${c[1]}</button>`).join('')}</div>
-      ${L.length?`<div class="hlist">${L.map(h=>{const a=get(h.aid),st=HST[h.st],fee=h.paid||a.price,
+      ${L.length?`<div class="hlist"><div class="hh"><span>Mentor</span><span>Date and session</span><span>Status</span><span></span></div>${L.map(h=>{const a=get(h.aid),st=HST[h.st],fee=h.paid||a.price,
         amt=h.st==='done'?`Paid ${rupee(fee)}`:h.st==='ns_you'?'No refund':`Refunded ${rupee(fee)}`;
         return `<div class="hi">${who(a)}<div class="when"><b>${dFull(h.date)}</b><small>${tShort(h.slot)} · ${h.dur} min video call</small></div>
-          <div class="row"><div><span class="st-pill" style="--c:${st[1]}">${st[0].replace('{f}',a.first)}</span><div class="amt">${amt}</div></div><a class="again" href="#/alumni/${a.id}">Book again</a></div>
-          ${h.st==='done'?(h.reviewed?'<div class="wr"><span class="done-rv">✓ Review submitted</span></div>':`<div class="wr"><button class="btn-line" data-rev="${h.id}">Write Review</button></div>`):''}</div>`}).join('')}</div>`
+          <div class="hst"><span class="st-pill" style="--c:${st[1]}">${st[0].replace('{f}',a.first)}</span><div class="amt">${amt}</div></div>
+          <div class="ha">${h.st==='ns_you'?'':`<a class="again" href="#/alumni/${a.id}">Book again</a>`}
+          ${h.st==='done'?(h.reviewed?'<div class="wr"><span class="done-rv">✓ Review submitted</span></div>':`<div class="wr"><button class="btn-line" data-rev="${h.id}">Write Review</button></div>`):''}</div></div>`}).join('')}</div>`
       :'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
       :empty2('Nothing here yet','Your first call is waiting for you. Go find someone who’s been where you’re headed.');
   }
