@@ -341,8 +341,8 @@ section.block{padding:52px 0 0}
   .brand .ac{display:none}.brand .bar{display:none}
 }
 @media (max-width:860px){
-  .wrap{padding:0 18px}
-  .scroller{margin-right:-18px;padding-right:18px}
+  .wrap{padding:0 24px}
+  .scroller{margin-right:-24px;padding-right:24px}
   nav.main{position:fixed;transform:none;left:24px;right:24px;bottom:calc(25px + env(safe-area-inset-bottom));height:53px;background:#666;border:0;border-radius:40px;justify-content:space-between;align-items:center;gap:0;padding:0 6px;z-index:30;box-shadow:0 10px 28px rgba(0,0,0,.22)}
   nav.main a{flex:1;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;line-height:14px;border:0;padding:0;border-radius:30px;color:#fff;transition:background .2s,color .2s}
   nav.main a svg{display:block;width:20px;height:20px}
@@ -423,29 +423,6 @@ section.block{padding:52px 0 0}
   .bkrow .pill{margin:4px 0 0;display:table}
   .pagehead{padding:24px 0 18px}
 }
-@media (max-width:560px){
-  .grid{grid-template-columns:1fr;gap:16px}
-  .grid{gap:12px}
-  .card{display:grid;grid-template-columns:104px 1fr;grid-template-areas:"ph nm" "ph sm" "ph st" "stats stats" "btn btn";grid-template-rows:auto auto 1fr auto auto;column-gap:14px;padding:10px 10px 12px;border-radius:16px}
-  .card .ph{grid-area:ph;width:104px;height:104px;aspect-ratio:auto;border-radius:12px}
-  .card .ph>img{object-position:center 22%}
-  .card .tag{display:none}
-  .card .favb{display:inline-block;vertical-align:2px;margin-left:8px;font-size:10.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:20px;padding:3px 7px;line-height:1.2}
-  .card .heart{right:6px;top:auto;bottom:6px;width:26px;height:26px;border-radius:7px}
-  .card .heart svg{width:15px;height:15px}
-  .card .nm{grid-area:nm;text-align:left;margin-top:2px;font-size:16.5px;font-weight:600}
-  .card .sm{grid-area:sm;text-align:left;margin-top:3px;font-size:13px;line-height:17px}
-  .card .st{grid-area:st;text-align:left;margin-top:5px;font-size:12.5px;line-height:17px}
-  .card .stats{grid-area:stats;margin:12px 0 12px;background:#f6f6f7;border-radius:12px;padding:9px 4px}
-  .card .stats b{font-size:14px}
-  .card .stats span{font-size:10.5px;margin-top:2px}
-  .card .btn-dark{grid-area:btn;height:42px;font-size:15px}
-  .searchrow{gap:8px}
-  .fbtn{padding:0 14px;font-size:15px}
-  .fbtn svg{width:18px}
-  .brand .ac{font-size:15px}
-  .brand .ydlogo{height:40px}
-}
 
 /* ---------- FAQs (from yourdegree.com) ---------- */
 .faqs{background:#fafafa;padding:56px 0;margin-top:0}
@@ -502,6 +479,130 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
   .yf-col.open>ul,.yf-col.open>.yf-split{display:grid}
   .yf-split{grid-template-columns:1fr;gap:0}
   .yf-legal{font-size:12.5px}
+}
+
+/* ================= YD-6 mobile design ================= */
+.grab,.below,.viewall,.bsheet{display:none}
+.card .btn-dark svg{width:18px;height:18px;flex:none}
+/* bookings page (all sizes) */
+.bk-page{max-width:720px;padding-bottom:70px}
+.bk-page h1{font-family:var(--disp);font-size:32px;font-weight:700;letter-spacing:-.8px;margin:34px 0 14px}
+.btabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin-bottom:26px}
+.btabs button{padding:12px 0;font-size:16px;color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.btabs button.on{color:var(--brand);border-color:var(--brand);font-weight:600}
+.bsec-h{font-family:var(--disp);font-size:20px;font-weight:700;letter-spacing:-.4px;margin:6px 0 14px}
+.bc{border:1px solid #ececee;border-radius:18px;padding:16px;margin-bottom:16px;background:#fff}
+.bc.hl{border:1.5px solid var(--ink)}
+.bc .lead{font-size:14.5px;font-weight:500;margin:0 0 12px}
+.bc-top{display:flex;align-items:center;gap:12px}
+.dt{width:54px;height:56px;border-radius:12px;background:#f4f4f5;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.dt small{font-size:9.5px;color:var(--muted);letter-spacing:.3px}
+.dt b{font-size:20px;font-weight:700;margin:3px 0}
+.bc-top img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.bc-top .nm{display:block;font-family:var(--disp);font-size:18px;font-weight:700;letter-spacing:-.3px;line-height:22px}
+.bc-top .rl{display:block;font-size:13px;color:var(--ink2);line-height:17px}
+.bc-time{margin:14px 0}
+.bc-time b{display:block;font-size:16px;font-weight:600}
+.bc-time small{color:var(--muted);font-size:13px}
+.bc-acts{display:flex;gap:12px}
+.bc-acts>*{flex:1;height:42px;justify-content:center;padding:0 8px;font-size:15px;white-space:nowrap}
+.st-pill{display:inline-flex;align-items:center;gap:7px;background:#f4f4f5;border-radius:20px;padding:5px 10px;font-size:13.5px;font-weight:500}
+.st-pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#8b8c8f)}
+.bc .note{font-size:12.5px;color:var(--muted);margin:6px 0 14px}
+.bc .foot{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.resch{background:#f6f6f7;border-radius:12px;padding:12px 14px;margin:14px 0}
+.resch small{display:block;font-size:12.5px;color:var(--muted)}
+.resch s{font-weight:500;color:var(--ink2)}
+.resch b{font-size:16px;font-weight:600}
+.resch svg{width:16px;height:16px;margin:6px 0 4px;display:block}
+.hchips{display:flex;gap:10px;overflow-x:auto;margin:0 0 18px;scrollbar-width:none}
+.hchips::-webkit-scrollbar{display:none}
+.hchips .chip{height:40px;flex:none}
+.hchips .chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.hlist{border:1px solid #ececee;border-radius:18px;padding:0 16px}
+.hi{padding:16px 0;border-bottom:1px solid var(--line)}
+.hi:last-child{border:0}
+.hi .when b{display:block;font-size:15px;font-weight:600;margin-top:12px}
+.hi .when small{font-size:13px;color:var(--muted)}
+.hi .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.hi .amt{font-size:12.5px;color:var(--muted);margin-top:4px}
+.hi .again{font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.hi .wr{display:flex;justify-content:center;margin-top:12px}
+.hi .wr .btn-line{height:40px}
+.hi .done-rv{font-size:13px;color:#1a7f4b;font-weight:500}
+.empty2{text-align:center;padding:56px 12px 40px}
+.empty2 img{width:128px;margin:0 auto 18px;display:block}
+.empty2 h3{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.5px;margin:0 0 8px}
+.empty2 p{color:var(--ink2);font-size:14.5px;line-height:20px;margin:0 auto 18px;max-width:330px}
+.empty2 .btn-dark{width:240px;justify-content:center}
+.rvs h3{font-family:var(--disp);font-size:20px;font-weight:700;margin:0 0 14px}
+.rvs .pick{display:flex;gap:8px;margin-bottom:14px}
+.rvs .pick button svg{width:30px;height:30px}
+.rvs textarea{width:100%;min-height:110px;border:1px solid #d9d9dc;border-radius:12px;padding:12px;font-size:15px;outline:none;resize:vertical;margin-bottom:16px}
+@media (max-width:860px){
+  /* browse search + round filter button */
+  .searchrow{gap:10px;padding:8px 0 20px}
+  .search input{height:46px;font-size:14.5px;padding-left:42px;border-width:1px}
+  .search svg{left:15px;top:12px;width:20px;height:20px}
+  .fbtn{width:46px;height:46px;padding:0;border-radius:50%;border:1.5px solid var(--ink);flex:none;gap:0}
+  .fbtn .ft{display:none}
+  .fbtn svg{width:22px;height:22px}
+  .fbtn.act{border-width:3px}
+  .fbtn .cnt{top:-5px;right:-5px;width:20px;height:20px;font-size:11px}
+  /* home */
+  .block .h2{text-align:center}
+  .rowhead.rh-rec{justify-content:center}
+  .rowhead.rh-rec>div{display:none!important}
+  .below{display:block;margin:12px 0 4px}
+  .below .arrows{display:flex}
+  section.block[style]{padding:40px 0 52px!important}
+  #rc{flex-direction:column;overflow:visible;margin-right:0;padding-right:0;gap:16px}
+  #rc .rec{width:auto}
+  #rc .rec:nth-child(n+5){display:none}
+  .rec .ph{aspect-ratio:303/240}
+  .rec .ph>img{object-position:center 22%}
+  .viewall{display:flex;justify-content:center;margin-top:22px}
+  .viewall .btn-line{width:272px;height:46px;justify-content:center}
+  /* profile */
+  .prof>.book{display:none}
+  .bigrate{margin:14px 0 0;width:100%}
+  .bigrate a:before{content:"·";display:inline-block;margin:0 8px 0 0;color:var(--muted);text-decoration:none}
+  .tabs .n{display:none}
+  .tabs button.on{font-weight:600}
+  .mbar{left:16px;right:16px;bottom:calc(94px + env(safe-area-inset-bottom));border:1px solid #ececee;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.13);padding:12px 12px 12px 16px}
+  .mbar .p{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.6px}
+  .mbar s{margin-left:6px}
+  .mbar .btn-dark{height:46px;padding:0 26px;font-size:16px}
+  /* sheets */
+  .grab{display:block;width:36px;height:4px;border-radius:4px;background:#d9d9dc;margin:0 auto 18px}
+  .bsheet{display:flex;width:100%;padding:10px 24px calc(24px + env(safe-area-inset-bottom));position:relative;overflow-y:auto}
+  .bsheet .bx{position:absolute;right:20px;top:34px;width:28px;height:28px;display:grid;place-items:center;z-index:2}
+  .bsheet .bx svg{width:16px;height:16px}
+  .bsheet .book{position:static;border:0;box-shadow:none;padding:0;display:block;border-radius:0}
+  .bsheet .book h4{font-size:16px;margin:0 0 16px;padding-right:36px}
+  .bsheet .cal{position:static;box-shadow:none;padding:4px 0 0;border-radius:0}
+  .bsheet .cal+*{display:none}
+  .bsheet.calmode .bx{display:none}
+  .slots .slot.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .pay{padding-top:10px}
+  .scrim:has(.done){align-items:center;padding:16px}
+  .done{border-radius:28px!important;max-height:calc(100vh - 32px);overflow-y:auto}
+  /* saved */
+  .pagehead p{display:none}
+  /* bookings */
+  .bk-page h1{font-size:26px;margin:22px 0 10px}
+  .hchips{margin:0 -24px 18px;padding:0 24px}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr;gap:16px}
+  .card{padding:7px 7px 14px;border-radius:18px}
+  .card .ph{aspect-ratio:303/240}
+  .card .ph>img{object-position:center 22%}
+  .card .nm{font-size:17px;margin-top:14px}
+  .stats{margin:14px 6px 16px}
+  .card .btn-dark{height:40px;font-size:15px;margin:0 6px}
+  .brand .ac{font-size:15px}
+  .brand .ydlogo{height:40px}
 }
 </style>
 </head>
@@ -643,9 +744,25 @@ const S = {
   bookings: saved0?saved0.bookings.filter(b=>b.mode!=='dm'):[],
   q:'', f: blankF(),
   prof: {tab:'ov', dur:15, date:null, slot:null, calOpen:false, calMonth:null, reviewsShown:3},
+  pending: saved0&&saved0.pending?saved0.pending:demoPending(),
+  history: saved0&&saved0.history?saved0.history:demoHistory(),
+  btab:'up', hf:'all', autoBook:false,
 };
+function dOff(n){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d.toDateString()}
+function demoPending(){return [
+  {id:'P-1',aid:'akshita',kind:'resched',old:{date:dOff(1),slot:'06:30 PM'},date:dOff(2),slot:'07:00 PM',dur:15},
+  {id:'P-2',aid:'rahul',kind:'wait',date:dOff(3),slot:'07:00 PM',dur:15,asked:dOff(-3)},
+  {id:'P-3',aid:'priya',kind:'wait',date:dOff(5),slot:'09:00 PM',dur:15,asked:dOff(-4)}]}
+function demoHistory(){return [
+  {id:'H-1',aid:'akshita',date:dOff(-15),slot:'06:30 PM',dur:15,st:'done'},
+  {id:'H-2',aid:'rahul',date:dOff(-24),slot:'08:00 PM',dur:15,st:'cxl_you'},
+  {id:'H-3',aid:'priya',date:dOff(-32),slot:'05:30 PM',dur:15,st:'ns_alum'},
+  {id:'H-4',aid:'karan',date:dOff(-37),slot:'09:00 PM',dur:15,st:'ns_you'},
+  {id:'H-5',aid:'akshita',date:dOff(-44),slot:'07:00 PM',dur:15,st:'cxl_alum'},
+  {id:'H-6',aid:'rahul',date:dOff(-53),slot:'06:00 PM',dur:15,st:'done'}]}
 function blankF(){return {unis:[], courses:[], mode:'any', topics:[], price:'any', sort:'rec'}}
-function persist(){localStorage.setItem(LS, JSON.stringify({saved:[...S.saved], bookings:S.bookings}))}
+function persist(){localStorage.setItem(LS, JSON.stringify({saved:[...S.saved], bookings:S.bookings, pending:S.pending, history:S.history}))}
+const isM=()=>matchMedia('(max-width:860px)').matches;
 const firstCall = () => S.bookings.length===0;
 
 /* ============ helpers ============ */
@@ -733,15 +850,17 @@ function Home(){
       <h2 class="h2">Browse Alumni By Degrees</h2>
       ${Object.entries(COURSES).map(([g,list],i)=>`
         <div class="rowhead"><span class="lab">${g}</span>${arrows('d'+i)}</div>
-        <div class="scroller" id="d${i}">${list.map(c=>`<button class="deg" data-course="${c[0]}"><img src="img/deg-${c[2]}.png" alt=""><b>${c[0]}</b></button>`).join('')}</div>`).join('')}
+        <div class="scroller" id="d${i}">${list.map(c=>`<button class="deg" data-course="${c[0]}"><img src="img/deg-${c[2]}.png" alt=""><b>${c[0]}</b></button>`).join('')}</div>
+        <div class="below">${arrows('d'+i)}</div>`).join('')}
     </section>
     <section class="block" style="padding:94px 0 90px">
-      <div class="rowhead" style="margin-top:20px"><h2 class="h2">Recommended to meet</h2><div style="display:flex;gap:22px;align-items:center">${arrows('rc')}<a class="ulink" href="#/browse">See All</a></div></div>
+      <div class="rowhead rh-rec" style="margin-top:20px"><h2 class="h2">Recommended to meet</h2><div style="display:flex;gap:22px;align-items:center">${arrows('rc')}<a class="ulink" href="#/browse">See All</a></div></div>
       <div class="scroller" id="rc">${rec.map(a=>`
         <div class="rec" data-go="${a.id}">
           <div class="ph"><img src="${a.img}" alt="">${a.fav?'<span class="tag">Student Favourite</span>':''}<span class="rate">${I.star}${a.rating}<i>(${a.reviews})</i></span></div>
           <div class="nm">${a.name}</div><div class="sm"><b>${a.role}</b> at <b>${a.co}</b></div><div class="st">Studied at <b>${a.uni}</b></div>
         </div>`).join('')}</div>
+      <div class="viewall"><a class="btn-line" href="#/browse">View All</a></div>
     </section>
   </div>
   <section class="faqs"><div class="wrap faq-grid">
@@ -764,12 +883,12 @@ function wireArrows(){
 }
 
 /* ============ BROWSE / SAVED ============ */
-function card(a){
+function card(a,saved){
   const p=firstCall()?disc(a.price):a.price;
   return `<div class="card">
     <div class="ph" data-go="${a.id}"><img src="${a.img}" alt="${esc(a.name)}" loading="lazy">${a.fav?'<span class="tag">Student Favourite</span>':''}
       <button class="heart ${S.saved.has(a.id)?'on':''}" data-save="${a.id}" aria-label="Save">${I.heart}</button></div>
-    <div class="nm">${a.name}${a.fav?'<span class="favb" title="Student favourite">★ Fav</span>':''}</div>
+    <div class="nm">${a.name}</div>
     <div class="sm"><b>${a.role}</b> at <b>${a.co}</b></div>
     <div class="st">Studied at <b>${a.uni}</b></div>
     <div class="stats">
@@ -777,11 +896,12 @@ function card(a){
       <div><b>${a.course}'${a.yr}</b><span>Degree</span></div>
       <div><b>₹ ${p}${p!==a.price?` <s>₹${a.price}</s>`:''}</b><span>for 15 Min</span></div>
     </div>
-    <button class="btn-dark" data-go="${a.id}">View Details</button>
+    ${saved?`<button class="btn-dark" data-book="${a.id}">${I.video} Book Call</button>`:`<button class="btn-dark" data-go="${a.id}">View Details</button>`}
   </div>`;
 }
 function wireCards(rerender){
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-save]'))return;location.hash='#/alumni/'+b.dataset.go});
+  document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{S.autoBook=true;location.hash='#/alumni/'+b.dataset.book});
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.save;
     if(S.saved.has(id)){S.saved.delete(id);toast('Removed from Saved Alumni')}else{S.saved.add(id);toast('Saved to Saved Alumni')}
     persist(); rerender?rerender():b.classList.toggle('on')});
@@ -791,7 +911,7 @@ function Browse(){
   $('#app').innerHTML=`<div class="wrap">
     <div class="searchrow">
       <label class="search">${I.search}<input id="q" placeholder="Search by Name, Company and College" value="${esc(S.q)}"></label>
-      <button class="fbtn ${n?'act':''}" id="fbtn">${I.filter} Filters ${n?`<span class="cnt">${n}</span>`:''}</button>
+      <button class="fbtn ${n?'act':''}" id="fbtn" aria-label="Filters">${I.filter}<span class="ft"> Filters</span>${n?`<span class="cnt">${n}</span>`:''}</button>
     </div>
     <div id="res"></div>
   </div>`;
@@ -806,8 +926,8 @@ function Browse(){
 function Saved(){
   const r=A.filter(a=>S.saved.has(a.id));
   $('#app').innerHTML=`<div class="wrap">
-    <div class="pagehead"><div><h2 class="h2">Saved Alumni</h2><p>${r.length} saved · tap the heart on any profile to save it here</p></div></div>
-    ${r.length?`<div class="grid" style="padding-bottom:80px">${r.map(card).join('')}</div>`:`<div class="empty"><b>No saved alumni yet</b>Tap the heart on an alum's card to save them for later.<br><br><a class="btn-dark" href="#/browse">Browse Alumni</a></div>`}
+    <div class="pagehead"><div><h2 class="h2">Saved Alumni</h2><p>${r.length} saved · tap Book Call to pick a time</p></div></div>
+    ${r.length?`<div class="grid" style="padding-bottom:80px">${r.map(a=>card(a,true)).join('')}</div>`:empty2('No favourites yet','Tap the heart on any alum you like and they’ll wait for you here.')}
   </div>`;
   wireCards(Saved);
 }
@@ -878,7 +998,7 @@ function openFilters(){
   };
   draw(); document.body.style.overflow='hidden';
 }
-function closeModal(){$('#modalRoot').innerHTML='';document.body.style.overflow=''}
+function closeModal(){restoreBook();$('#modalRoot').innerHTML='';document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 /* ============ PROFILE ============ */
@@ -921,12 +1041,24 @@ function Profile(id){
   if(window.__mbObs) window.__mbObs.disconnect();
   window.__mbObs=new IntersectionObserver(es=>mb.classList.toggle('away',es[0].isIntersecting),{threshold:0.15});
   window.__mbObs.observe(bk);
+  if(S.autoBook){S.autoBook=false; if(isM()) openBookSheet(a); else bk.scrollIntoView({behavior:'smooth',block:'center'})}
 }
+function openBookSheet(a){
+  const bk=$('#book'); if(!bk) return;
+  window.__bookHome=bk.parentNode;
+  const root=$('#modalRoot');
+  root.innerHTML=`<div class="scrim" id="scrim"><div class="modal bsheet" role="dialog" aria-label="Book a call"><div class="grab"></div><button class="bx" id="bx" aria-label="Close">${I.x}</button><div id="bslot"></div></div></div>`;
+  root.querySelector('#bslot').appendChild(bk);
+  document.body.style.overflow='hidden';
+  root.querySelector('#bx').onclick=closeModal;
+  root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+}
+function restoreBook(){const bk=document.querySelector('#modalRoot #book');if(bk&&window.__bookHome)window.__bookHome.appendChild(bk)}
 function updateMbar(a){
   const mb=$('#mbar'); if(!mb) return;
   const P=S.prof, fc=firstCall(), base=priceFor(a,P.dur), pay=fc?disc(base):base;
-  mb.innerHTML=`<div><b>${rupee(pay)}</b>${fc?` <s>${rupee(base)}</s>`:''}<small>${P.dur} min video call${P.slot?' · '+P.slot:''}</small></div><button class="btn-dark" id="mbGo">${P.slot?'Book a call':'Pick a time'}</button>`;
-  $('#mbGo').onclick=()=>{ if(P.slot){openPay(a)} else {$('#book').scrollIntoView({behavior:'smooth',block:'center'})} };
+  mb.innerHTML=`<div><span class="p">${rupee(pay)}</span>${fc?`<s>${rupee(base)}</s>`:''}<small>for ${P.dur} min</small></div><button class="btn-dark" id="mbGo">Book a call</button>`;
+  $('#mbGo').onclick=()=>{ if(isM()) openBookSheet(a); else $('#book').scrollIntoView({behavior:'smooth',block:'center'}) };
 }
 function tabBody(a){
   const P=S.prof;
@@ -947,6 +1079,8 @@ function bookCard(a){
   const base=priceFor(a,P.dur), pay=fc?disc(base):base;
   const durLabel=`for ${P.dur} min`;
   const d=P.date;
+  const sh=document.querySelector('.bsheet'); if(sh) sh.classList.toggle('calmode',!!(P.calOpen&&isM()));
+  if(P.calOpen&&isM()) return calendar(a);
   return `<h4>Book a session with ${a.first}</h4>
     <div class="priceline"><span class="p">${rupee(pay)}</span>${fc?`<s>${rupee(base)}</s>`:''}<span class="for">${durLabel}</span>${fc?'<span class="disc">25% off your first call</span>':''}</div>
     <div class="bsec">
@@ -993,7 +1127,7 @@ function wireBook(a){
   const prev=el.querySelector('#dprev');if(prev&&P.date){const d=new Date(P.date);d.setDate(d.getDate()-1);let any=false;for(;d>=today;d.setDate(d.getDate()-1))if(isAvail(a,d)){any=true;break}prev.disabled=!any}
   el.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{P.slot=P.slot===b.dataset.slot?null:b.dataset.slot;re()});
   const cal=el.querySelector('#cal'); if(cal) cal.onclick=e=>e.stopPropagation();
-  el.querySelector('#bookBtn').onclick=()=>openPay(a);
+  const bb=el.querySelector('#bookBtn'); if(bb) bb.onclick=()=>openPay(a);
   updateMbar(a);
 }
 document.addEventListener('click',e=>{
@@ -1003,10 +1137,11 @@ document.addEventListener('click',e=>{
 
 /* ============ PAY + CONFIRM ============ */
 function openPay(a){
+  restoreBook();
   const P=S.prof, fc=firstCall();
   const base=priceFor(a,P.dur), off=fc?base-disc(base):0, total=base-off;
   const root=$('#modalRoot');
-  root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pay" role="dialog" aria-label="Confirm and pay">
+  root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pay" role="dialog" aria-label="Confirm and pay"><div class="grab"></div>
     <div class="who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small>${a.course}'${a.yr} · ${a.uni}</small></div></div>
     <div class="grp">
       <div class="kv">Date<b>${fmtShort(P.date)}</b></div>
@@ -1061,20 +1196,79 @@ function downloadICS(a,bk){
 }
 
 /* ============ MY BOOKINGS ============ */
+function empty2(t,p){return `<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>${t}</h3><p>${p}</p><a class="btn-dark" href="#/browse">Explore Alumni</a></div>`}
+const dShort=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`};
+const dFull=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`};
+const tShort=sl=>fmtMin(parseSlot(sl));
+function dtile(ds){const d=new Date(ds);return `<div class="dt"><small>${DOW[d.getDay()].slice(0,3).toUpperCase()}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0,3).toUpperCase()}</small></div>`}
+function who(a,tile){return `<div class="bc-top">${tile||''}<img src="${a.img}" alt=""><div><b class="nm">${a.name}</b><span class="rl">${a.role} at ${a.co}</span></div></div>`}
+const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],cxl_alum:['Cancelled by {f}','#8b8c8f'],ns_alum:['No-show · {f} didn’t join','#d93a1f'],ns_you:['No-show · You didn’t join','#d93a1f']};
 function Bookings(){
-  const list=S.bookings;
-  $('#app').innerHTML=`<div class="wrap">
-    <div class="pagehead"><div><h2 class="h2">My Booking</h2><p>${list.length?`${list.length} booking${list.length>1?'s':''}`:'Your calls and questions will show up here'}</p></div></div>
-    ${list.length?`<div class="bk-list">${list.map(b=>{const a=get(b.aid);const d=new Date(b.date);return `
-      <div class="bkrow"><img src="${a.img}" alt="">
-        <div><b>${a.name}</b><span class="pill">Upcoming call</span>
-          <div class="meta">${fmtShort(d)} · ${range(b.slot,b.dur)} · ${b.dur} min video call</div>
-          <div class="meta">Paid ${rupee(b.paid)} · ${b.id}</div></div>
-        <div class="acts"><button class="btn-line" data-ics="${b.id}">Add to Calendar</button><button class="btn-line" data-cancel="${b.id}">Cancel</button><a class="btn-dark" href="#/alumni/${a.id}">View profile</a></div>
-      </div>`}).join('')}</div>`:`<div class="empty"><b>No bookings yet</b>Your first call is 25% off.<br><br><a class="btn-dark" href="#/browse">Browse Alumni</a></div>`}
-  </div>`;
-  document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>{const bk=S.bookings.find(x=>x.id===b.dataset.ics);downloadICS(get(bk.aid),bk)});
-  document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{S.bookings=S.bookings.filter(x=>x.id!==b.dataset.cancel);persist();toast('Booking cancelled · full refund started');Bookings()});
+  const up=S.bookings.filter(b=>new Date(b.date)>=today).sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
+  const past=S.bookings.filter(b=>new Date(b.date)<today).map(b=>({...b,st:'done',own:1}));
+  const hist=[...past,...S.history].sort((x,y)=>new Date(y.date)-new Date(x.date));
+  const T0=S.btab;
+  let body='';
+  if(T0==='up'){
+    body=up.length?up.map((b,i)=>{const a=get(b.aid);return `${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
+      <div class="bc">${who(a,dtile(b.date))}<div class="bc-time"><b>${range(b.slot,b.dur)}</b><small>${b.dur} min video call · Paid ${rupee(b.paid)} · ${b.id}</small></div>
+      <div class="bc-acts"><button class="btn-line" data-cancel="${b.id}">Cancel</button>${i===0?`<button class="btn-dark" data-join="${b.id}">Join call</button>`:''}</div></div>`}).join('')
+      :empty2('Your calendar’s looking empty','Book a quick call with an alum and fill it with something good.');
+  }
+  if(T0==='pend'){
+    const rs=S.pending.filter(p=>p.kind==='resched'), wt=S.pending.filter(p=>p.kind==='wait');
+    body=S.pending.length?`${rs.length?'<h2 class="bsec-h">Needs your reply</h2>':''}${rs.map(p=>{const a=get(p.aid),fee=a.price;return `
+      <div class="bc hl"><p class="lead">${a.first} suggested a new time</p>${who(a)}
+        <div class="resch"><small>You picked</small><s>${dShort(p.old.date)} · ${tShort(p.old.slot)}</s>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+          <small>New time</small><b>${dShort(p.date)} · ${tShort(p.slot)} IST</b></div>
+        <div class="bc-acts"><button class="btn-line" data-decline="${p.id}">Decline</button><button class="btn-dark" data-accept="${p.id}">Accept new time</button></div>
+        <p class="foot">Declining cancels this booking and refunds ${rupee(fee)} in full.</p></div>`}).join('')}
+      ${wt.length?`<h2 class="bsec-h" style="margin-top:${rs.length?28:6}px">Waiting for the alum</h2>`:''}${wt.map(p=>{const a=get(p.aid);return `
+      <div class="bc">${who(a,dtile(p.date))}<div class="bc-time"><b>${range(p.slot,p.dur)}</b><small>${p.dur} min video call</small></div>
+        <span class="st-pill" style="--c:#e8a317">Waiting for ${a.first}</span><p class="note">Asked on ${new Date(p.asked).getDate()} ${MON[new Date(p.asked).getMonth()].slice(0,3)}</p>
+        <div class="bc-acts"><button class="btn-line" data-creq="${p.id}">Cancel request</button></div></div>`}).join('')}`
+      :empty2('No one’s keeping you waiting','Ask an alum for a call and it’ll show up here until they say yes.');
+  }
+  if(T0==='hist'){
+    const F={all:()=>1,done:h=>h.st==='done',cxl:h=>h.st.startsWith('cxl'),ns:h=>h.st.startsWith('ns')};
+    const L=hist.filter(F[S.hf]);
+    body=hist.length?`<div class="hchips">${[['all','All'],['done','Completed'],['cxl','Cancelled'],['ns','No-show']].map(c=>`<button class="chip ${S.hf===c[0]?'on':''}" data-hf="${c[0]}">${c[1]}</button>`).join('')}</div>
+      ${L.length?`<div class="hlist">${L.map(h=>{const a=get(h.aid),st=HST[h.st],fee=h.paid||a.price,
+        amt=h.st==='done'?`Paid ${rupee(fee)}`:h.st==='ns_you'?'No refund':`Refunded ${rupee(fee)}`;
+        return `<div class="hi">${who(a)}<div class="when"><b>${dFull(h.date)}</b><small>${tShort(h.slot)} · ${h.dur} min video call</small></div>
+          <div class="row"><div><span class="st-pill" style="--c:${st[1]}">${st[0].replace('{f}',a.first)}</span><div class="amt">${amt}</div></div><a class="again" href="#/alumni/${a.id}">Book again</a></div>
+          ${h.st==='done'?(h.reviewed?'<div class="wr"><span class="done-rv">✓ Review submitted</span></div>':`<div class="wr"><button class="btn-line" data-rev="${h.id}">Write Review</button></div>`):''}</div>`}).join('')}</div>`
+      :'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
+      :empty2('Nothing here yet','Your first call is waiting for you. Go find someone who’s been where you’re headed.');
+  }
+  $('#app').innerHTML=`<div class="wrap"><div class="bk-page">
+    <h1>Bookings</h1>
+    <div class="btabs" role="tablist">${[['up','Upcoming'],['pend','Pending'],['hist','History']].map(t=>`<button role="tab" class="${T0===t[0]?'on':''}" data-bt="${t[0]}">${t[1]}</button>`).join('')}</div>
+    ${body}</div></div>`;
+  const on=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+  on('[data-bt]',b=>{S.btab=b.dataset.bt;Bookings()});
+  on('[data-hf]',b=>{S.hf=b.dataset.hf;Bookings()});
+  on('[data-cancel]',b=>{S.bookings=S.bookings.filter(x=>x.id!==b.dataset.cancel);persist();toast('Booking cancelled · full refund started');Bookings()});
+  on('[data-join]',()=>toast('Your call link opens 10 minutes before the start time'));
+  on('[data-accept]',b=>{const p=S.pending.find(x=>x.id===b.dataset.accept),a=get(p.aid);S.pending=S.pending.filter(x=>x!==p);
+    S.bookings.push({id:'YD-AC-'+(48100+Math.floor(Math.random()*800)),aid:p.aid,mode:'call',dur:p.dur,date:p.date,slot:p.slot,paid:a.price,at:Date.now()});persist();toast('New time accepted · moved to Upcoming');Bookings()});
+  on('[data-decline]',b=>{S.pending=S.pending.filter(x=>x.id!==b.dataset.decline);persist();toast('Booking cancelled · full refund started');Bookings()});
+  on('[data-creq]',b=>{S.pending=S.pending.filter(x=>x.id!==b.dataset.creq);persist();toast('Request cancelled · full refund started');Bookings()});
+  on('[data-rev]',b=>openReview(b.dataset.rev));
+}
+function openReview(id){
+  const h=S.history.find(x=>x.id===id); if(!h) return; const a=get(h.aid); let r=0;
+  const root=$('#modalRoot');
+  const draw=()=>{root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pay rvs" role="dialog" aria-label="Write a review"><div class="grab"></div>
+    <h3>How was your call with ${a.first}?</h3>
+    <div class="pick">${[1,2,3,4,5].map(i=>`<button data-r="${i}" aria-label="${i} star">${i<=r?I.star:I.starO}</button>`).join('')}</div>
+    <textarea id="rvt" placeholder="What was most helpful? Your review helps other students."></textarea>
+    <button class="btn-dark" id="rvgo" ${r?'':'disabled'}>Submit review</button></div></div>`;
+    root.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const t=root.querySelector('#rvt').value;r=+b.dataset.r;draw();root.querySelector('#rvt').value=t});
+    root.querySelector('#rvgo').onclick=()=>{h.reviewed=true;persist();closeModal();toast('Thanks! Your review is submitted');Bookings()};
+    root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};};
+  draw(); document.body.style.overflow='hidden';
 }
 
 /* ============ account menu ============ */
