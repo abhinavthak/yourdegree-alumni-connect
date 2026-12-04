@@ -929,6 +929,8 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   .ob-rev dl{grid-template-columns:90px 1fr}
   .ob-acts{flex-direction:column}.ob-acts>*{justify-content:center}
 }
+.chip.jfc{text-decoration:none;color:inherit}
+.chip.jfc img{width:22px;height:22px;object-fit:contain;margin-left:-2px}
 </style>
 </head>
 <body>
@@ -1391,6 +1393,7 @@ function Profile(id){
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{P.tab=b.dataset.tab;Profile(id)});
   $('#toRev').onclick=()=>{P.tab='rv';Profile(id);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};
   const vm=$('#vmore'); if(vm) vm.onclick=()=>{P.reviewsShown+=3;Profile(id)};
+  const jfc=document.querySelector('.jfc'); if(jfc) jfc.onclick=e=>{e.preventDefault();S.f=blankF();S.f.fields=[jfc.dataset.jf];S.q='';location.hash='#/browse'};
   wireBook(a);
   const mb=$('#mbar'), bk=$('#book');
   if(window.__mbObs) window.__mbObs.disconnect();
@@ -1430,7 +1433,7 @@ function tabBody(a){
   const P=S.prof;
   if(P.tab==='ov') return `<div class="ov">
     <p>${esc(a.headline)}</p>${a.about.map(p=>`<p>${esc(p)}</p>`).join('')}
-    <h3>Can help with</h3><div class="chips">${TOPICS.filter(t=>a.topics.includes(t.id)).map(t=>`<span class="chip">${T[t.id]}${t.n}</span>`).join('')}</div></div>`;
+    <h3>Can help with</h3><div class="chips">${a.field?`<a class="chip jfc" href="#/browse" data-jf="${a.field}"><img src="img/job-${a.field}.png" alt="">${FIELDS.find(f=>f[0]===a.field)[1]} careers</a>`:''}${TOPICS.filter(t=>a.topics.includes(t.id)).map(t=>`<span class="chip">${T[t.id]}${t.n}</span>`).join('')}</div></div>`;
   if(P.tab==='cv') return `<div class="cv">
     <h3>Education</h3><div class="tl">${a.edu.map(e=>`<div class="tli"><div class="ic">${I.cap}</div><div><b>${e[0]}</b><div class="s1">${e[1]}</div><div class="s2">${e[2]}</div>${e[3]?`<p>${e[3]}</p>`:''}</div></div>`).join('')}</div>
     <h3>Experience</h3><div class="tl">${a.exp.map(e=>`<div class="tli"><div class="ic">${I.bag}</div><div><b>${e[0]}</b><div class="s1">${e[1]}</div><div class="s2">${e[2]}</div></div></div>`).join('')}</div></div>`;
