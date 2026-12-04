@@ -447,6 +447,31 @@ section.block{padding:52px 0 0}
   .brand .ydlogo{height:40px}
 }
 
+/* ---------- FAQs (from yourdegree.com) ---------- */
+.faqs{background:#fafafa;padding:56px 0;margin-top:0}
+.faq-grid{display:grid;grid-template-columns:480px minmax(0,1fr);gap:64px}
+.faq-head h2{font-family:var(--disp);font-size:32px;font-weight:700;line-height:37.76px;letter-spacing:-1.12px;color:#1c1c1c;margin:0}
+.faq-head p{font-size:17px;line-height:27.2px;color:#1c1c1c;margin:28px 0 0}
+.faq-head a{font-weight:600;color:#1c1c1c;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.faq-item{border-bottom:1.5px solid #e3e4e8}
+.faq-item h3{margin:0;font:inherit}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-size:21px;font-weight:500;line-height:28.35px;color:#1c1c1c;text-align:left;background:none;border:0;cursor:pointer}
+.faq-item:first-child .faq-q{padding-top:4px}
+.faq-q svg{flex:none;width:24px;height:24px;fill:none;stroke:#3d4250;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 48px 28px 0;margin-top:-8px}
+.faq-item.open .faq-a{display:block}
+.faq-a p{margin:0;font-size:16px;line-height:22px;color:#666}
+@media (max-width:1100px){.faq-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:860px){
+  .faqs{padding:40px 0 48px}
+  .faq-head h2{font-size:26px;line-height:32px;letter-spacing:-.6px}
+  .faq-head p{font-size:15px;line-height:24px;margin-top:12px}
+  .faq-q{font-size:17px;line-height:24px;padding:20px 0;gap:16px}
+  .faq-a{padding:0 8px 20px 0}
+  .faq-a p{font-size:15px;line-height:22px}
+}
+
 /* ---------- YourDegree site footer (from yourdegree.com) ---------- */
 footer.yf{background:#191e27;color:#fff;padding:48px 0 88px;font-family:var(--font)}
 footer.yf .wrap{padding-left:112px;padding-right:112px}
@@ -681,6 +706,14 @@ function route(){
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 
 /* ============ HOME ============ */
+const FAQS=[
+ ['Who are the alumni on Alumni Connect?','They are graduates of the programmes listed on YourDegree who now work in their field. They are independent: not admission counsellors and not university staff, so you hear what studying the programme was really like.'],
+ ['How do you verify alumni?','Every alum’s education is checked with their university email and degree certificate before their profile goes live. Verified alumni show a blue tick on their photo.'],
+ ['How much does a call cost?','Each alum sets their own price for a 15-minute video call, and longer calls are priced in proportion. Your first call on Alumni Connect is 25% off.'],
+ ['What if the alum cancels or doesn’t join?','We hold your payment until the call ends. If the alum cancels or doesn’t join, you get a full refund.'],
+ ['How do I join my call?','Once you book, we send the call details to your phone and email. You can also add the call to your calendar and see it any time under My Booking.'],
+ ['What can I ask?','Anything about the programme: fees, exams, live classes, faculty, placements, recognition, or balancing work and study. Each profile lists the topics that alum can help with.']
+];
 function Home(){
   const rec=filtered(blankF(),'').slice(0,8);
   $('#app').innerHTML=`
@@ -710,7 +743,12 @@ function Home(){
           <div class="nm">${a.name}</div><div class="sm"><b>${a.role}</b> at <b>${a.co}</b></div><div class="st">Studied at <b>${a.uni}</b></div>
         </div>`).join('')}</div>
     </section>
-  </div>`;
+  </div>
+  <section class="faqs"><div class="wrap faq-grid">
+    <div class="faq-head"><h2>Your questions, answered</h2><p>Can’t find what you’re looking for?<br> <a href="https://www.yourdegree.com/contact/" target="_blank" rel="noopener">Contact us</a>.</p></div>
+    <div class="faq-list">${FAQS.map((f,i)=>`<div class="faq-item${i===0?' open':''}"><h3><button type="button" class="faq-q" aria-expanded="${i===0}" aria-controls="faq-${i}">${f[0]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-${i}" role="region"><p>${f[1]}</p></div></div>`).join('')}</div>
+  </div></section>`;
+  document.querySelectorAll('.faq-q').forEach(b=>b.onclick=()=>{const it=b.closest('.faq-item'),open=!it.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false')});if(open){it.classList.add('open');b.setAttribute('aria-expanded','true')}});
   document.querySelectorAll('.deg').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.courses=[b.dataset.course];S.q='';location.hash='#/browse'});
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash='#/alumni/'+b.dataset.go);
   wireArrows();
