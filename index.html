@@ -954,6 +954,20 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .ob-add:hover{border-color:var(--ink)}
 
 /* ---- alum settings ---- */
+.pstep{display:flex;align-items:center;gap:10px}
+.pstep>button{width:44px;height:44px;border-radius:50%;border:1px solid #dfe1e6;font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.pstep>button:hover:not(:disabled){border-color:var(--ink)}
+.pstep>button:disabled{opacity:.35;cursor:not-allowed}
+.pstep .as-price{width:140px}
+.prange{max-width:300px;margin-top:16px}
+.prange input{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--ink) var(--p),#e4e5e8 var(--p));outline:none;margin:0}
+.prange input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer}
+.prange input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:pointer}
+.prange>div{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:8px}
+.pmsg{min-height:0;margin:6px 0 0;font-size:13px;color:var(--brand)}
+.pmsg:empty{display:none}
+@media (max-width:860px){.prange{max-width:none}.pstep .as-price{flex:1;width:auto}}
+
 .menu button.mob small.g{color:#1a7f4b}
 .as{padding:32px 0 120px;max-width:1040px;margin:0 auto}
 .as-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
@@ -2022,7 +2036,8 @@ function AlumSettings(){
   const DAYS=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
   const GROUPS=[['Morning',['07:00 AM','08:00 AM','09:00 AM']],['Afternoon',['12:00 PM','01:00 PM','05:00 PM']],['Evening',['06:00 PM','06:30 PM','07:00 PM','08:00 PM','09:00 PM','09:30 PM','10:00 PM']]];
   const MAXT=5;
-  const priceOk=()=>c.price>=49&&c.price<=999;
+  const PMIN=99,PMAX=499,PSTEP=10; const clampP=v=>Math.min(PMAX,Math.max(PMIN,Math.round(v)||PMIN)); c.price=clampP(c.price); let pmsg='';
+  const priceOk=()=>c.price>=PMIN&&c.price<=PMAX;
   const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,prof:()=>!c.topics.length};
   const valid=()=>!Object.values(err).some(f=>f());
   const dayTxt=()=>{const on=DAYS.filter(([d])=>!c.off.includes(d)).map(x=>x[1]);return on.length===7?'Every day':on.join()==='Mon,Tue,Wed,Thu,Fri'?'Mon–Fri':on.length?on.join(', '):'No days'};
@@ -2031,8 +2046,10 @@ function AlumSettings(){
   const row=(t,h,ctl,cls='')=>`<div class="srow ${cls}"><div class="sl"><b>${t}</b>${h?`<small>${h}</small>`:''}</div><div class="sc">${ctl}</div></div>`;
   const sec={
     price:()=>`
-      ${row('Price per 15 minutes','Longer calls are priced in proportion.',`<div class="as-price ${priceOk()?'':'bad'}"><span>₹</span><input id="asPrice" inputmode="numeric" value="${c.price||''}" aria-label="Price per 15 minutes"></div>
-        ${priceOk()?`<div class="as-sug">Suggested ${[99,149,199].map(v=>`<button data-pv="${v}" class="${+c.price===v?'on':''}">₹${v}</button>`).join('')}</div>`:'<p class="aerr">Enter a price between ₹49 and ₹999</p>'}`)}
+      ${row('Price per 15 minutes',`Longer calls are priced in proportion. Allowed range is ₹${PMIN}–₹${PMAX}.`,`<div class="pstep"><button id="pDn" aria-label="Lower price by ₹${PSTEP}" ${c.price<=PMIN?'disabled':''}>−</button><div class="as-price"><span>₹</span><input id="asPrice" inputmode="numeric" value="${c.price}" aria-label="Price per 15 minutes"></div><button id="pUp" aria-label="Raise price by ₹${PSTEP}" ${c.price>=PMAX?'disabled':''}>+</button></div>
+        <div class="prange"><input type="range" id="pRange" min="${PMIN}" max="${PMAX}" step="1" value="${c.price}" style="--p:${(c.price-PMIN)/(PMAX-PMIN)*100}%" aria-label="Price"><div><span>Min ₹${PMIN}</span><span>Max ₹${PMAX}</span></div></div>
+        <p class="pmsg" id="pMsg">${pmsg}</p>
+        <div class="as-sug">Suggested ${[99,149,199].map(v=>`<button data-pv="${v}" class="${+c.price===v?'on':''}">₹${v}</button>`).join('')}</div>`)}
       ${row('Call lengths','Learners can pick any length up to your longest call. Tap to set the longest.',`<div class="lens">${[15,30,45,60].map(d=>`<button class="${d<=c.maxDur?'on':''}" data-md="${d}"><i>${I.check||'✓'}</i><span>${d} min</span><b>${rupee(Math.round((c.price||0)*d/15))}</b></button>`).join('')}</div>`)}
       <div class="as-note">First-time learners get 25% off their first call. YourDegree covers the discount, so you still earn your full price.</div>`,
     avail:()=>`
@@ -2074,10 +2091,17 @@ function AlumSettings(){
     all('[data-tab2]',b=>b.onclick=()=>{tab=window.__asTab=b.dataset.tab2;draw();if(isM())q('.as-panel').scrollIntoView({block:'start',behavior:'smooth'})});
     q('#asPrev').onclick=preview;
     q('#asPause').onclick=()=>ch(()=>{c.paused=!c.paused});
-    const pr=q('#asPrice');if(pr){pr.oninput=()=>{pr.value=pr.value.replace(/\D/g,'').slice(0,3);c.price=+pr.value||0;soft();
-      q('.lens').querySelectorAll('b').forEach((b,i)=>b.textContent=rupee(Math.round(c.price*[15,30,45,60][i]/15)));pr.closest('.as-price').classList.toggle('bad',!priceOk())};
-      pr.onchange=()=>setTimeout(()=>{if(document.contains(pr))draw()},0)}
-    all('[data-pv]',b=>b.onclick=()=>ch(()=>{c.price=+b.dataset.pv}));
+    let capped=false; const setP=(v,typed)=>{const want=+v||0,nv=clampP(want);pmsg=want>PMAX||(typed&&capped)?`Maximum price is ₹${PMAX}`:typed&&want<PMIN?`Minimum price is ₹${PMIN}`:'';c.price=nv;dirty=true;draw()};
+    const pr=q('#asPrice');if(pr){
+      pr.oninput=()=>{pr.value=pr.value.replace(/\D/g,'').slice(0,3);capped=false;if(+pr.value>PMAX){capped=true;pr.value=PMAX;q('#pMsg').textContent=`Maximum price is ₹${PMAX}`}else q('#pMsg').textContent='';
+        const v=+pr.value||0;if(v>=PMIN){c.price=v;soft();q('.lens').querySelectorAll('b').forEach((b,i)=>b.textContent=rupee(Math.round(v*[15,30,45,60][i]/15)));const r=q('#pRange');r.value=v;r.style.setProperty('--p',(v-PMIN)/(PMAX-PMIN)*100+'%')}};
+      pr.onchange=()=>setTimeout(()=>{if(document.contains(pr))setP(pr.value,true)},0);
+      pr.onkeydown=e=>{if(e.key==='Enter')pr.blur()}}
+    const pd=q('#pDn');if(pd)pd.onclick=()=>setP(Math.ceil(c.price/PSTEP)*PSTEP-PSTEP);
+    const pu=q('#pUp');if(pu)pu.onclick=()=>setP(Math.floor(c.price/PSTEP)*PSTEP+PSTEP);
+    const rg=q('#pRange');if(rg){rg.oninput=()=>{const r=+rg.value,v=r>=PMAX?PMAX:r<=PMIN?PMIN:Math.round(r/PSTEP)*PSTEP;c.price=v;pr.value=v;rg.style.setProperty('--p',(v-PMIN)/(PMAX-PMIN)*100+'%');q('#pMsg').textContent='';
+      q('.lens').querySelectorAll('b').forEach((b,i)=>b.textContent=rupee(Math.round(v*[15,30,45,60][i]/15)));soft()};rg.onchange=()=>{pmsg='';draw()}}
+    all('[data-pv]',b=>b.onclick=()=>ch(()=>{c.price=+b.dataset.pv;pmsg=''}));
     all('[data-md]',b=>b.onclick=()=>ch(()=>{c.maxDur=+b.dataset.md}));
     all('[data-day]',b=>b.onclick=()=>ch(()=>{const d=+b.dataset.day;c.off=c.off.includes(d)?c.off.filter(x=>x!==d):[...c.off,d]}));
     all('[data-sl]',b=>b.onclick=()=>ch(()=>{const v=b.dataset.sl;c.slots=c.slots.includes(v)?c.slots.filter(x=>x!==v):[...c.slots,v]}));
@@ -2091,7 +2115,7 @@ function AlumSettings(){
       const im=new Image();im.onload=()=>{const z=360,cv=document.createElement('canvas');cv.width=cv.height=z;const k=Math.min(im.width,im.height);
         cv.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);ch(()=>{c.photo=cv.toDataURL('image/jpeg',.82)});URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
     const prm=q('#asPhotoRm');if(prm)prm.onclick=()=>ch(()=>{c.photo=''});
-    q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));dirty=false;draw()};
+    q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));c.price=clampP(c.price);pmsg='';dirty=false;draw()};
     q('#asSave').onclick=()=>{if(!valid())return;u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
   };
   draw();
