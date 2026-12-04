@@ -535,6 +535,18 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
 .empty2 h3{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.5px;margin:0 0 8px}
 .empty2 p{color:var(--ink2);font-size:14.5px;line-height:20px;margin:0 auto 18px;max-width:330px}
 .empty2 .btn-dark{width:240px;justify-content:center}
+.rsh{position:relative}
+.rsh h3{font-family:var(--disp);font-size:20px;font-weight:700;letter-spacing:-.4px;margin:0 0 16px;padding-right:36px}
+.rsh .rx{position:absolute;right:20px;top:22px;width:28px;height:28px;display:grid;place-items:center}
+.rsh .rx svg{width:16px;height:16px}
+.rsh .who{padding-bottom:14px}
+.rsh .cur{padding:14px 0 6px}
+.rsh .cur small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.rsh .cur s{font-size:15px;color:var(--ink2)}
+.rsh .cal{position:static;box-shadow:none;padding:4px 0 0;left:auto;right:auto}
+.rsh .slots{padding-bottom:18px}
+.rsh .cal .cf .btn-dark{width:auto;padding:0 28px}
+@media (max-width:860px){.rsh .rx{top:30px}}
 .rvs h3{font-family:var(--disp);font-size:20px;font-weight:700;margin:0 0 14px}
 .rvs .pick{display:flex;gap:8px;margin-bottom:14px}
 .rvs .pick button svg{width:30px;height:30px}
@@ -1212,7 +1224,8 @@ function Bookings(){
   if(T0==='up'){
     body=up.length?up.map((b,i)=>{const a=get(b.aid);return `${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
       <div class="bc">${who(a,dtile(b.date))}<div class="bc-time"><b>${range(b.slot,b.dur)}</b><small>${b.dur} min video call · Paid ${rupee(b.paid)} · ${b.id}</small></div>
-      <div class="bc-acts"><button class="btn-line" data-cancel="${b.id}">Cancel</button>${i===0?`<button class="btn-dark" data-join="${b.id}">Join call</button>`:''}</div></div>`}).join('')
+      <div class="bc-acts"><button class="btn-line" data-cancel="${b.id}">Cancel</button><button class="btn-line" data-resched="${b.id}">Reschedule</button></div>
+      ${i===0?`<div class="bc-acts" style="margin-top:10px"><button class="btn-dark" data-join="${b.id}">Join call</button></div>`:''}</div>`}).join('')
       :empty2('Your calendar’s looking empty','Book a quick call with an alum and fill it with something good.');
   }
   if(T0==='pend'){
@@ -1250,12 +1263,57 @@ function Bookings(){
   on('[data-bt]',b=>{S.btab=b.dataset.bt;Bookings()});
   on('[data-hf]',b=>{S.hf=b.dataset.hf;Bookings()});
   on('[data-cancel]',b=>{S.bookings=S.bookings.filter(x=>x.id!==b.dataset.cancel);persist();toast('Booking cancelled · full refund started');Bookings()});
+  on('[data-resched]',b=>openResched(b.dataset.resched));
   on('[data-join]',()=>toast('Your call link opens 10 minutes before the start time'));
   on('[data-accept]',b=>{const p=S.pending.find(x=>x.id===b.dataset.accept),a=get(p.aid);S.pending=S.pending.filter(x=>x!==p);
     S.bookings.push({id:'YD-AC-'+(48100+Math.floor(Math.random()*800)),aid:p.aid,mode:'call',dur:p.dur,date:p.date,slot:p.slot,paid:a.price,at:Date.now()});persist();toast('New time accepted · moved to Upcoming');Bookings()});
   on('[data-decline]',b=>{S.pending=S.pending.filter(x=>x.id!==b.dataset.decline);persist();toast('Booking cancelled · full refund started');Bookings()});
   on('[data-creq]',b=>{S.pending=S.pending.filter(x=>x.id!==b.dataset.creq);persist();toast('Request cancelled · full refund started');Bookings()});
   on('[data-rev]',b=>openReview(b.dataset.rev));
+}
+function openResched(id){
+  const b=S.bookings.find(x=>x.id===id); if(!b) return; const a=get(b.aid);
+  const st={date:isAvail(a,new Date(b.date))?new Date(b.date):nextAvail(a), slot:null, cal:false, m:null, pick:null};
+  const root=$('#modalRoot');
+  const taken=(d,sl)=>(d.toDateString()===b.date&&sl===b.slot)||(slotTaken(a,d,sl)&&!(d.toDateString()===b.date&&sl===b.slot));
+  const draw=()=>{
+    const d=st.date; let body;
+    if(st.cal){
+      const m=st.m||new Date(d.getFullYear(),d.getMonth(),1); st.m=m;
+      const first=new Date(m.getFullYear(),m.getMonth(),1), days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+      const max=new Date(today);max.setDate(max.getDate()+90);
+      let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
+      for(let i=1;i<=days;i++){const x=new Date(m.getFullYear(),m.getMonth(),i);cells+=`<button class="d ${st.pick&&st.pick.getTime()===x.getTime()?'on':''} ${x.getTime()===today.getTime()?'today':''}" data-day="${i}" ${isAvail(a,x)?'':'disabled'}>${i}</button>`}
+      body=`<div class="cal"><div class="ch"><button id="mp" ${new Date(m.getFullYear(),m.getMonth(),0)>=today?'':'disabled'} aria-label="Previous month">${I.l}</button><b>${MON[m.getMonth()]} ${m.getFullYear()}</b><button id="mn" ${new Date(m.getFullYear(),m.getMonth()+1,1)<=max?'':'disabled'} aria-label="Next month">${I.r}</button></div>
+        <div class="gr">${['S','M','T','W','T','F','S'].map(x=>`<span class="dow">${x}</span>`).join('')}${cells}</div>
+        <div class="cf"><button class="ulink" id="cc">Cancel</button><button class="btn-dark" id="cd">Done</button></div></div>`;
+    } else {
+      body=`<h3>Reschedule your call</h3>
+      <div class="who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small>${b.dur} min video call</small></div></div>
+      <div class="cur"><small>Current time</small><s>${dShort(b.date)} · ${range(b.slot,b.dur)}</s></div>
+      <div class="brow"><span>Date</span><div class="datebtn"><button class="nav" id="dp" aria-label="Previous day">${I.l}</button><button class="val" id="dc">${fmtLong(d)}</button><button class="nav" id="dn" aria-label="Next day">${I.r}</button></div></div>
+      <div class="brow" style="padding-bottom:2px"><span>New time (IST)</span></div>
+      <div class="slots">${a.slots.map(sl=>`<button class="slot ${st.slot===sl?'on':''}" data-sl="${sl}" ${taken(d,sl)?'disabled':''}>${sl}</button>`).join('')}</div>
+      <button class="btn-dark" id="rsgo" ${st.slot?'':'disabled'}>${st.slot?`Move to ${dShort(d.toDateString())} · ${tShort(st.slot)}`:'Pick a new time'}</button>
+      <div class="ok">${I.tick} Your ${rupee(b.paid)} payment moves to the new time</div>`;
+    }
+    root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pay rsh" role="dialog" aria-label="Reschedule call"><div class="grab"></div>${st.cal?'':`<button class="rx" id="rx" aria-label="Close">${I.x}</button>`}${body}</div></div>`;
+    const on=(q,fn)=>{const e=root.querySelector(q);if(e)e.onclick=()=>{fn();draw()}};
+    on('#rx',closeModal);
+    on('#dc',()=>{st.cal=true;st.pick=st.date;st.m=null});
+    on('#dp',()=>{const x=new Date(st.date);for(let i=0;i<120;i++){x.setDate(x.getDate()-1);if(x<today)return;if(isAvail(a,x)){st.date=new Date(x);st.slot=null;return}}});
+    on('#dn',()=>{const x=new Date(st.date);x.setDate(x.getDate()+1);const n=nextAvail(a,x);if(n){st.date=n;st.slot=null}});
+    on('#mp',()=>{st.m=new Date(st.m.getFullYear(),st.m.getMonth()-1,1)});
+    on('#mn',()=>{st.m=new Date(st.m.getFullYear(),st.m.getMonth()+1,1)});
+    on('#cc',()=>{st.cal=false});
+    on('#cd',()=>{if(st.pick&&st.pick.getTime()!==st.date.getTime()){st.date=st.pick;st.slot=null}st.cal=false});
+    root.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>{st.pick=new Date(st.m.getFullYear(),st.m.getMonth(),+x.dataset.day);draw()});
+    root.querySelectorAll('[data-sl]').forEach(x=>x.onclick=()=>{st.slot=st.slot===x.dataset.sl?null:x.dataset.sl;draw()});
+    const dp=root.querySelector('#dp'); if(dp){const x=new Date(st.date);x.setDate(x.getDate()-1);let any=false;for(;x>=today;x.setDate(x.getDate()-1))if(isAvail(a,x)){any=true;break}dp.disabled=!any}
+    const go=root.querySelector('#rsgo'); if(go) go.onclick=()=>{b.date=st.date.toDateString();b.slot=st.slot;persist();closeModal();toast(`Call moved to ${dShort(b.date)} · ${tShort(b.slot)} IST`);Bookings()};
+    root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+  };
+  draw(); document.body.style.overflow='hidden';
 }
 function openReview(id){
   const h=S.history.find(x=>x.id===id); if(!h) return; const a=get(h.aid); let r=0;
