@@ -1598,14 +1598,13 @@ function openAuth(o){
   const draw=()=>{
     let body;
     if(st.mode==='signup'){
-      body=`<h3>Sign up</h3>${o.why?`<p class="asub">Create your free account ${o.why}</p>`:'<p class="asub">Talk to alumni who’ve done your degree, or help others as an alum</p>'}
+      body=`<h3>Sign up</h3>${o.why?`<p class="asub">Create your free account ${o.why}</p>`:'<div style="height:12px"></div>'}
       <div class="arole" role="radiogroup" aria-label="I am joining as">
         <button role="radio" aria-checked="${st.role==='learner'}" class="${st.role==='learner'?'on':''}" data-role="learner"><b>I’m a learner</b><small>I want to talk to alumni</small></button>
         <button role="radio" aria-checked="${st.role==='alum'}" class="${st.role==='alum'?'on':''}" data-role="alum"><b>I’m an alum</b><small>I want to mentor learners</small></button></div>
       <input class="ain" id="aName" placeholder="Full Name*" autocomplete="name" value="${esc(st.name)}">
       ${phoneRow(true)}${st.otpSent&&!st.verified?otpBox():''}
       <input class="ain" id="aEmail" type="email" placeholder="Email*" autocomplete="email" value="${esc(st.email)}">
-      ${st.role==='alum'?'<p class="anote">Next, we’ll verify your degree with your university email or certificate before your profile goes live.</p>':''}
       <button class="abtn" id="aGo">Sign up</button>
       <p class="atc">By clicking, I accept the <a>T&amp;C</a> and <a>Privacy Policy</a></p>
       <p class="asw">Already have an account? <a class="ulink" id="toLog">Log in</a></p>`;
