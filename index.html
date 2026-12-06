@@ -1334,6 +1334,78 @@ button.hx-amt:hover small{text-decoration:underline}
 .wlock small{display:block;font-size:12.5px;color:var(--muted)}.wlock b{font-size:14.5px;font-weight:600}
 .as .ob-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.as .ob-g2 .ain{max-width:none}
 @media (max-width:860px){.wlock{grid-template-columns:1fr}.as .ob-g2{grid-template-columns:1fr}.as .ob-g2.tight{grid-template-columns:1fr 1fr}.wg>input.ain{grid-column:1/-1}.as-chk{height:auto;margin-top:-4px}}
+
+/* ---- alum profile v2 ---- */
+.as.as2{max-width:1240px;padding-top:28px}
+.ah{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;border-radius:22px;padding:26px 28px;background:linear-gradient(120deg,#fff6f3 0%,#fdeeea 55%,#fbe4de 100%);border:1px solid #f6dcd4;margin-bottom:16px}
+.ah-photo{position:relative;width:96px;height:96px}
+.ah-photo img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(193,53,21,.15)}
+.ah-cam{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;border:3px solid #fff;cursor:pointer}
+.ah-cam svg{width:16px;height:16px}
+.ah-k{font-size:12.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--brand)}
+.ah h1{font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.7px;margin:2px 0 2px}
+.ah p{margin:0;color:var(--ink2);font-size:15px}
+.ah-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ah-chips span{font-size:12.5px;font-weight:500;background:rgba(255,255,255,.8);border-radius:20px;padding:5px 11px;color:var(--ink2)}
+.ah-chips .g{color:#1a7f4b}.ah-chips .w{color:#b26b00}
+.ah-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.ah-live{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.ah-live b{display:flex;align-items:center;gap:7px;font-size:15px}.ah-live b:before{content:'';width:8px;height:8px;border-radius:50%;background:#1a9a5a;box-shadow:0 0 0 3px rgba(26,154,90,.18)}
+.ah-live.off b:before{background:#8b8c8f;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.ah-live small{display:block;font-size:12.5px;color:var(--muted)}
+.ah-links{display:flex;gap:16px}.ah-links>*{font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:0}
+.ps{border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:22px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 24px;align-items:center}
+.ps-t{display:flex;justify-content:space-between;font-size:14.5px}.ps-t span{font-weight:700}
+.ps-bar{grid-column:1;height:8px;border-radius:8px;background:#eee;overflow:hidden}.ps-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#e8a317,#1a9a5a)}
+.ps-tips{grid-column:2;grid-row:1/span 2;display:flex;flex-wrap:wrap;gap:8px}
+.ps-tips button{height:34px;padding:0 12px;border-radius:17px;background:#f7f7f8;font-size:13.5px;font-weight:500;color:var(--ink)}
+.ps-tips button:hover{background:#efeff1}.ps-tips em{font-style:normal;color:#1a7f4b;margin-left:2px}
+.as2 .as-grid{grid-template-columns:240px minmax(0,1fr) 300px;gap:28px}
+.as2 .as-nav{gap:18px}
+.as2 .ngh{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);padding:0 12px 6px}
+.as2 .ng{display:flex;flex-direction:column;gap:2px}
+.as2 .as-nav button{display:flex;align-items:center;gap:12px;border-left:0;padding:10px 12px;border-radius:14px;position:relative}
+.as2 .as-nav button i{width:36px;height:36px;border-radius:10px;background:#f4f4f5;display:grid;place-items:center;flex:none;color:var(--ink2)}
+.as2 .as-nav button i svg{width:19px;height:19px}
+.as2 .as-nav button span{min-width:0;flex:1}
+.as2 .as-nav button b{font-size:14.5px}
+.as2 .as-nav button.on{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);border:0}
+.as2 .as-nav button.on i{background:var(--brand-soft);color:var(--brand)}
+.as2 .as-nav em{flex:none}
+.as2 .as-panel{border-radius:22px;padding:8px 30px 12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.ap-h{display:flex;gap:14px;align-items:center;padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.ap-h i{width:46px;height:46px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}.ap-h i svg{width:22px;height:22px}
+.ap-h h2{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.4px;margin:0}
+.as2 .ap-h h2{display:block!important}
+.ap-h p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.as2 .as-panel h2+.srow,.as2 .ap-h+.srow{border-top:0}
+.as2 .srow{grid-template-columns:1fr;gap:12px;padding:22px 0}
+.as2 .sl b{font-size:15.5px}
+.as2 .sl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.as2 .sl small{flex-basis:100%}.as2 .sl .vbadge,.as2 .sl .as-cnt{margin-top:0}
+.as2 .sl br{display:none}.as2 .sl .as-cnt{margin-left:6px}.ah-live small{white-space:nowrap}
+.as-rail{position:sticky;top:100px;background:#fafafa;border:1px solid var(--line);border-radius:22px;padding:18px}
+.as-rail .card{pointer-events:none;margin:0 auto;max-width:264px}
+.as-rail p{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:18px}
+@media (max-width:1180px){.as2 .as-grid{grid-template-columns:230px minmax(0,1fr)}.as-rail{display:none}}
+@media (min-width:1181px){#asPrev{display:none}}
+@media (max-width:860px){
+  .as.as2{padding-top:16px}
+  .as2 .as-grid{grid-template-columns:1fr;gap:10px}
+  .ah{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 16px;border-radius:18px}
+  .ah-photo,.ah-photo img{width:68px;height:68px}.ah-cam{width:28px;height:28px;border-width:2px}.ah-cam svg{width:13px;height:13px}
+  .ah h1{font-size:22px}.ah p{font-size:13.5px}.ah-chips{margin-top:8px}.ah-chips span{font-size:12px;padding:4px 9px}
+  .ah-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .ah-live{flex:1;justify-content:space-between}.ah-links{flex-direction:column;gap:6px;align-items:flex-end}
+  .ps{grid-template-columns:1fr;padding:14px 16px}.ps-tips{grid-column:1;grid-row:auto;flex-wrap:nowrap;overflow-x:auto;margin:4px -16px 0;padding:0 16px;scrollbar-width:none}.ps-tips button{flex:none}
+  .as2 .as-nav{position:sticky;top:68px;z-index:15;background:#fff;flex-direction:row;gap:8px;margin:0 -16px;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .as2 .ng{flex-direction:row;gap:8px}.as2 .ngh{display:none}
+  .as2 .as-nav button{border:1px solid #dfe1e6;border-radius:22px;height:40px;padding:0 14px 0 6px;gap:6px}
+  .as2 .as-nav button i{width:28px;height:28px;border-radius:50%;background:transparent}.as2 .as-nav button i svg{width:17px;height:17px}
+  .as2 .as-nav button.on{background:var(--ink);color:#fff;box-shadow:none;border-color:var(--ink)}.as2 .as-nav button.on i{background:transparent;color:#fff}
+  .as2 .as-nav button small{display:none}.as2 .as-nav button b{font-size:13.5px;white-space:nowrap}
+  .as2 .as-panel{padding:0;box-shadow:none}
+  .ap-h{padding:18px 0 14px}.ap-h i{width:40px;height:40px}.ap-h h2{font-size:19px}.ap-h p{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -2476,7 +2548,7 @@ function AlumSettings(){
   if(!u||u.role!=='alum'){location.hash='#/';return}
   if(!u.onb||u.onb.status!=='verified'){location.hash='#/onboarding';return}
   if(!u.alum){u.alum=defaultAlum(u);saveUser();syncAlumni()}
-  let c=JSON.parse(JSON.stringify(u.alum)), ob=JSON.parse(JSON.stringify(u.onb)), dirty=false, tab=window.__asTab||'price';
+  let c=JSON.parse(JSON.stringify(u.alum)), ob=JSON.parse(JSON.stringify(u.onb)), dirty=false, tab=window.__asTab||'prof';
   ob.past=ob.past||[];ob.edu2=ob.edu2||[];
   const DAYS=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
   const GROUPS=[['Morning',['07:00 AM','08:00 AM','09:00 AM']],['Afternoon',['12:00 PM','01:00 PM','05:00 PM']],['Evening',['06:00 PM','06:30 PM','07:00 PM','08:00 PM','09:00 PM','09:30 PM','10:00 PM']]];
@@ -2536,30 +2608,48 @@ function AlumSettings(){
       ${row('About you','What you studied, what you do now and what learners can ask.',`<textarea class="ain as-ta" id="asAbout" maxlength="600" rows="5" placeholder="e.g. I did my MBA online while working full-time at Swiggy…">${esc(c.about)}</textarea><div class="as-cc"><span id="abN">${c.about.length}</span>/600</div>`)}
       ${row('Can help with',`Pick up to ${MAXT}. <span class="as-cnt">${c.topics.length}/${MAXT} selected</span>`,`<div class="tps">${TOPICS.map(t=>{const on=c.topics.includes(t.id);return `<button class="${on?'on':''}" data-tp="${t.id}" ${!on&&c.topics.length>=MAXT?'disabled':''}>${on?I.check||'':''}${t.n}</button>`}).join('')}</div>${c.topics.length?'':'<p class="aerr">Pick at least one topic</p>'}`)}`}
   };
+  const ASI={prof:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>',
+    work:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/></svg>',
+    price:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9.5h10M7 5c4.5 0 6 1.5 6 4.5S11 14 7 14l7 6"/></svg>',
+    avail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5"/></svg>',
+    rules:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    earn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M16 13.5h1.5" stroke-linecap="round"/></svg>'};
+  const GRP=[['Your profile',['prof','work']],['Calls',['price','avail','rules']],['Money',['earn']]];
+  const DESC={prof:'Your photo, headline and what you can help with.',work:'Your current role, past jobs and degrees.',price:'What learners pay and how long calls can be.',avail:'The days and times learners can book you.',rules:'How bookings come in and how fast you reply.',earn:'What you’ve earned and where we send it.'};
+  const strength=()=>{const L=[[!!c.photo,20,'Add a profile photo','prof'],[(c.about||'').trim().length>=80,20,'Write a short “About you”','prof'],[!!(c.headline||'').trim(),10,'Add a headline','prof'],[c.topics.length>=3,10,'Pick at least 3 topics','prof'],
+      [ob.past.length>0,10,'Add an earlier role','work'],[!!c.upi&&upiOk(),15,'Add a UPI ID for payouts','earn'],[c.slots.length>=3,15,'Open at least 3 time slots','avail']];
+    return {pct:L.filter(x=>x[0]).reduce((t,x)=>t+x[1],0),todo:L.filter(x=>!x[0])}};
   const draw=()=>{
-    const a=alumFromUser({...u,alum:c,onb:ob}), cur=NAV.find(n=>n[0]===tab);
-    $('#app').innerHTML=`<div class="wrap"><div class="as">
-      <div class="as-head"><div class="as-me"><img src="${a.img}" alt=""><div><h1>Your alum profile</h1><p>${esc(a.role)} at ${esc(a.co)} · ${esc(a.course)}’${String(a.yr).padStart(2,'0')}</p></div></div>
-        <div class="as-ha"><a class="btn-line" href="#/profile">Account</a><button class="btn-line" id="asPrev">Preview card</button><a class="btn-line" href="#/alumni/${a.id}">View profile</a></div></div>
-      <div class="as-live ${c.paused?'off':''}"><span class="dot"></span><div><b>${c.paused?'Bookings paused':'Live · accepting bookings'}</b><small>${c.paused?'You’re hidden from Browse Alumni until you turn bookings back on.':'Learners can find and book you in Browse Alumni.'}</small></div>
-        <button class="sw ${c.paused?'':'on'}" id="asPause" role="switch" aria-checked="${!c.paused}" aria-label="Accepting bookings"><span></span></button></div>
+    const a=alumFromUser({...u,alum:c,onb:ob}), cur=NAV.find(n=>n[0]===tab), st=strength(), mo=alumMoney(u);
+    $('#app').innerHTML=`<div class="wrap"><div class="as as2">
+      <section class="ah">
+        <div class="ah-photo"><img src="${a.img}" alt=""><label class="ah-cam" title="Change photo" aria-label="Change photo"><input type="file" accept="image/*" id="asPhotoH" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg></label></div>
+        <div class="ah-main"><small class="ah-k">Your alum profile</small><h1>${esc(u.name)}</h1><p>${esc(a.role)} at ${esc(a.co)} · ${esc(a.course)}’${String(a.yr).padStart(2,'0')}, ${esc(a.uni)}</p>
+          <div class="ah-chips"><span class="g">✓ Verified alum</span>${ob.recheck?'<span class="w">Role re-checking</span>':''}<span>${mo.rating?'★ '+mo.rating:'New'} · ${mo.done} call${mo.done===1?'':'s'}</span><span>Replies within ${c.reply}h</span></div></div>
+        <div class="ah-side"><div class="ah-live ${c.paused?'off':''}"><span><b>${c.paused?'Paused':'Live'}</b><small>${c.paused?'Hidden from Browse':'Accepting bookings'}</small></span><button class="sw ${c.paused?'':'on'}" id="asPause" role="switch" aria-checked="${!c.paused}" aria-label="Accepting bookings"><span></span></button></div>
+          <div class="ah-links"><button id="asPrev">Preview card</button><a href="#/alumni/${a.id}">Public profile ↗</a></div></div>
+      </section>
+      ${st.pct<100?`<section class="ps"><div class="ps-t"><b>Profile strength</b><span>${st.pct}%</span></div><div class="ps-bar"><i style="width:${st.pct}%"></i></div>
+        <div class="ps-tips">${st.todo.slice(0,3).map(t=>`<button data-tab2="${t[3]}">+ ${t[2]} <em>+${t[1]}%</em></button>`).join('')}</div></section>`:''}
       <div class="as-grid">
-        <nav class="as-nav" role="tablist">${NAV.map(([k,n,ic,sum])=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''} ${err[k]()?'err':''}" data-tab2="${k}"><b>${n}${err[k]()?'<em>!</em>':''}</b><small>${sum()}</small></button>`).join('')}</nav>
-        <section class="as-panel"><h2>${cur[1]}</h2>${sec[tab]()}</section>
+        <nav class="as-nav" role="tablist">${GRP.map(([g,ks])=>`<div class="ng"><div class="ngh">${g}</div>${ks.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''} ${err[k]()?'err':''}" data-tab2="${k}"><i>${ASI[k]}</i><span><b>${n[1]}</b><small>${n[3]()}</small></span>${err[k]()?'<em>!</em>':''}</button>`}).join('')}</div>`).join('')}</nav>
+        <section class="as-panel"><div class="ap-h"><i>${ASI[tab]}</i><div><h2>${cur[1]}</h2><p>${DESC[tab]}</p></div></div>${sec[tab]()}</section>
+        <aside class="as-rail"><div class="ob-l">How learners see you</div>${card(a)}<p>Updates when you edit. Learners see changes after you save.</p></aside>
       </div>
       <div class="as-bar ${dirty?'show':''}"><span>Unsaved changes</span><div><button class="ulink" id="asReset">Discard</button><button class="btn-dark" id="asSave" ${valid()?'':'disabled'}>Save changes</button></div></div>
     </div></div>`;
     wire();
   };
   const ch=fn=>{fn();dirty=true;draw()};
-  const soft=()=>{dirty=true;$('.as-bar').classList.add('show');$('#asSave').disabled=!valid();document.querySelectorAll('[data-tab2]').forEach(b=>b.classList.toggle('err',err[b.dataset.tab2]()))};
+  let railT;const soft=()=>{dirty=true;$('.as-bar').classList.add('show');$('#asSave').disabled=!valid();document.querySelectorAll('.as-nav [data-tab2]').forEach(b=>b.classList.toggle('err',err[b.dataset.tab2]()));
+    clearTimeout(railT);railT=setTimeout(()=>{const r=$('.as-rail');if(r&&getComputedStyle(r).display!=='none'){r.querySelector('.card').outerHTML=card(alumFromUser({...u,alum:c,onb:ob}));r.querySelectorAll('button,a').forEach(x=>x.onclick=e=>{e.preventDefault();e.stopPropagation()})}},250)};
   const preview=()=>{const a=alumFromUser({...u,alum:c,onb:ob});const root=$('#modalRoot');
     root.innerHTML=`<div class="scrim" id="scrim"><div class="modal as-pm" role="dialog" aria-label="Card preview"><div class="as-pmh"><b>How learners see you</b><button class="bx" id="pmx" aria-label="Close">${I.x}</button></div><div class="as-pmb">${card(a)}</div><p class="ob-hint">This is your card in Browse Alumni${dirty?', including unsaved changes':''}.</p></div></div>`;
     document.body.style.overflow='hidden';root.querySelectorAll('.as-pmb button,.as-pmb [data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation()});
     $('#pmx').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()}};
   const wire=()=>{
     const q=x=>$(x),all=(x,f)=>document.querySelectorAll(x).forEach(f);
-    all('[data-tab2]',b=>b.onclick=()=>{tab=window.__asTab=b.dataset.tab2;draw();if(isM())q('.as-panel').scrollIntoView({block:'start',behavior:'smooth'})});
+    all('[data-tab2]',b=>b.onclick=()=>{tab=window.__asTab=b.dataset.tab2;draw();const pn=q('.as-panel');if(pn){const y=pn.getBoundingClientRect().top+scrollY-(isM()?140:110);if(scrollY>y||isM())window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}});
     q('#asPrev').onclick=preview;
     q('#asPause').onclick=()=>ch(()=>{c.paused=!c.paused});
     let capped=false; const setP=(v,typed)=>{const want=+v||0,nv=clampP(want);pmsg=want>PMAX||(typed&&capped)?`Maximum price is ₹${PMAX}`:typed&&want<PMIN?`Minimum price is ₹${PMIN}`:'';c.price=nv;dirty=true;draw()};
@@ -2586,6 +2676,10 @@ function AlumSettings(){
     const ph=q('#asPhoto');if(ph)ph.onchange=()=>{const f=ph.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Please choose an image');return}
       const im=new Image();im.onload=()=>{const z=360,cv=document.createElement('canvas');cv.width=cv.height=z;const k=Math.min(im.width,im.height);
         cv.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);ch(()=>{c.photo=cv.toDataURL('image/jpeg',.82)});URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+    const phH=q('#asPhotoH');if(phH)phH.onchange=()=>{const f=phH.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Please choose an image');return}
+      const im=new Image();im.onload=()=>{const z=360,cv=document.createElement('canvas');cv.width=cv.height=z;const k=Math.min(im.width,im.height);
+        cv.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);ch(()=>{c.photo=cv.toDataURL('image/jpeg',.82)});URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+    document.querySelectorAll('.as-rail button,.as-rail a').forEach(x=>x.onclick=e=>{e.preventDefault();e.stopPropagation()});
     const prm=q('#asPhotoRm');if(prm)prm.onclick=()=>ch(()=>{c.photo=''});
     all('[data-w]',el=>{const f=el.dataset.w,h=()=>{ob.role[f]=el.value;soft()};el.oninput=h;el.onchange=()=>{h();if(f==='title'||f==='co')setTimeout(()=>{if(document.contains(el))draw()},0)}});
     all('[data-wf]',b=>b.onclick=()=>ch(()=>{ob.role.field=b.dataset.wf}));
