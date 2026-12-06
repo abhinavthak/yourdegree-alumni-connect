@@ -1828,6 +1828,7 @@ body.obx-on #app{padding:0}
 .obx-f:last-child{border-bottom:0}
 .obx-f:focus-within{box-shadow:inset 0 0 0 2px #1a202c;border-radius:12px;z-index:1}
 .obx-f span{display:block;font-size:12.5px;color:#6b6e75;margin-bottom:2px}
+.obx-f.bad{box-shadow:inset 0 0 0 2px #b42318}.obx-err{color:#b42318;font-size:14px;margin:8px 2px 0}.ob-auto.obx-taxn{margin-top:20px}
 .obx-f input,.obx-f select{width:100%;border:0;outline:0;font-size:17px;padding:2px 0;background:transparent;font-family:inherit;color:#1a202c;-webkit-appearance:none;appearance:none}
 .obx-g2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #b0b0b0}
 .obx-g2 .obx-f{border-bottom:0}.obx-g2 .obx-f+.obx-f{border-left:1px solid #b0b0b0}
@@ -2988,7 +2989,7 @@ function payouts(u){const L=(u.sess||[]).filter(x=>x.st==='done'||x.st==='ns_lea
 function invNo(payId,phone){return 'SBI-'+payId.replace(/^PO-/,'').slice(0,8)+'-'+String(phone).replace(/\D/g,'').slice(-4)}
 function openInvoice(v){ // v={no,date,name,phone,email,upi,from,to,lines:[{d,who,dur,st,amt}],amt,paid}
   const dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`,ds=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;
-  const meta=[['Invoice no.',v.no],['Invoice date',dm(v.date)],['Service period',`${ds(v.from)} – ${dm(v.to)}`],['Supplier (alum)',v.name],['Supplier contact',`+91 ${v.phone}${v.email?' · '+v.email:''}`],['Paid to',v.upi?'UPI '+v.upi:'UPI ID not added yet'],['Billed to','YourDegree · Alumni Connect'],['Status',v.paid?'Paid':'Payment due on '+dm(v.date)]];
+  const meta=[['Invoice no.',v.no],['Invoice date',dm(v.date)],['Service period',`${ds(v.from)} – ${dm(v.to)}`],['Supplier (alum)',v.name],['Supplier contact',`+91 ${v.phone}${v.email?' · '+v.email:''}`],['Supplier PAN',v.pan||'–'],...(v.gstin?[['Supplier GSTIN',v.gstin]]:[]),['Paid to',v.upi?'UPI '+v.upi:'UPI ID not added yet'],['Billed to','YourDegree · Alumni Connect'],['Status',v.paid?'Paid':'Payment due on '+dm(v.date)]];
   const fee=x=>r2(x.gross?exGst(x.gross):x.amt/(1-COMM)),tf=r2(v.lines.reduce((n,x)=>n+fee(x),0));
   const lines=v.lines.map(x=>[`${ds(new Date(x.d))} · ${x.who} · ${x.dur} min ${x.st==='ns'?'(learner no-show)':'mentoring call'}`,rp2(fee(x))]);
   const sum=[...lines,[`Session fees · ${v.lines.length} call${v.lines.length>1?'s':''}`,rp2(tf)],[`Less YourDegree commission`,'− '+rp2(r2(tf-v.amt))],['Amount payable (before TDS)',rp2(v.amt),1]];
@@ -3014,7 +3015,7 @@ function openPayout(u,g){const upi=(u.alum&&u.alum.upi)||'',dm=d=>`${d.getDate()
     <div class="rc-sum">${sum.map(([k,v,b])=>`<div class="${b?'t':''}"><span>${k}</span><span>${v}</span></div>`).join('')}</div><p class="rc-n">${note}</p>`,
     ()=>downloadPdf(`payout-${g.id}.pdf`,'Payout statement',`${u.name} | Alum on YourDegree Alumni Connect`,rupee(g.amt),[...rows,...g.calls.map(crow)],sum,note));
   const b=document.querySelector('#rcDl');if(b)b.lastChild.textContent='Download statement (PDF)';
-  const iv=$('#poInv');if(iv)iv.onclick=()=>openInvoice({no:invNo(g.id,u.phone),date:g.date,name:u.name,phone:u.phone,email:u.email,upi,from:g.from,to:g.to,paid:g.paid,amt:g.amt,
+  const iv=$('#poInv');if(iv)iv.onclick=()=>openInvoice({no:invNo(g.id,u.phone),pan:((u.onb||{}).tax||{}).pan||'',gstin:((u.onb||{}).tax||{}).gst?u.onb.tax.gstin:'',date:g.date,name:u.name,phone:u.phone,email:u.email,upi,from:g.from,to:g.to,paid:g.paid,amt:g.amt,
     lines:g.calls.map(x=>({d:x.date,who:x.who,dur:x.dur,st:x.st==='done'?'done':'ns',amt:x.amt}))})}
 function alumMoney(u){if(!u.sess&&u.onb&&u.onb.status==='verified'){u.sess=seedSess(u);if(AUTH.user===u)saveUser()}const L=(u.sess||[]).filter(x=>x.st==='done'||x.st==='ns_learner');const m=today.getMonth();
   return {month:L.filter(x=>new Date(x.date).getMonth()===m).reduce((t,x)=>t+x.amt,0),pending:L.filter(x=>!x.paidOut).reduce((t,x)=>t+x.amt,0),done:(u.sess||[]).filter(x=>x.st==='done').length,
@@ -3181,9 +3182,9 @@ const ALL_COURSES=Object.values(COURSES).flat().map(c=>c[0]);
 function saveUser(){const u=AUTH.user;const i=AUTH.accounts.findIndex(x=>x.phone===u.phone);if(i>=0)AUTH.accounts[i]=u;else AUTH.accounts.push(u);saveAuth()}
 function blankOnb(){return {step:0,src:'',srcFile:'',auto:false,
   role:{title:'',co:'',field:'',sm:'',sy:'',cur:true,doc:'',file:null,email:'',emailSent:false},
-  edu:{uni:'',course:'',yr:'',mode:'Online',doc:'',file:null,email:'',emailSent:false},past:[],edu2:[],status:''}}
-const OB_SCR=['intro','s1','how','field','role','past','wproof','s2','course','uni','mode','edu2','eproof','s3','review'];
-const OB_PH={intro:0,s1:1,how:1,field:1,role:1,past:1,wproof:1,s2:2,course:2,uni:2,mode:2,edu2:2,eproof:2,s3:3,review:3};
+  edu:{uni:'',course:'',yr:'',mode:'Online',doc:'',file:null,email:'',emailSent:false},past:[],edu2:[],tax:{pan:'',pname:'',gst:false,gstin:''},status:''}}
+const OB_SCR=['intro','s1','how','field','role','past','wproof','s2','course','uni','mode','edu2','eproof','s3','tax','review'];
+const OB_PH={intro:0,s1:1,how:1,field:1,role:1,past:1,wproof:1,s2:2,course:2,uni:2,mode:2,edu2:2,eproof:2,s3:3,tax:3,review:3};
 const OBI={
   doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>',
   pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -3199,7 +3200,7 @@ function Onboarding(){
   if(!u){location.hash='#/';setTimeout(()=>openAuth({role:'alum'}),50);return}
   if(u.role!=='alum'){location.hash='#/';return}
   if(!u.onb){u.onb=blankOnb();saveUser()}
-  const O=u.onb; O.past=O.past||[]; O.edu2=O.edu2||[]; let edK=null, edI=-1, dir=1, lastW=null;
+  const O=u.onb; O.past=O.past||[]; O.edu2=O.edu2||[]; O.tax=O.tax||{pan:'',pname:u.name,gst:false,gstin:''}; if(!O.tax.pname)O.tax.pname=u.name; let edK=null, edI=-1, dir=1, lastW=null;
   if(O.status){document.body.classList.remove('obx-on');return obStatus(u)}
   if(typeof O.i!=='number') O.i=0;
   const fsz=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
@@ -3223,6 +3224,8 @@ function Onboarding(){
         <button class="ulink" data-led="${k}|${i}">Edit</button><button class="ob-x" data-lrm="${k}|${i}" aria-label="Remove">${I.x}</button></div>`).join('')}
       ${edK===k?'':`<button class="ob-add" data-ladd="${k}">+ ${isP?'Add earlier role':'Add another degree'}</button>`}</div>`};
   const okEm=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const panOk=v=>/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(v), gstOk=(g,pn)=>/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g)&&g.slice(2,12)===pn;
+  const taxOk=()=>{const t=O.tax;return panOk(t.pan)&&t.pname.trim().length>1&&(!t.gst||gstOk(t.gstin,t.pan))};
   const proofOk=x=>!!(x.file&&x.doc)||x.emailSent;
   const first=esc(u.name.split(' ')[0]);
   const cur=()=>OB_SCR[O.i];
@@ -3231,7 +3234,7 @@ function Onboarding(){
     case 'role':return !!(r.title.trim()&&r.co.trim()&&r.sm&&r.sy);
     case 'wproof':return proofOk(r); case 'course':return !!e.course;
     case 'uni':return !!(e.uni&&e.yr); case 'eproof':return proofOk(e);
-    case 'review':return !!O.decl; default:return true}};
+    case 'tax':return taxOk(); case 'review':return !!O.decl&&taxOk(); default:return true}};
   const H=(k,t,sub)=>`${k?`<span class="obx-k">${k}</span>`:''}<h1>${t}</h1>${sub?`<p class="obx-sub">${sub}</p>`:''}`;
   const stepIntro=(n,t,sub,img)=>`<div class="obx-split"><div>${H('Step '+n,t,sub)}</div><div class="obx-art"><img src="img/${img}.png" alt=""></div></div>`;
   const tile=(on,attr,ic,label,sm)=>`<button class="obx-tile ${on?'on':''}" ${attr}>${ic}<b>${label}</b>${sm?`<small>${sm}</small>`:''}</button>`;
@@ -3241,7 +3244,7 @@ function Onboarding(){
       <ol class="obx-steps">
         <li><span class="n">1</span><div><b>Tell us about your work</b><p>Your current role, earlier jobs and proof that you work there.</p></div><img src="img/job-hr.png" alt=""></li>
         <li><span class="n">2</span><div><b>Share your degree</b><p>The course you studied, where and how, with your certificate.</p></div><img src="img/f-favourite.png" alt=""></li>
-        <li><span class="n">3</span><div><b>Get verified and go live</b><p>We check your details in 24–48 hours, then learners can book you.</p></div><img src="img/f-verified.png" alt=""></li>
+        <li><span class="n">3</span><div><b>Get verified and go live</b><p>Add your PAN for payouts. We check your details in 24–48 hours, then learners can book you.</p></div><img src="img/f-verified.png" alt=""></li>
       </ol></div>`;
     case 's1':return stepIntro(1,'Tell us about your work','In this step, we’ll ask what you do, where you work now and for a document that shows it. Learners trust alumni whose work is verified.','job-hr');
     case 'how':return H('','How would you like to add your details?','Import them to save time. You can edit everything after.')+`<div class="obx-list">
@@ -3265,17 +3268,27 @@ function Onboarding(){
     case 'mode':return H('','How did you study?','Learners often ask what each format is really like.')+`<div class="obx-list">${[['Online',OBI.mon,'Live and recorded classes online'],['On-campus',OBI.bld,'Classes in person at the university'],['Distance',OBI.mail,'Self-study with study material and exams']].map(m=>`<button class="obx-row ${e.mode===m[0]?'on':''}" data-mode2="${m[0]}"><div><b>${m[0]}</b><small>${m[2]}</small></div><span class="ic">${m[1]}</span></button>`).join('')}</div>`;
     case 'edu2':return H('','Any other degrees?','Optional. Add qualifications you’d like on your profile.')+listEd('edu2');
     case 'eproof':return H('','Add proof of your degree',`Must be from ${e.uni?esc(e.uni):'your university'} and show your name and course.`)+`<div class="obx-proof">${fileBox('edu',PROOF_E,'Your certificate or marksheet')}</div>`;
-    case 's3':return stepIntro(3,'Get verified and go live','Finally, review your details and send them for verification. Once you’re verified, set your price and the times you’re free.','f-verified');
+    case 's3':return stepIntro(3,'Get verified and go live','Finally, add your PAN for payouts, review your details and send them for verification. Once you’re verified, set your price and the times you’re free.','f-verified');
+    case 'tax':{const t=O.tax,pe=t.pan&&t.pan.length===10&&!panOk(t.pan),ge=t.gst&&t.gstin.length===15&&!gstOk(t.gstin,t.pan);
+      return H('','Add your PAN for payouts','We need it to pay you and to deduct TDS on your earnings, as the law requires. Only our team sees it, never learners.')+`<div class="obx-form">
+      <label class="obx-f ${pe?'bad':''}"><span>PAN</span><input id="obPan" data-tx="pan" maxlength="10" placeholder="ABCDE1234F" value="${esc(t.pan)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <label class="obx-f"><span>Name as on PAN</span><input data-tx="pname" placeholder="Your full name" value="${esc(t.pname)}"></label></div>
+      <p class="obx-err" id="obPanE" ${pe?'':'hidden'}>Enter a valid PAN: 5 letters, 4 numbers, 1 letter</p>
+      <div class="obx-form" style="margin-top:16px"><label class="obx-sw"><div><b>I’m registered for GST</b><small>Optional. Add your GSTIN so your invoices include it</small></div><input type="checkbox" data-tx="gst" ${t.gst?'checked':''}><i></i></label>
+      ${t.gst?`<label class="obx-f ${ge?'bad':''}"><span>GSTIN</span><input data-tx="gstin" maxlength="15" placeholder="22ABCDE1234F1Z5" value="${esc(t.gstin)}" autocomplete="off" spellcheck="false"></label>`:''}</div>
+      <p class="obx-err" id="obGstE" ${ge?'':'hidden'}>GSTIN must be 15 characters and include your PAN</p>
+      <div class="ob-auto obx-taxn">${OBI.shield} Your PAN is checked with the Income Tax database when we verify your profile. The name must match your documents.</div>`}
     case 'review':{const yy=String((+e.yr)%100).padStart(2,'0');const pf=x=>x.file&&x.doc?`${x.doc}`:`Email link to ${esc(x.email)}`;
       return H('','Review your profile','Here’s what learners will see. Make sure it looks right.')+`<div class="obx-rev">
       <div class="obx-card"><div class="ph"><span>${esc(initials(u.name))}</span><em>Preview</em></div><b>${esc(u.name)}</b><p>${esc(r.title)} at ${esc(r.co)}</p><small>${esc(e.course)}’${yy} · ${esc(e.uni)} · ${esc(e.mode)}</small>
         <div class="obx-pf"><span>${OBI.shield} Role · ${pf(r)}</span><button class="ulink" data-jump="role">Edit</button></div>
-        <div class="obx-pf"><span>${OBI.shield} Degree · ${pf(e)}</span><button class="ulink" data-jump="course">Edit</button></div></div>
+        <div class="obx-pf"><span>${OBI.shield} Degree · ${pf(e)}</span><button class="ulink" data-jump="course">Edit</button></div>
+        <div class="obx-pf"><span>${OBI.doc} PAN · ${esc(O.tax.pan.slice(0,5))}XXXX${esc(O.tax.pan.slice(-1))}${O.tax.gst?' · GST registered':''}</span><button class="ulink" data-jump="tax">Edit</button></div></div>
       <div class="obx-next"><h3>What’s next?</h3>
         <div><span>${OBI.shield}</span><p><b>We verify your details</b>Usually within 24–48 hours. We’ll message you when it’s done.</p></div>
         <div><span>${OBI.cal}</span><p><b>Set your price and times</b>Choose what a call costs and when you’re free.</p></div>
         <div><span>${OBI.live}</span><p><b>Go live</b>Learners can find and book a call with you.</p></div></div></div>
-      <label class="ob-chk big obx-decl"><input type="checkbox" id="obDecl" ${O.decl?'checked':''}> I confirm these details are true and the documents are mine, and I agree that YourDegree issues invoices on my behalf for my payouts</label>`}
+      <label class="ob-chk big obx-decl"><input type="checkbox" id="obDecl" ${O.decl?'checked':''}> I confirm these details and my PAN are true and the documents are mine, and I agree that YourDegree issues self-billed invoices on my behalf for my payouts and deducts TDS</label>`}
   }};
   const segFill=n=>{const ph=OB_PH[cur()];if(ph>n)return 100;if(ph<n)return 0;const L=OB_SCR.filter(x=>OB_PH[x]===n);return Math.round((L.indexOf(cur())+1)/L.length*100)};
   const draw=()=>{
@@ -3318,6 +3331,9 @@ function Onboarding(){
       O.status='review';O.submitted=Date.now();persistO();drawMe();document.body.classList.remove('obx-on');scrollTo(0,0);toast('Submitted for verification');Onboarding()};
     all('[data-r]',el=>{const k=el.dataset.r;const f=()=>{O.role[k]=el.type==='checkbox'?el.checked:el.value;persistO();refresh()};el.oninput=f;el.onchange=f});
     all('[data-e]',el=>{const k=el.dataset.e;el.onchange=()=>{O.edu[k]=el.value;persistO();refresh()}});
+    all('[data-tx]',el=>{const k=el.dataset.tx;if(el.type==='checkbox'){el.onchange=()=>{O.tax.gst=el.checked;persistO();draw()};return}
+      el.oninput=()=>{let v=el.value;if(k!=='pname'){v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');el.value=v}O.tax[k]=v;persistO();
+        const pe=$('#obPanE'),ge=$('#obGstE'),t=O.tax;if(pe)pe.hidden=!(t.pan.length===10&&!panOk(t.pan));if(ge)ge.hidden=!(t.gst&&t.gstin.length===15&&!gstOk(t.gstin,t.pan));refresh()}});
     all('[data-fld]',b=>b.onclick=()=>{O.role.field=b.dataset.fld;persistO();all('[data-fld]',x=>x.classList.toggle('on',x===b));refresh()});
     all('[data-crs]',b=>b.onclick=()=>{O.edu.course=b.dataset.crs;persistO();all('[data-crs]',x=>x.classList.toggle('on',x===b));refresh()});
     all('[data-mode2]',b=>b.onclick=()=>{O.edu.mode=b.dataset.mode2;persistO();all('[data-mode2]',x=>x.classList.toggle('on',x===b));refresh()});
@@ -3395,17 +3411,17 @@ const admFmt=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;
 const admMon=d=>{const x=new Date(d);x.setHours(0,0,0,0);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x};
 /* demo applications (plus any real onboarding submissions on this device) */
 const ADM_APPS=[
-  {id:'APP-301',name:'Kavya Iyer',phone:'98xxxxxx21',email:'kavya.i@example.com',title:'Data Analyst',co:'Flipkart',field:'data',since:'Aug 2023',course:'MCA',uni:'Kaveri Institute of Technology',yr:'2022',mode:'Online',wdoc:'Payslip',wfile:'payslip_oct.pdf',edoc:'Degree certificate',efile:'mca_certificate.pdf',ago:5},
-  {id:'APP-302',name:'Arjun Malhotra',phone:'97xxxxxx08',email:'arjun.m@example.com',title:'Marketing Manager',co:'Nykaa',field:'marketing',since:'Jan 2022',course:'MBA',uni:'Northfield University',yr:'2020',mode:'Online',wdoc:'Offer letter',wfile:'offer_letter.pdf',edoc:'',email2:'arjun@northfield.edu.in',ago:20},
-  {id:'APP-303',name:'Sana Qureshi',phone:'99xxxxxx47',email:'sana.q@example.com',title:'HR Business Partner',co:'Infosys',field:'hr',since:'Mar 2021',course:'MBA',uni:'Deccan University',yr:'2019',mode:'Distance',wdoc:'Employee ID card',wfile:'emp_id.jpg',edoc:'Final-year marksheet',efile:'marksheet_final.pdf',ago:30},
-  {id:'APP-304',name:'Vikram Rao',phone:'90xxxxxx65',email:'vikram.r@example.com',title:'Software Engineer',co:'Razorpay',field:'tech',since:'Jun 2023',course:'BCA',uni:'Coromandel University',yr:'2021',mode:'Online',wdoc:'Experience letter',wfile:'experience.pdf',edoc:'Provisional certificate',efile:'provisional.png',ago:52},
-  {id:'APP-305',name:'Meera Nair',phone:'88xxxxxx12',email:'meera.n@example.com',title:'Teacher',co:'Delhi Public School',field:'education',since:'Jul 2020',course:'MA',uni:'Narmada University',yr:'2019',mode:'Distance',wdoc:'Payslip',wfile:'salary_slip.pdf',edoc:'Degree certificate',efile:'ma_degree.pdf',ago:76}
+  {id:'APP-301',pan:'AKVPI4821K',pname:'Kavya Iyer',name:'Kavya Iyer',phone:'98xxxxxx21',email:'kavya.i@example.com',title:'Data Analyst',co:'Flipkart',field:'data',since:'Aug 2023',course:'MCA',uni:'Kaveri Institute of Technology',yr:'2022',mode:'Online',wdoc:'Payslip',wfile:'payslip_oct.pdf',edoc:'Degree certificate',efile:'mca_certificate.pdf',ago:5},
+  {id:'APP-302',pan:'BMNPM7310R',pname:'Arjun Malhotra',name:'Arjun Malhotra',phone:'97xxxxxx08',email:'arjun.m@example.com',title:'Marketing Manager',co:'Nykaa',field:'marketing',since:'Jan 2022',course:'MBA',uni:'Northfield University',yr:'2020',mode:'Online',wdoc:'Offer letter',wfile:'offer_letter.pdf',edoc:'',email2:'arjun@northfield.edu.in',ago:20},
+  {id:'APP-303',pan:'CQSPQ5524H',pname:'Sana Qureshi',name:'Sana Qureshi',phone:'99xxxxxx47',email:'sana.q@example.com',title:'HR Business Partner',co:'Infosys',field:'hr',since:'Mar 2021',course:'MBA',uni:'Deccan University',yr:'2019',mode:'Distance',wdoc:'Employee ID card',wfile:'emp_id.jpg',edoc:'Final-year marksheet',efile:'marksheet_final.pdf',ago:30},
+  {id:'APP-304',pan:'DRVPR9087L',pname:'Vikram Rao',name:'Vikram Rao',phone:'90xxxxxx65',email:'vikram.r@example.com',title:'Software Engineer',co:'Razorpay',field:'tech',since:'Jun 2023',course:'BCA',uni:'Coromandel University',yr:'2021',mode:'Online',wdoc:'Experience letter',wfile:'experience.pdf',edoc:'Provisional certificate',efile:'provisional.png',ago:52},
+  {id:'APP-305',pan:'ENMPN2316C',pname:'Meera Nair',name:'Meera Nair',phone:'88xxxxxx12',email:'meera.n@example.com',title:'Teacher',co:'Delhi Public School',field:'education',since:'Jul 2020',course:'MA',uni:'Narmada University',yr:'2019',mode:'Distance',wdoc:'Payslip',wfile:'salary_slip.pdf',edoc:'Degree certificate',efile:'ma_degree.pdf',ago:76}
 ];
 function admApps(){
   const real=AUTH.accounts.filter(u=>u.role==='alum'&&u.onb&&['review','verified','rejected'].includes(u.onb.status)).map(u=>{const o=u.onb,r=o.role,e=o.edu;
     return {id:'U-'+u.phone,real:u.phone,name:u.name,phone:u.phone,email:u.email,title:r.title,co:r.co,field:r.field,since:`${r.sm} ${r.sy}`,course:e.course,uni:e.uni,yr:e.yr,mode:e.mode,
       wdoc:r.file?r.doc:'',wfile:r.file?r.file.name:'',email1:r.emailSent?r.email:'',edoc:e.file?e.doc:'',efile:e.file?e.file.name:'',email2:e.emailSent?e.email:'',
-      at:o.submitted||Date.now(),st:o.status==='review'?'pending':o.status==='verified'?'approved':'rejected',reason:o.rej||'',past:o.past||[],edu2:o.edu2||[]}});
+      at:o.submitted||Date.now(),st:o.status==='review'?'pending':o.status==='verified'?'approved':'rejected',reason:o.rej||'',past:o.past||[],edu2:o.edu2||[],pan:(o.tax||{}).pan||'',pname:(o.tax||{}).pname||'',gstin:(o.tax||{}).gst?(o.tax||{}).gstin:''}});
   const demo=ADM_APPS.map(a=>{const d=ADM.dec[a.id];return {...a,at:Date.now()-a.ago*3600e3,st:d?d.st:'pending',reason:d?d.reason:''}});
   return [...real,...demo].sort((a,b)=>b.at-a.at)}
 /* demo bookings over the last 12 weeks + next 2 weeks, plus real bookings on this device */
@@ -3504,7 +3520,8 @@ function admAppModal(id){
       ${pf(a.wdoc,a.wfile,a.email1)}
       <h4>Degree</h4><dl><dt>Course</dt><dd>${esc(a.course)} · ${a.yr}</dd><dt>University</dt><dd>${esc(a.uni)}</dd><dt>Mode</dt><dd>${esc(a.mode)}</dd></dl>
       ${pf(a.edoc,a.efile,a.email2)}
-      ${a.st==='pending'?`<h4>Checks</h4><div class="adm-chk">${['Name on documents matches the applicant','Role and company match the work proof','University and course match the degree proof'].map((t,i)=>`<label><input type="checkbox" data-chk="${i}"> ${t}</label>`).join('')}</div>
+      <h4>Tax details</h4><dl><dt>PAN</dt><dd>${esc(a.pan||'–')} <span class="adm-tag">Valid · name matches</span></dd><dt>Name on PAN</dt><dd>${esc(a.pname||a.name)}</dd><dt>GSTIN</dt><dd>${a.gstin?esc(a.gstin):'Not registered'}</dd></dl>
+      ${a.st==='pending'?`<h4>Checks</h4><div class="adm-chk">${['Name on documents and PAN matches the applicant','Role and company match the work proof','University and course match the degree proof'].map((t,i)=>`<label><input type="checkbox" data-chk="${i}"> ${t}</label>`).join('')}</div>
       <div class="adm-rej" id="admRej" hidden><h4>What needs to change?</h4><select id="admWhy"><option>Work proof doesn’t show the name or company</option><option>Degree proof is unclear or from a different university</option><option>Details don’t match the documents</option><option>Document is expired or unreadable</option></select></div>`
       :`<div class="adm-res ${a.st}">${a.st==='approved'?`${ADI.ver} Approved · profile is live`:`Changes asked: ${esc(a.reason)}`}</div>`}
     </div>
@@ -3615,7 +3632,7 @@ function admWire(tab){
   all('[data-pookall]',b=>b.onclick=()=>pok(admPayouts().filter(p=>p.st==='review').map(p=>p.id)));
   all('[data-markpaid]',b=>b.onclick=e=>{e.stopPropagation();ADM.paid[b.dataset.markpaid]=1;saveAdm();toast('Marked as paid');re()});
   all('[data-inv]',b=>b.onclick=e=>{e.stopPropagation();const p=admPayouts().find(x=>x.id===b.dataset.inv);if(!p)return;const a=A.find(x=>x.id===p.aid)||{};const fr=new Date(p.pay);fr.setDate(fr.getDate()-7);const to=new Date(p.pay);to.setDate(to.getDate()-1);
-    openInvoice({no:admInvNo(p),date:p.pay,name:p.alum,phone:a.mine?a.id.replace(/\D/g,''):'98xxxx'+admKey(p.aid),email:'',upi:p.st==='hold'?'':(p.alum.split(' ')[0].toLowerCase()+'@okaxis'),from:fr,to,paid:p.st==='paid',amt:p.amt,lines:p.lines.sort((x,y)=>x.d-y.d)})});
+    openInvoice({no:admInvNo(p),pan:'ABCP'+p.alum[0].toUpperCase()+String(1234+p.alum.length*37).slice(0,4)+'K',date:p.pay,name:p.alum,phone:a.mine?a.id.replace(/\D/g,''):'98xxxx'+admKey(p.aid),email:'',upi:p.st==='hold'?'':(p.alum.split(' ')[0].toLowerCase()+'@okaxis'),from:fr,to,paid:p.st==='paid',amt:p.amt,lines:p.lines.sort((x,y)=>x.d-y.d)})});
   all('[data-ajoin]',b=>b.onclick=e=>{e.stopPropagation();toast(`Demo: opens booking ${b.dataset.ajoin}’s Google Meet as admin · join logged`)});
   all('[data-golive]',a=>a.onclick=()=>{S.adb='live';S.adp=1});
   all('[data-eprice]',b=>b.onclick=e=>{e.stopPropagation();admPriceModal(b.dataset.eprice)});
