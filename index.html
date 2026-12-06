@@ -1554,6 +1554,58 @@ button.hx-amt:hover small{text-decoration:underline}
   .as2 .as-earn{gap:10px;margin-top:20px}
   .as2 .as-earn>div{padding:14px}
 }
+
+/* ---- alum profile: mobile ---- */
+.as-bar:not(.show){opacity:0;visibility:hidden;pointer-events:none}
+.as-bar{transition:transform .25s,opacity .2s,visibility .2s}
+.as2 em{font-style:normal}.as2 .sh{display:none}
+@media (max-width:860px){
+  .as2 .lg{display:none}.as2 .sh{display:inline}
+  .as.as2{padding-top:12px;padding-bottom:120px}
+  /* compact header */
+  .as2 .ah{grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:16px;border-radius:20px;box-shadow:0 8px 24px rgba(26,32,44,.06)}
+  .as2 .ah-k{display:none}
+  .as2 .ah-photo,.as2 .ah-photo img{width:60px;height:60px}.as2 .ah-photo img{border-width:3px}
+  .as2 .ah-cam{width:26px;height:26px;border-width:2px;right:-4px;bottom:-4px}.as2 .ah-cam svg{width:13px;height:13px}
+  .as2 .ah h1{font-size:21px;margin:0}
+  .as2 .ah p{font-size:13px;line-height:18px;margin-top:2px}
+  .as2 .ah-chips{grid-column:1/-1;flex-wrap:wrap;row-gap:8px;scrollbar-width:none;margin:12px 0 0;padding-top:12px;border-top:1px solid #e5e7eb}
+  .as2 .ah-chips::-webkit-scrollbar{display:none}
+  .as2 .ah-chips span{flex:none;font-size:12.5px;padding:0 9px;gap:5px}.as2 .ah-chips svg{width:15px;height:15px}
+  .as2 .ah-side{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;margin-top:12px}
+  .as2 .ah-live{flex:1;min-width:0;border-radius:999px;padding:4px 4px 4px 14px;gap:8px;height:44px}
+  .as2 .ah-live small{display:none}.as2 .ah-live b{font-size:14px}
+  .as2 .ah-live .sw{transform:scale(.85);transform-origin:right center}
+  .as2 .ah-links{flex:none;gap:8px}
+  .as2 .ah-links>*{flex:none;height:44px;font-size:14px;padding:0 14px}
+  .as2 #asPrev{width:44px;padding:0;justify-content:center}.as2 #asPrev em{display:none}
+  /* strength */
+  .as2 .ps{padding:12px 14px;gap:8px;border-radius:16px}
+  .as2 .ps-t{font-size:13.5px}
+  .as2 .ps-tips{margin:2px -14px 0;padding:0 14px}
+  .as2 .ps-tips button{height:32px;font-size:12.5px}
+  /* tabs */
+  .as2 .as-nav{overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;gap:6px;padding:10px 16px}
+  .as2 .as-nav::-webkit-scrollbar{display:none}
+  .as2 .ng{gap:6px;flex:none}
+  .as2 .as-nav button{height:36px;padding:0 14px;flex:none}
+  .as2 .as-nav button i{display:none}
+  .as2 .as-nav button span{flex:none;min-width:auto}
+  .as2 .as-nav button b{font-size:13.5px;font-weight:500}
+  .as2 .as-nav button.on b{font-weight:600}
+  .as2 .as-nav em{margin-left:6px}
+  /* section header */
+  .as2 .ap-h{padding:20px 0 4px;border-bottom:0}
+  .as2 .ap-h i{display:none}
+  .as2 .ap-h h2{font-size:22px}
+  .as2 .ap-h+.srow{padding-top:16px}
+  /* save bar replaces bottom nav while editing */
+  body.as-dirty nav.main{opacity:0;visibility:hidden;pointer-events:none}
+  .as-bar{bottom:calc(20px + env(safe-area-inset-bottom));left:16px;right:16px;transform:translateY(160%);justify-content:space-between;border-radius:999px;padding:6px 6px 6px 18px}
+  .as-bar.show{transform:none}
+  .as2 .as-bar .btn-dark{height:42px}
+  .rcpt{max-height:88vh;overflow:auto}
+}
 </style>
 </head>
 <body>
@@ -1768,7 +1820,7 @@ function filtered(f=S.f,q=S.q){
 const fCount = f=>(f.unis.length?1:0)+(f.courses.length?1:0)+((f.fields||[]).length)+(f.mode!=='any'?1:0)+f.topics.length+(f.price!=='any'?1:0);
 
 /* ============ router ============ */
-function route(){
+function route(){document.body.classList.remove('as-dirty');
   const h=location.hash.replace(/^#\/?/,'');
   const [r,arg]=h.split('/');
   document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on', a.dataset.r===(r==='alumni'?'browse':(r||'home'))));
@@ -2831,20 +2883,22 @@ function AlumSettings(){
         <div class="ah-main"><small class="ah-k">Your alum profile</small><h1>${esc(u.name)}</h1><p>${esc(a.role)} at ${esc(a.co)} · ${esc(a.course)}’${String(a.yr).padStart(2,'0')}, ${esc(a.uni)}</p>
           <div class="ah-chips"><span class="g">${HI.ok}<b>Verified</b> alum</span>${(()=>{const o=u.onb,n=[o.role,o.edu,...o.past,...o.edu2].filter(x=>x.v==='review').length;return n?`<span class="w"><b>${n}</b> under verification</span>`:''})()}<span>${HI.star}<b>${mo.rating||'New'}</b>${mo.rating?' rating':''}</span><span>${HI.vid}<b>${mo.done}</b> call${mo.done===1?'':'s'} done</span></div></div>
         <div class="ah-side"><div class="ah-live ${c.paused?'off':''}"><span><b>${c.paused?'Paused':'Live'}</b><small>${c.paused?'Hidden from Browse':'Accepting bookings'}</small></span><button class="sw ${c.paused?'':'on'}" id="asPause" role="switch" aria-checked="${!c.paused}" aria-label="Accepting bookings"><span></span></button></div>
-          <div class="ah-links"><button class="yd-ol" id="asPrev">${HI.eye} Preview card</button><a class="yd-cta" href="#/alumni/${a.id}">View public profile ${HI.arr}</a></div></div>
+          <div class="ah-links"><button class="yd-ol" id="asPrev" aria-label="Preview card">${HI.eye}<em>Preview card</em></button><a class="yd-cta" href="#/alumni/${a.id}"><em class="lg">View public profile</em><em class="sh">Public profile</em>${HI.arr}</a></div></div>
       </section>
       ${st.pct<100?`<section class="ps"><div class="ps-t"><b>Profile strength</b><span>${st.pct}%</span></div><div class="ps-bar"><i style="width:${st.pct}%"></i></div>
         <div class="ps-tips">${st.todo.slice(0,3).map(t=>`<button data-tab2="${t[3]}">+ ${t[2]} <em>+${t[1]}%</em></button>`).join('')}</div></section>`:''}
       <div class="as-grid">
-        <nav class="as-nav" role="tablist">${GRP.map(([g,ks])=>`<div class="ng"><div class="ngh">${g}</div>${ks.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''} ${err[k]()?'err':''}" data-tab2="${k}"><i>${ASI[k]}</i><span><b>${n[1]}</b></span>${err[k]()?'<em>!</em>':''}</button>`}).join('')}</div>`).join('')}</nav>
+        <nav class="as-nav" role="tablist">${GRP.map(([g,ks])=>`<div class="ng"><div class="ngh">${g}</div>${ks.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''} ${err[k]()?'err':''}" data-tab2="${k}"><i>${ASI[k]}</i><span><b><span class="lg">${n[1]}</span><span class="sh">${({prof:'Profile',work:'Experience',price:'Pricing',avail:'Availability',rules:'Booking rules',earn:'Payouts'})[k]}</span></b></span>${err[k]()?'<em>!</em>':''}</button>`}).join('')}</div>`).join('')}</nav>
         <section class="as-panel"><div class="ap-h"><i>${ASI[tab]}</i><div><h2>${cur[1]}</h2></div></div>${sec[tab]()}</section>
       </div>
       <div class="as-bar ${dirty?'show':''}"><span>Unsaved changes</span><div><button class="ulink" id="asReset">Discard</button><button class="btn-dark" id="asSave" ${valid()?'':'disabled'}>Save changes</button></div></div>
     </div></div>`;
     wire();
+    document.body.classList.toggle('as-dirty',dirty);
+    const nv=$('.as2 .as-nav'),on=$('.as2 .as-nav button.on');if(nv&&on&&isM()){const l=on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2;nv.scrollLeft=Math.max(0,l)}
   };
   const ch=fn=>{fn();dirty=true;draw()};
-  let railT;const soft=()=>{dirty=true;$('.as-bar').classList.add('show');$('#asSave').disabled=!valid();document.querySelectorAll('.as-nav [data-tab2]').forEach(b=>b.classList.toggle('err',err[b.dataset.tab2]()));
+  let railT;const soft=()=>{dirty=true;$('.as-bar').classList.add('show');document.body.classList.add('as-dirty');$('#asSave').disabled=!valid();document.querySelectorAll('.as-nav [data-tab2]').forEach(b=>b.classList.toggle('err',err[b.dataset.tab2]()));
     clearTimeout(railT);railT=setTimeout(()=>{const r=$('.as-rail');if(r&&getComputedStyle(r).display!=='none'){r.querySelector('.card').outerHTML=card(alumFromUser({...u,alum:c,onb:ob}));r.querySelectorAll('button,a').forEach(x=>x.onclick=e=>{e.preventDefault();e.stopPropagation()})}},250)};
   const preview=()=>{const a=alumFromUser({...u,alum:c,onb:ob});const root=$('#modalRoot');
     root.innerHTML=`<div class="scrim" id="scrim"><div class="modal as-pm" role="dialog" aria-label="Card preview"><div class="as-pmh"><b>How learners see you</b><button class="bx" id="pmx" aria-label="Close">${I.x}</button></div><div class="as-pmb">${card(a)}</div><p class="ob-hint">This is your card in Browse Alumni${dirty?', including unsaved changes':''}.</p></div></div>`;
