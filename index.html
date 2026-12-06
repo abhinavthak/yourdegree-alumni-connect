@@ -1485,6 +1485,75 @@ button.hx-amt:hover small{text-decoration:underline}
 .pv.rev .ulink{font-size:12.5px;color:var(--muted);white-space:nowrap}
 .pv-add{display:inline-block;margin-top:10px;font-size:13.5px}
 @media (max-width:860px){.pv.rev{flex-wrap:wrap}.pv.rev .ulink{margin-left:48px}}
+
+.as2 .as-earn{grid-template-columns:repeat(4,1fr)}
+.as2 .as-earn>div{background:#fafafa;border:1px solid #e5e7eb;border-radius:16px}
+.po-g{margin-bottom:18px}.po-gh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.po-gh b{font-size:14.5px}.po-gh span{font-size:13px;color:var(--muted)}
+.po{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid #e5e7eb;border-radius:16px;padding:14px 16px;background:#fff;margin-bottom:8px}
+.po:hover{border-color:#c9cbd0}
+.po-i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}.po-i svg{width:18px;height:18px}
+.po-i.ok{background:#e7f6ee;color:#1a7f4b}.po-i.wip{background:#fff3da;color:#b26b00}.po-i.bad{background:#fcf0f1;color:#c22424}
+.po-m{flex:1;min-width:0}.po-m b{display:block;font-size:15px}.po-m small{display:block;font-size:13px;color:var(--muted)}
+.po-m .po-ref{font-size:12px;color:#8b8e94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.po-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.po-r b{font-size:16px}
+.po-c{font-size:20px;color:#9a9ca1}
+.stb.wip{background:#fff3da;color:#b26b00}
+.po-calls{border-top:1px solid #eee;margin-top:6px;padding-top:12px}
+.po-ch{font-size:12.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.po-calls>div:not(.po-ch){display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #eee}
+.po-calls span b{display:block;font-size:14px;font-weight:500}.po-calls small{font-size:12.5px;color:var(--muted)}.po-calls>div>b{font-size:14px}
+@media (max-width:860px){.as2 .as-earn{grid-template-columns:1fr 1fr}.as2 .as-earn>div:last-child{grid-column:auto}.po{padding:12px;gap:10px}.po-i{width:32px;height:32px}.po-c{display:none}}
+
+/* ---- alum profile: spacing system (8pt) ---- */
+.as2 .ah{margin-bottom:16px}
+.as2 .ps{margin-bottom:24px}
+.as2 .as-panel{padding:0 32px 8px}
+.as2 .ap-h{padding:24px 0 20px}
+.as2 .srow{padding:24px 0;gap:16px}
+.as2 .sl small{margin-top:4px;line-height:19px}
+.as2 .sl .vbadge{margin-left:2px}
+/* fields: 8px label→control, 20px between fields */
+.as2 .sc .ain{margin:0;max-width:none}
+.as2 .as-cc{max-width:none;margin-top:8px}
+.as2 .sc>*:not(.ob-l){margin-bottom:0!important}
+.as2 .sc>*+*{margin-top:20px}
+.as2 .sc>.ob-l+*{margin-top:0}
+.as2 .sc .ob-l{margin:0 0 8px}
+.as2 .sc>*+.ob-l{margin-top:20px}
+.as2 .sc>.as-cc,.as2 .sc>.aerr,.as2 .sc>.as-ok,.as2 .sc>.as-warn{margin-top:8px}
+.as2 .sc .ob-g2{gap:20px 16px}
+.as2 .sc .ob-g2.tight{gap:10px}
+.as2 .as-chk{height:44px}
+/* repeatable items */
+.as2 .wl{gap:12px}
+.as2 .wi{padding:16px;gap:12px;border-radius:16px}
+.as2 .wg{gap:10px}
+.as2 .wst{margin-top:12px}
+.as2 .pv{margin-top:16px;padding:16px}
+.as2 .pv-docs{margin:12px 0}
+.as2 .pv-add{margin-top:12px}
+/* earnings */
+.as2 .as-earn{gap:12px;margin:24px 0 0}
+.as2 .as-earn>div{padding:16px}
+.as2 .as-earn small{display:block;margin-top:4px}
+.as2 .po-g{margin-bottom:24px}.as2 .po-g:last-child{margin-bottom:0}
+.as2 .po-gh{margin-bottom:10px}
+.as2 .po{margin-bottom:10px;padding:16px}
+.as2 .po-m small{margin-top:2px}
+@media (max-width:860px){
+  .as2 .ah{margin-bottom:12px}
+  .as2 .ah-chips{row-gap:6px}
+  .as2 .ah-side{gap:12px;margin-top:4px}
+  .as2 .ps{margin-bottom:8px}
+  .as2 .as-panel{padding:0}
+  .as2 .ap-h{padding:20px 0 16px}
+  .as2 .srow{padding:24px 0;gap:14px}
+  .as2 .wi{padding:14px}
+  .as2 .ob-l.sp{display:none}.as2 .as-chk{height:auto}
+  .as2 .po{padding:14px 12px}
+  .as2 .as-earn{gap:10px;margin-top:20px}
+  .as2 .as-earn>div{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -2151,7 +2220,7 @@ function openAlumReceipt(u,x){if(!x)return;
   const st=x.st==='up'?['Upcoming · payout after the call','#b26b00']:!earn?['No earning · learner refunded','#6b6e74']:x.paidOut?['Paid out','#1a7f4b']:['Payout on '+fd(nextMonday()),'#b26b00'];
   const rid=/^YD-/.test(x.id)?x.id:'YD-AC-'+(52000+x.id.replace(/\D/g,'')*3), upi=(u.alum&&u.alum.upi)||'', amt=earn?x.amt:0, lm=lastMonday();
   const why={done:'Call completed',ns_learner:`${x.who.split(' ')[0]} didn’t join · you’re still paid`,cxl_learner:`Cancelled by ${x.who.split(' ')[0]}`,cxl_alum:'Cancelled by you',declined:'You declined the request',up:'Call not held yet'}[x.st];
-  const rows=[['Booking ID',rid],['Learner',x.who],['Call',`${dFull(x.date)} · ${tShort(x.slot)} IST · ${x.dur} min`],['Status',why],['Payout',x.paidOut?`${lm.getDate()} ${MON[lm.getMonth()].slice(0,3)} ${lm.getFullYear()}${upi?' · UPI '+upi:''}`:earn?`${fd(nextMonday())}${upi?' · UPI '+upi:' · add a UPI ID'}`:'—']];
+  const rows=[['Booking ID',rid],['Learner',x.who],['Call',`${dFull(x.date)} · ${tShort(x.slot)} IST · ${x.dur} min`],['Status',why],['Payout',x.paidOut?`${(p=>`${p.getDate()} ${MON[p.getMonth()].slice(0,3)} ${p.getFullYear()}`)(payDate(x.date))}${upi?' · UPI '+upi:''}`:earn?`${fd(nextMonday())}${upi?' · UPI '+upi:' · add a UPI ID'}`:'—']];
   const sum=[[`${x.dur} min call · learner paid`,rupee(x.amt)],...(earn?[]:[['Refunded to learner','− '+rupee(x.amt)]]),['Your earning',rupee(amt),1]];
   const note=earn?'You keep your full price. YourDegree covers any first-call discount the learner got.':'You aren’t paid for calls that are cancelled or declined.';
   rcModal(`<div class="rc-h"><div><small>Earnings receipt</small><h2>${rupee(amt)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
@@ -2289,11 +2358,35 @@ function seedSess(u){
     {id:'S-104',...L(3),date:past(3),slot:sl(1),dur:15,amt:pr(15),st:'done',paidOut:false,rating:5,review:'Super honest and clear. Answered everything about recognition.'},
     {id:'S-105',...L(4),date:past(9),slot:sl(0),dur:30,amt:pr(30),st:'done',paidOut:true,rating:4},
     {id:'S-106',...L(5),date:past(12),slot:sl(2),dur:15,amt:pr(15),st:'ns_learner',paidOut:true},
-    {id:'S-107',...L(6),date:past(16),slot:sl(1),dur:15,amt:pr(15),st:'cxl_learner'}];
+    {id:'S-107',...L(6),date:past(16),slot:sl(1),dur:15,amt:pr(15),st:'cxl_learner'},
+    {id:'S-109',...L(0),date:past(18),slot:sl(0),dur:45,amt:pr(45),st:'done',paidOut:true,rating:5},
+    {id:'S-110',...L(2),date:past(20),slot:sl(2),dur:15,amt:pr(15),st:'done',paidOut:true,rating:5},
+    {id:'S-111',...L(1),date:past(26),slot:sl(1),dur:30,amt:pr(30),st:'done',paidOut:true,rating:4},
+    {id:'S-112',...L(5),date:past(33),slot:sl(0),dur:15,amt:pr(15),st:'done',paidOut:true},
+    {id:'S-113',...L(3),date:past(35),slot:sl(1),dur:15,amt:pr(15),st:'ns_learner',paidOut:true},
+    {id:'S-114',...L(4),date:past(41),slot:sl(2),dur:60,amt:pr(60),st:'done',paidOut:true,rating:5}];
   if(c.instant===false) S0.splice(2,0,{id:'S-108',...L(6),date:nth(5),slot:sl(1),dur:15,amt:pr(15),st:'req',asked:Date.now()-2*3600e3});
   return S0}
 function lastMonday(){const d=new Date(today);d.setDate(d.getDate()-((d.getDay()+6)%7||7));return d}
 function nextMonday(){const d=new Date(today);d.setDate(d.getDate()+((8-d.getDay())%7||7));return d}
+function payDate(ds){const d=new Date(ds);d.setHours(0,0,0,0);const m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7)+7);return m}
+function payUtr(d){let h=7;String(d.getTime()).split('').forEach(c=>h=(h*31+ +c)%1e9);return '6'+String(h).padStart(9,'0')+'42'}
+function payouts(u){const L=(u.sess||[]).filter(x=>x.st==='done'||x.st==='ns_learner'),G={};
+  L.forEach(x=>{const d=payDate(x.date),k=d.getTime();(G[k]=G[k]||{date:d,calls:[]}).calls.push(x)});
+  return Object.values(G).map(g=>{g.calls.sort((a,b)=>new Date(a.date)-new Date(b.date));g.amt=g.calls.reduce((t,x)=>t+x.amt,0);g.paid=g.calls.every(x=>x.paidOut);
+    const ws=new Date(g.date);ws.setDate(ws.getDate()-7);const we=new Date(g.date);we.setDate(we.getDate()-1);g.from=ws;g.to=we;g.utr=g.paid?payUtr(g.date):'';g.id='PO-'+g.date.getFullYear()+String(g.date.getMonth()+1).padStart(2,'0')+String(g.date.getDate()).padStart(2,'0');return g}).sort((a,b)=>b.date-a.date)}
+function openPayout(u,g){const upi=(u.alum&&u.alum.upi)||'',dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`,fd=d=>`${DOW[d.getDay()].slice(0,3)}, ${dm(d)} ${d.getFullYear()}`;
+  const st=g.paid?['Paid','#1a7f4b']:upi?['Scheduled','#b26b00']:['On hold · add a UPI ID','#c22424'];
+  const rows=[['Payout ID',g.id],['Payout date',fd(g.date)],['For calls between',`${dm(g.from)} – ${dm(g.to)} ${g.to.getFullYear()}`],['Paid to',upi?'UPI '+upi:g.paid?'Your UPI ID':'No UPI ID yet'],['Bank reference (UTR)',g.utr||'Shared once paid']];
+  const crow=x=>[`${DOW[new Date(x.date).getDay()].slice(0,3)}, ${dm(new Date(x.date))} · ${x.who}`,`${x.dur} min · ${x.st==='done'?'Completed':'No-show'} · ${rupee(x.amt)}`];
+  const sum=[[`${g.calls.length} call${g.calls.length>1?'s':''}`,rupee(g.amt)],['Platform fee','₹0'],['TDS','₹0'],[g.paid?'Paid to you':'You’ll receive',rupee(g.amt),1]];
+  const note='You keep your full price. YourDegree covers first-call discounts. You are paid for learner no-shows too.';
+  rcModal(`<div class="rc-h"><div><small>Payout statement</small><h2>${rupee(g.amt)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
+    <dl class="rc-dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <div class="po-calls"><div class="po-ch">Calls in this payout</div>${g.calls.map(x=>`<div><span><b>${esc(x.who)}</b><small>${crow(x)[0].split(' · ')[0]} · ${x.dur} min · ${x.st==='done'?'Completed':'Learner didn’t join'}</small></span><b>${rupee(x.amt)}</b></div>`).join('')}</div>
+    <div class="rc-sum">${sum.map(([k,v,b])=>`<div class="${b?'t':''}"><span>${k}</span><span>${v}</span></div>`).join('')}</div><p class="rc-n">${note}</p>`,
+    ()=>downloadPdf(`payout-${g.id}.pdf`,'Payout statement',`${u.name} | Alum on YourDegree Alumni Connect`,rupee(g.amt),[...rows,...g.calls.map(crow)],sum,note));
+  const b=document.querySelector('#rcDl');if(b)b.lastChild.textContent='Download statement (PDF)'}
 function alumMoney(u){if(!u.sess&&u.onb&&u.onb.status==='verified'){u.sess=seedSess(u);if(AUTH.user===u)saveUser()}const L=(u.sess||[]).filter(x=>x.st==='done'||x.st==='ns_learner');const m=today.getMonth();
   return {month:L.filter(x=>new Date(x.date).getMonth()===m).reduce((t,x)=>t+x.amt,0),pending:L.filter(x=>!x.paidOut).reduce((t,x)=>t+x.amt,0),done:(u.sess||[]).filter(x=>x.st==='done').length,
     rating:(()=>{const r=(u.sess||[]).filter(x=>x.rating);return r.length?(r.reduce((t,x)=>t+x.rating,0)/r.length).toFixed(1):''})()}}
@@ -2316,7 +2409,7 @@ function AlumBookings(){
     return `<div class="payl"><span class="${x.st==='done'||x.st==='ns_learner'?'pd':'nr'}">${m}</span></div>`};
   let body='';
   if(T0==='up') body=up.length?up.map((x,i)=>`${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
-      <div class="bc sx">${wh(x,dtile(x.date))}${q(x)}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call</small>${x.appr?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}<div class="payl"><span class="pd">Earning ${rupee(x.amt)}</span><button class="rc" data-arc="${x.id}">Receipt</button></div></div>
+      <div class="bc sx">${wh(x,dtile(x.date))}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call</small>${x.appr?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}<div class="payl"><span class="pd">Earning ${rupee(x.amt)}</span><button class="rc" data-arc="${x.id}">Receipt</button></div></div>
       <div class="bc-acts"><button class="btn-line" data-sx-cancel="${x.id}">Cancel</button><button class="btn-line" data-sx-move="${x.id}">Reschedule</button>${i===0?`<button class="btn-dark jn" data-join="1">Join Call</button>`:''}</div></div>`).join('')
     :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No calls booked yet</h3><p>When learners book you, their calls show up here. More open slots means more bookings.</p><a class="btn-dark" href="#/alum">Update availability</a></div>`;
   if(T0==='req'){
@@ -2677,18 +2770,26 @@ function AlumSettings(){
     rules:()=>`
       ${row('How learners book','',`<div class="radios">${[[true,'Instant booking','Learners book any open slot straight away'],[false,'Approve each request','You accept or decline within your reply time']].map(([v,t,d])=>`<button class="${c.instant===v?'on':''}" data-inst="${v}" role="radio" aria-checked="${c.instant===v}"><i></i><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`)}
       ${row('Minimum notice','How soon before a call learners can book it.',`<select class="ain" id="asNotice">${[1,3,6,12,24].map(h=>`<option value="${h}" ${c.notice===h?'selected':''}>${h} hour${h>1?'s':''}</option>`).join('')}</select>`)}`,
-    earn:()=>{const nm=(()=>{const d=new Date(today);d.setDate(d.getDate()+((8-d.getDay())%7||7));return `${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`})();return `
-      <div class="as-earn"><div><b>${rupee(alumMoney(u).month)}</b><small>Earned this month</small></div><div><b>${rupee(alumMoney(u).pending)}</b><small>Waiting to be paid</small></div><div><b>Mon, ${nm}</b><small>Next payout</small></div></div>
+    earn:()=>{const P=payouts(u),mo=alumMoney(u),dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`,paid=P.filter(g=>g.paid),nx=P.filter(g=>!g.paid).sort((a,b)=>a.date-b.date)[0];
+      const total=paid.reduce((t,g)=>t+g.amt,0), M={};paid.forEach(g=>{const k=g.date.getFullYear()+'-'+g.date.getMonth();(M[k]=M[k]||{d:g.date,list:[]}).list.push(g)});
+      const prow=(g,up)=>`<button class="po" data-po="${g.id}"><span class="po-i ${g.paid?'ok':up&&!c.upi?'bad':'wip'}">${g.paid?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'}</span>
+        <span class="po-m"><b>${DOW[g.date.getDay()].slice(0,3)}, ${dm(g.date)}</b><small>${g.calls.length} call${g.calls.length>1?'s':''} · ${dm(g.from)} – ${dm(g.to)}</small><small class="po-ref">${g.paid?`${c.upi?'UPI '+esc(c.upi)+' · ':''}UTR ${g.utr}`:c.upi?`To UPI ${esc(c.upi)}`:'Add a UPI ID to receive this'}</small></span>
+        <span class="po-r"><b>${rupee(g.amt)}</b><span class="stb ${g.paid?'ok':up&&!c.upi?'bad':'wip'}">${g.paid?'Paid':c.upi?'Scheduled':'On hold'}</span></span><span class="po-c">›</span></button>`;
+      return `
+      <div class="as-earn"><div><b>${rupee(total)}</b><small>Paid out so far</small></div><div><b>${rupee(mo.month)}</b><small>Earned this month</small></div><div><b>${rupee(mo.pending)}</b><small>Waiting to be paid</small></div><div><b>${nx?`Mon, ${dm(nx.date)}`:'—'}</b><small>Next payout</small></div></div>
       ${row('Payout method','We send your earnings to this UPI ID.',`<input class="ain" id="asUpi" placeholder="yourname@bank" value="${esc(c.upi||'')}" autocomplete="off" aria-label="UPI ID">${upiOk()?(c.upi?'<p class="as-ok">✓ Payouts go to this UPI ID</p>':'<p class="as-warn">Add a UPI ID so we can pay you for completed calls</p>'):'<p class="aerr">Enter a valid UPI ID, like yourname@bank</p>'}`)}
-      ${row('Payout schedule','',`<p class="as-txt">Every Monday, for calls completed the week before. You keep your full price — YourDegree covers first-call discounts for learners.</p>`)}
-      ${row('Payout history','',(u.sess||[]).some(x=>x.paidOut)?`<div class="as-ph"><div><span>${(()=>{const d=lastMonday();return `Mon, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`})()}</span><b>${rupee((u.sess||[]).filter(x=>x.paidOut).reduce((t,x)=>t+x.amt,0))}</b><small>Paid${c.upi?' to '+esc(c.upi):''}</small></div></div>`:`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}`},
+      ${row('Payout schedule','',`<p class="as-txt">Every Monday, for calls from the week before (Mon–Sun). You keep your full price, with no platform fee. You’re paid for learner no-shows too, but not for cancelled calls.</p>`)}
+      ${row('Payout history','Tap a payout to see its calls and download a statement.',P.length?`
+        ${nx?`<div class="po-g"><div class="po-gh"><b>Upcoming</b></div>${prow(nx,1)}</div>`:''}
+        ${Object.values(M).map(m=>`<div class="po-g"><div class="po-gh"><b>${MON[m.d.getMonth()]} ${m.d.getFullYear()}</b><span>${rupee(m.list.reduce((t,g)=>t+g.amt,0))} paid · ${m.list.reduce((t,g)=>t+g.calls.length,0)} calls</span></div>${m.list.map(g=>prow(g)).join('')}</div>`).join('')}`
+        :`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}`},
     work:()=>{const r=ob.role,e=ob.edu,yrs=sel=>Array.from({length:30},(_,i)=>2026-i).map(y=>`<option ${sel==y?'selected':''}>${y}</option>`).join('');
       const np=needProof().length;
       return `
       ${row('Latest role',`What learners see on your card and profile.<br>${vBadge('role')}`,`<div class="ob-g2"><div><div class="ob-l">Job title</div><input class="ain" data-w="title" value="${esc(r.title)}"></div><div><div class="ob-l">Company</div><input class="ain" data-w="co" value="${esc(r.co)}"></div></div>
         <div class="ob-l">Job field</div><div class="tps" style="margin-bottom:16px">${FIELDS.map(([k,n])=>`<button class="${r.field===k?'on':''}" data-wf="${k}">${n}</button>`).join('')}</div>
         <div class="ob-g2"><div><div class="ob-l">Started</div><div class="ob-g2 tight"><select class="ain" data-w="sm">${MONTHS.map(m=>`<option ${r.sm===m?'selected':''}>${m}</option>`).join('')}</select><select class="ain" data-w="sy">${yrs(r.sy)}</select></div></div>
-        <div><div class="ob-l">&nbsp;</div><label class="as-chk"><input type="checkbox" id="wCur" ${r.cur?'checked':''}> I currently work here</label></div></div>${proofBox('role')}`)}
+        <div><div class="ob-l sp">&nbsp;</div><label class="as-chk"><input type="checkbox" id="wCur" ${r.cur?'checked':''}> I currently work here</label></div></div>${proofBox('role')}`)}
       ${row('Earlier roles','Past jobs help learners see your path.',`<div class="wl">${ob.past.map((x,i)=>`<div class="wi"><div class="wib"><div class="wg"><input class="ain" data-pl="past|${i}|title" value="${esc(x.title)}" placeholder="Job title" aria-label="Job title"><input class="ain" data-pl="past|${i}|co" value="${esc(x.co)}" placeholder="Company" aria-label="Company">
           <select class="ain" data-pl="past|${i}|from" aria-label="From"><option value="">From</option>${yrs(x.from)}</select><select class="ain" data-pl="past|${i}|to" aria-label="To"><option value="">To</option>${yrs(x.to)}</select></div><div class="wst">${vBadge('past|'+i)}</div>${proofBox('past|'+i)}</div><button class="ob-x" data-prm="past|${i}" aria-label="Remove role">${I.x}</button></div>`).join('')}
         <button class="ob-add" data-padd="past">+ Add earlier role</button></div>`)}
@@ -2800,6 +2901,7 @@ function AlumSettings(){
     all('[data-papprove]',b=>b.onclick=()=>{const k=b.dataset.papprove;ent(k).v='verified';const bs=baseOf(k);if(bs)bs.v='verified';saveUser();syncAlumni();draw();toast('Marked verified (demo)')});
     all('[data-prm]',b=>b.onclick=()=>ch(()=>{const [k,i]=b.dataset.prm.split('|');ob[k].splice(+i,1)}));
     all('[data-padd]',b=>b.onclick=()=>{const k=b.dataset.padd,_k=Math.random().toString(36).slice(2,9);ch(()=>{ob[k].push(k==='past'?{title:'',co:'',from:'',to:'',_k,v:'none'}:{course:'',uni:'',yr:'',_k,v:'none'})});const L=document.querySelectorAll('.wi');const f=L[L.length-1]&&L[L.length-1].querySelector('.ain');if(f)f.focus()});
+    all('[data-po]',b=>b.onclick=()=>{const g=payouts(u).find(x=>x.id===b.dataset.po);if(g)openPayout({...u,alum:{...u.alum,upi:c.upi}},g)});
     q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));ob=JSON.parse(JSON.stringify(u.onb));ob.past=ob.past||[];ob.edu2=ob.edu2||[];c.price=clampP(c.price);pmsg='';dirty=false;draw()};
     q('#asSave').onclick=()=>{if(!valid())return;let nrev=0;pkeys().forEach(k=>{const e=ent(k);if(changed(k)||(e._want&&e.proof)){e.v='review';e.sub=Date.now();nrev++}else if(!e.proof||e.v!=='review')delete e.proof;delete e._want;delete e._doc;SIG[kind(k)].forEach(f=>{if(typeof e[f]==='string')e[f]=e[f].trim()})});u.onb=JSON.parse(JSON.stringify(ob));u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(nrev?`Saved · ${nrev} item${nrev>1?'s':''} sent for verification`:c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
   };
