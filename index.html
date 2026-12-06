@@ -2624,9 +2624,9 @@ function AlumBookings(){
     return `<div class="payl"><span class="${x.st==='done'||x.st==='ns_learner'?'pd':'nr'}">${m}</span></div>`};
   let body='';
   if(T0==='up') body=up.length?up.map((x,i)=>`${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
-      <div class="bc2 ${i===0?'nx':''}"><div class="bc2-top">${dtile(x.date)}<div class="bc2-m"><b>${esc(x.who)}</b><span>${range(x.slot,x.dur)} · ${x.dur} min<em class="bc2-vc"> video call</em></span>${x.appr?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}</div><span class="bc2-when">${(d=>{const t=new Date(today);t.setHours(0,0,0,0);const n=Math.round((new Date(x.date)-t)/864e5);return n<=0?'Today':n===1?'Tomorrow':'In '+n+' days'})()}</span></div>
-      <div class="bc2-foot"><div class="bc2-pay"><b>${rupee(x.amt)}</b><span>you earn</span><button class="ulink" data-arc="${x.id}">Receipt</button></div>
-      <div class="bc2-acts"><button class="bc2-l" data-sx-move="${x.id}">Reschedule</button><button class="bc2-l" data-sx-cancel="${x.id}">Cancel</button>${i===0?`<button class="yd-cta jn" data-join="1">Join call ${HIA}</button>`:''}</div></div></div>`).join('')
+      <div class="bc bu">${wh(x,dtile(x.date))}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call</small><div class="payl"><span class="pd">Earning ${rupee(x.amt)}</span><button class="rc" data-arc="${x.id}">Receipt</button></div>
+      ${x.appr?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}</div>
+      <div class="bc-acts"><button class="btn-line" data-sx-cancel="${x.id}">Cancel</button><button class="btn-line" data-sx-move="${x.id}">Reschedule</button>${i===0?`<button class="btn-dark jn" data-join="1">Join Call</button>`:''}</div></div>`).join('')
     :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No calls booked yet</h3><p>When learners book you, their calls show up here. More open slots means more bookings.</p><a class="btn-dark" href="#/alum">Update availability</a></div>`;
   if(T0==='req'){
     const due=x=>{const h=Math.max(1,Math.round(((u.alum&&u.alum.reply)||6)-(Date.now()-x.asked)/3600e3));return `Reply within ${h} hour${h>1?'s':''}`};
