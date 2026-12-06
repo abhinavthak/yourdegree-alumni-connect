@@ -2037,7 +2037,7 @@ function who(a,tile){return `<div class="bc-top">${tile||''}<img src="${a.img}" 
 // status badge: [label, tone, detail]
 const STB={done:['Completed','ok',''],cxl_you:['Cancelled','mu','By you'],cxl_alum:['Cancelled','mu','By {f}'],ns_alum:['No-show','bad','{f} didn’t join'],ns_you:['No-show','bad','You didn’t join'],
   cxl_learner:['Cancelled','mu','By {f}'],ns_learner:['No-show','bad','{f} didn’t join'],declined:['Declined','mu','You declined the request']};
-function stBadge(st,first,extra){const b=STB[st];return `<span class="stb ${b[1]}">${b[0]}</span>${b[2]||extra?`<small class="stb-d">${(b[2]||'').replace('{f}',first)}${extra||''}</small>`:''}`}
+function stBadge(st,first){const b=STB[st];const why=(b[2]||'').replace('{f}',first);return `<span class="stb ${b[1]}"${why?` title="${why}"`:''}>${b[0]}</span>`}
 const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],cxl_alum:['Cancelled by {f}','#8b8c8f'],ns_alum:['No-show · {f} didn’t join','#d93a1f'],ns_you:['No-show · You didn’t join','#d93a1f']};
 function Bookings(){
   if(!AUTH.user){$('#app').innerHTML=`<div class="wrap"><div class="bk-page"><h1>Bookings</h1><div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Log in to see your bookings</h3><p>Your upcoming calls, requests and past sessions live here.</p><button class="btn-dark" id="bkLog">Log in</button><p class="alt">New here? <a class="ulink" id="bkSign">Sign up</a></p></div></div></div>`;
@@ -2088,7 +2088,7 @@ function Bookings(){
         const act=h.st==='done'&&!h.reviewed?`<button class="btn-line hx-btn" data-rev="${h.id}">Write review</button>`:h.st==='ns_you'?'':`<a class="hx-link" href="#/alumni/${a.id}">Book again</a>`;
         return `<div class="hx"><div class="hx-who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small class="dk">${a.role} at ${a.co}</small><small class="mb">${dShort(h.date)} · ${tShort(h.slot)}</small></div></div>
           <div class="hx-when"><b>${dShort(h.date)} ${new Date(h.date).getFullYear()}</b><small>${tShort(h.slot)} · ${h.dur} min</small></div>
-          <div class="hx-st">${stBadge(h.st,a.first,h.reviewed?'<span class="hx-rv">✓ Reviewed</span>':'')}</div>
+          <div class="hx-st">${stBadge(h.st,a.first)}</div>
           <button class="hx-amt" data-rcpt="${h.id}" aria-label="View receipt"><b>${rupee(fee)}</b><small class="${mk[1]}">${mk[0]}<span class="dk"> · Receipt</span><span class="mb"> ›</span></small></button>
           <div class="hx-act">${act}</div></div>`}).join('')}</div>`
       :'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
