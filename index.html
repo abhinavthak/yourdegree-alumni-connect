@@ -1156,6 +1156,7 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .pf-aa{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.pf-aa>*{height:44px;padding:0 20px;font-size:15px}.pf-aa .btn-line{border-width:1px;background:#fff}
 .pf-signout{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;margin-top:28px;border:1px solid var(--line);border-radius:16px;font-size:15.5px;font-weight:500}
 .pf-signout:hover{background:#fafafa}.pf-signout svg{width:20px;height:20px}
+.pay-note{font-size:12.5px;color:#6b6e75;text-align:center;margin:10px 0 0}
 .pf-reset{display:block;margin:16px auto 0;font-size:13px;color:var(--muted);text-decoration:underline}
 .pf .ain{margin-bottom:16px}
 .pf-lock{display:flex;justify-content:space-between;align-items:center;height:50px;border-radius:12px;background:#f7f7f8;padding:0 14px;font-size:15px;color:var(--ink2)}
@@ -2281,7 +2282,13 @@ const GST=0.18, r2=n=>Math.round(n*100)/100, rp2=n=>'₹'+n.toLocaleString('en-I
 function taxSplit(full,total){const fee=r2(full/(1+GST)),net=r2(total/(1+GST));return {fee,off:r2(fee-net),gst:r2(total-net)}}
 /* YourDegree keeps a fixed commission on the session fee (excl. GST); GST is collected from the learner and paid to the government */
 let COMM=(()=>{try{const v=JSON.parse(localStorage.getItem('yd-ac-admin')||'null');return v&&typeof v.comm==='number'?v.comm:0.20}catch(e){return 0.20}})(), COMM_PCT=Math.round(COMM*100);
-const exGst=p=>r2(p/(1+GST)), commOf=p=>r2(exGst(p)*COMM), earnOf=p=>r2(exGst(p)-commOf(p));
+const admCfg=()=>{try{return JSON.parse(localStorage.getItem('yd-ac-admin')||'null')||{}}catch(e){return {}}};
+const rateFor=aid=>{const c=admCfg().acomm||{};return aid&&typeof c[aid]==='number'?c[aid]:COMM};
+const pctFor=aid=>Math.round(rateFor(aid)*1000)/10;
+const exGst=p=>r2(p/(1+GST)), commOf=(p,aid)=>r2(exGst(p)*rateFor(aid)), earnOf=(p,aid)=>r2(exGst(p)-commOf(p,aid));
+const TDS=()=>{const t=admCfg().tds;return typeof t==='number'?t:0.001}, tdsOf=a=>r2(a*TDS());
+const PF=()=>admCfg().pf||{on:false,type:'flat',val:0}, pfOf=base=>{const f=PF();return f.on?(f.type==='pct'?Math.round(base*f.val/100):Math.round(+f.val||0)):0};
+const CUT_H=3;
 const priceFor = (a,dur)=>Math.round(a.price*dur/15);
 const today = (()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
 const DOW = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -2344,6 +2351,7 @@ const FAQS=[
  ['Who are the alumni on Alumni Connect?','They are graduates of the programmes listed on YourDegree who now work in their field. They are independent: not admission counsellors and not university staff, so you hear what studying the programme was really like.'],
  ['How do you verify alumni?','Every alum’s education is checked with their university email and degree certificate before their profile goes live. Verified alumni show a blue tick on their photo.'],
  ['How much does a call cost?','Each alum sets their own price for a 15-minute video call, and longer calls are priced in proportion.'],
+ ['Can I cancel?','Yes. Cancel at least 3 hours before the call for a full refund. Cancellations within 3 hours of the call aren’t refunded. If the alum cancels or doesn’t join, you always get a full refund.'],
  ['What if the alum cancels or doesn’t join?','We hold your payment until the call ends. If the alum cancels or doesn’t join, you get a full refund.'],
  ['How do I join my call?','Once you book, we send the call details to your phone and email. You can also add the call to your calendar and see it any time under My Booking.'],
  ['What can I ask?','Anything about the programme: fees, exams, live classes, faculty, placements, recognition, or balancing work and study. Each profile lists the topics that alum can help with.']
@@ -2715,7 +2723,7 @@ document.addEventListener('click',e=>{
 function openPay(a){
   restoreBook();
   const P=S.prof, fc=false;
-  const base=priceFor(a,P.dur), total=base;
+  const base=priceFor(a,P.dur), pfee=pfOf(base), total=base+pfee;
   const root=$('#modalRoot');
   root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pay" role="dialog" aria-label="Confirm and pay"><div class="grab"></div>
     <div class="who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small>${a.course}'${a.yr} · ${a.uni}</small></div></div>
@@ -2724,10 +2732,11 @@ function openPay(a){
       <div class="kv">Time<b>${range(P.slot,P.dur)}</b></div>
       <div class="kv">Session<b>${P.dur} min video call</b></div>
     </div>
-    <div class="grp">${(t=>`<div class="kv">Session fee<b>${rp2(t.fee)}</b></div><div class="kv">GST (18%)<b>${rp2(t.gst)}</b></div>`)(taxSplit(base,total))}</div>
-    <div class="tot"><div><b>Total</b><small>Session fee + GST</small></div><span class="big">${rupee(total)}</span></div>
+    <div class="grp">${(t=>`<div class="kv">Session fee<b>${rp2(t.fee)}</b></div><div class="kv">GST (18%)<b>${rp2(t.gst)}</b></div>`)(taxSplit(base,base))}${pfee?`<div class="kv">Platform fee<b>${rp2(pfee)}</b></div>`:''}</div>
+    <div class="tot"><div><b>Total</b><small>Session fee + GST${pfee?' + platform fee':''}</small></div><span class="big">${rupee(total)}</span></div>
     <button class="btn-dark" id="payBtn">Pay ${rupee(total)}</button>
-    <div class="ok">${I.tick} Full refund if ${a.first} cancels or doesn't join</div>
+    <div class="ok">${I.tick} Full refund if ${a.first} cancels or doesn't join, or if you cancel at least ${CUT_H} hours before</div>
+    <p class="pay-note">A YourDegree team member may join your call to help with quality and support.</p>
   </div></div>`;
   document.body.style.overflow='hidden';
   root.querySelector('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
@@ -2735,7 +2744,7 @@ function openPay(a){
     const b=e.currentTarget;b.disabled=true;b.innerHTML='<span class="spin"></span> Processing payment…';
     setTimeout(()=>{
       const bk={id:'YD-AC-'+(48000+Math.floor(Math.random()*1000)+S.bookings.length*7), aid:a.id, mode:'call', dur:P.dur,
-        date:P.date.toDateString(), slot:P.slot, paid:total, at:Date.now(), by:AUTH.user?AUTH.user.name:'Learner'};
+        date:P.date.toDateString(), slot:P.slot, paid:total, pfee, at:Date.now(), by:AUTH.user?AUTH.user.name:'Learner'};
       S.bookings.unshift(bk); persist();
       P.slot=null;
       showDone(a,bk);
@@ -2780,7 +2789,7 @@ function payl(kind,amt,id,first){
 function findRec(id){
   const b=S.bookings.find(x=>x.id===id);if(b)return {...b,kind:'paid'};
   const p=S.pending.find(x=>x.id===id);if(p){const a=get(p.aid);return {...p,paid:priceFor(a,p.dur),kind:p.kind==='wait'?'held':'paid'}}
-  const h=S.history.find(x=>x.id===id);if(h){const a=get(h.aid);return {...h,paid:h.paid||priceFor(a,h.dur),kind:h.st==='done'?'paid':h.st==='ns_you'?'norefund':'refunded'}}
+  const h=S.history.find(x=>x.id===id);if(h){const a=get(h.aid);return {...h,paid:h.paid||priceFor(a,h.dur),kind:h.st==='done'?'paid':h.st==='ns_you'||h.st==='cxl_late'?'norefund':'refunded'}}
   return null}
 function pdfSafe(t){return String(t).replace(/₹/g,'Rs. ').replace(/[–—]/g,'-').replace(/·/g,'|').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/−/g,'-').replace(/✓/g,'').replace(/[^\x20-\x7E]/g,'')}
 function downloadPdf(file,title,sub,amount,rows,sum,note){
@@ -2808,8 +2817,8 @@ function openAlumReceipt(u,x){if(!x)return;
   const why={done:'Call completed',ns_learner:`${x.who.split(' ')[0]} didn’t join · you’re still paid`,cxl_learner:`Cancelled by ${x.who.split(' ')[0]}`,cxl_alum:'Cancelled by you',declined:'You declined the request',up:'Call not held yet'}[x.st];
   const rows=[['Booking ID',rid],['Learner',x.who],['Call',`${dFull(x.date)} · ${tShort(x.slot)} IST · ${x.dur} min`],['Status',why],['Payout',x.paidOut?`${(p=>`${p.getDate()} ${MON[p.getMonth()].slice(0,3)} ${p.getFullYear()}`)(payDate(x.date))}${upi?' · UPI '+upi:''}`:earn?`${fd(nextMonday())}${upi?' · UPI '+upi:' · add a UPI ID'}`:'—']];
   const gr=x.gross||r2(x.amt/(1-COMM)*(1+GST));
-  const sum=earn?[[`${x.dur} min call · learner paid`,rp2(gr)],['GST (18%) · paid to government','− '+rp2(r2(gr-exGst(gr)))],[`YourDegree commission (${COMM_PCT}%)`,'− '+rp2(commOf(gr))],['Your earning',rp2(amt),1]]:[[`${x.dur} min call · learner paid`,rp2(gr)],['Refunded to learner','− '+rp2(gr)],['Your earning','₹0',1]];
-  const note=earn?`YourDegree keeps ${COMM_PCT}% of the session fee (excluding GST). The rest is yours.`:'You aren’t paid for calls that are cancelled or declined.';
+  const sum=earn?[[`${x.dur} min call · learner paid`,rp2(gr)],['GST (18%) · paid to government','− '+rp2(r2(gr-exGst(gr)))],[`YourDegree commission (${pctFor('me'+u.phone)}%)`,'− '+rp2(commOf(gr,'me'+u.phone))],['Your earning',rp2(amt),1]]:[[`${x.dur} min call · learner paid`,rp2(gr)],['Refunded to learner','− '+rp2(gr)],['Your earning','₹0',1]];
+  const note=earn?`YourDegree keeps ${pctFor('me'+u.phone)}% of the session fee (excluding GST). TDS is deducted when you’re paid.`:'You aren’t paid for calls that are cancelled or declined.';
   rcModal(`<div class="rc-h"><div><small>Earnings receipt</small><h2>${rupee(amt)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
     <dl class="rc-dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
     <div class="rc-sum">${sum.map(([k,v,b])=>`<div class="${b?'t':''}"><span>${k}</span><span>${v}</span></div>`).join('')}</div><p class="rc-n">${note}</p>`,
@@ -2844,10 +2853,10 @@ const HIA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function dtile(ds){const d=new Date(ds);return `<div class="dt"><small>${DOW[d.getDay()].slice(0,3).toUpperCase()}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0,3).toUpperCase()}</small></div>`}
 function who(a,tile){return `<div class="bc-top">${tile||''}<img src="${a.img}" alt=""><div><b class="nm">${a.name}</b><span class="rl">${a.role} at ${a.co}</span><span class="rl rl2">Studied at ${a.uni}</span></div></div>`}
 // status badge: [label, tone, detail]
-const STB={done:['Completed','ok',''],cxl_you:['Cancelled','mu','By you'],cxl_alum:['Cancelled','mu','By {f}'],ns_alum:['No-show','bad','{f} didn’t join'],ns_you:['No-show','bad','You didn’t join'],
+const STB={done:['Completed','ok',''],cxl_you:['Cancelled','mu','By you'],cxl_late:['Cancelled','mu','By you, under '+CUT_H+' h before · not refunded'],cxl_alum:['Cancelled','mu','By {f}'],ns_alum:['No-show','bad','{f} didn’t join'],ns_you:['No-show','bad','You didn’t join'],
   cxl_learner:['Cancelled','mu','By {f}'],ns_learner:['No-show','bad','{f} didn’t join'],declined:['Declined','mu','You declined the request']};
 function stBadge(st,first){const b=STB[st];const why=(b[2]||'').replace('{f}',first);return `<span class="stb ${b[1]}"${why?` title="${why}"`:''}>${b[0]}</span>`}
-const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],cxl_alum:['Cancelled by {f}','#8b8c8f'],ns_alum:['No-show · {f} didn’t join','#b42318'],ns_you:['No-show · You didn’t join','#b42318']};
+const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],cxl_late:['Cancelled late · not refunded','#8b8c8f'],cxl_alum:['Cancelled by {f}','#8b8c8f'],ns_alum:['No-show · {f} didn’t join','#b42318'],ns_you:['No-show · You didn’t join','#b42318']};
 function Bookings(){
   if(!AUTH.user){$('#app').innerHTML=`<div class="wrap"><div class="bk-page"><h1>Bookings</h1><div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Log in to see your bookings</h3><p>Your upcoming calls, requests and past sessions live here.</p><button class="btn-dark" id="bkLog">Log in or sign up</button></div></div></div>`;
     $('#bkLog').onclick=()=>openAuth({then:Bookings});return}
@@ -2893,7 +2902,7 @@ function Bookings(){
     const L=hist.filter(F[S.hf]);
     body=hist.length?`<div class="hchips">${[['all','All'],['done','Completed'],['cxl','Cancelled'],['ns','No-show']].map(c=>`<button class="chip ${S.hf===c[0]?'on':''}" data-hf="${c[0]}">${c[1]}</button>`).join('')}</div>
       ${L.length?`<div class="hx-list"><div class="hx-h"><span>Mentor</span><span>Date</span><span>Status</span><span class="r">Amount</span><span></span></div>${L.map(h=>{const a=get(h.aid),st=HST[h.st],fee=h.paid||a.price,
-        mk=h.st==='done'?['Paid','pd']:h.st==='ns_you'?['Not refunded','nr']:['Refunded','rf'];
+        mk=h.st==='done'?['Paid','pd']:h.st==='ns_you'||h.st==='cxl_late'?['Not refunded','nr']:['Refunded','rf'];
         const act=h.st==='done'&&!h.reviewed?`<button class="btn-line hx-btn" data-rev="${h.id}">Write review</button>`:h.st==='ns_you'?'':`<a class="hx-link" href="#/alumni/${a.id}">Book again</a>`;
         return `<div class="hx"><div class="hx-who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small class="dk">${a.role} at ${a.co}</small><small class="mb">${dShort(h.date)} · ${tShort(h.slot)}</small></div></div>
           <div class="hx-when"><b>${dShort(h.date)} ${new Date(h.date).getFullYear()}</b><small>${tShort(h.slot)} · ${h.dur} min</small></div>
@@ -2911,8 +2920,14 @@ function Bookings(){
   on('[data-bt]',b=>{S.btab=b.dataset.bt;Bookings()});
   on('[data-bmode]',b=>{S.bmode=b.dataset.bmode;Bookings()});
   on('[data-hf]',b=>{S.hf=b.dataset.hf;Bookings()});
-  on('[data-cancel]',b=>{const x=S.bookings.find(y=>y.id===b.dataset.cancel);S.bookings=S.bookings.filter(y=>y!==x);
-    if(x)S.history.unshift({id:x.id,aid:x.aid,date:x.date,slot:x.slot,dur:x.dur,st:'cxl_you',paid:x.paid,at:x.at,refAt:Date.now()});persist();toast('Booking cancelled · refund of '+rupee(x?x.paid:0)+' started');Bookings()});
+  on('[data-cancel]',b=>{const x=S.bookings.find(y=>y.id===b.dataset.cancel);if(!x)return;const a=get(x.aid);
+    const st=new Date(x.date);st.setHours(0,0,0,0);st.setMinutes(parseSlot(x.slot));const hrs=(st-Date.now())/36e5,late=hrs<CUT_H;
+    const root=$('#modalRoot');root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pf-dm" role="dialog" aria-label="Cancel booking"><h2>Cancel this booking?</h2>
+      <p>${late?`Your call with ${esc(a.first)} starts in less than ${CUT_H} hours, so this cancellation <b>isn’t refunded</b>. ${esc(a.first)} has kept this time for you.`:`You get a full refund of <b>${rupee(x.paid)}</b>. Refunds reach your account in 5–7 working days. Free cancellation ends ${CUT_H} hours before the call.`}</p>
+      <p class="pf-note">Rescheduling is usually better: ${esc(a.first)} can approve a new time.</p>
+      <div class="pf-acts"><button class="btn-line" id="cxNo">Keep booking</button><button class="btn-dark ${late?'':''}" id="cxYes">${late?'Cancel without refund':'Cancel and refund'}</button></div></div></div>`;
+    document.body.style.overflow='hidden';$('#cxNo').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+    $('#cxYes').onclick=()=>{S.bookings=S.bookings.filter(y=>y!==x);S.history.unshift({id:x.id,aid:x.aid,date:x.date,slot:x.slot,dur:x.dur,st:late?'cxl_late':'cxl_you',paid:x.paid,at:x.at,refAt:late?0:Date.now()});persist();closeModal();toast(late?'Booking cancelled · not refunded':'Booking cancelled · refund of '+rupee(x.paid)+' started');Bookings()}});
   on('[data-rcpt]',b=>openReceipt(b.dataset.rcpt));
   on('[data-resched]',b=>openResched(b.dataset.resched));
   on('[data-withdraw]',b=>{const x=S.bookings.find(y=>y.id===b.dataset.withdraw);delete x.rs;persist();toast('Request withdrawn · your call stays at the original time');Bookings()});
@@ -2944,7 +2959,7 @@ function seedSess(u){
   const a=alumMe(u)||{off:[0],slots:['07:00 PM','08:00 PM','09:00 PM']}, c=u.alum||{}, sl=(i)=>a.slots[i%a.slots.length];
   const nth=(n)=>{let d=new Date(today);let k=0;for(let i=0;i<60;i++){d=new Date(today);d.setDate(d.getDate()+1+i);if(!a.off.includes(d.getDay())&&++k===n)return d.toDateString()}return d.toDateString()};
   const past=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toDateString()};
-  const gp=d=>Math.round(((c.price)||149)*d/15),pr=d=>earnOf(gp(d)), L=i=>({who:LEARNERS[i][0],ctx:LEARNERS[i][1],note:LEARNERS[i][2]});
+  const gp=d=>Math.round(((c.price)||149)*d/15),pr=d=>earnOf(gp(d),'me'+u.phone), L=i=>({who:LEARNERS[i][0],ctx:LEARNERS[i][1],note:LEARNERS[i][2]});
   const S0=[
     {id:'S-101',...L(0),date:nth(1),slot:sl(1),dur:30,amt:pr(30),gross:gp(30),st:'up'},
     {id:'S-102',...L(1),date:nth(3),slot:sl(0),dur:15,amt:pr(15),gross:gp(15),st:'up'},
@@ -2974,25 +2989,25 @@ function invNo(payId,phone){return 'SBI-'+payId.replace(/^PO-/,'').slice(0,8)+'-
 function openInvoice(v){ // v={no,date,name,phone,email,upi,from,to,lines:[{d,who,dur,st,amt}],amt,paid}
   const dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`,ds=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;
   const meta=[['Invoice no.',v.no],['Invoice date',dm(v.date)],['Service period',`${ds(v.from)} – ${dm(v.to)}`],['Supplier (alum)',v.name],['Supplier contact',`+91 ${v.phone}${v.email?' · '+v.email:''}`],['Paid to',v.upi?'UPI '+v.upi:'UPI ID not added yet'],['Billed to','YourDegree · Alumni Connect'],['Status',v.paid?'Paid':'Payment due on '+dm(v.date)]];
-  const fee=x=>r2(x.amt/(1-COMM)),tf=r2(v.lines.reduce((n,x)=>n+fee(x),0));
+  const fee=x=>r2(x.gross?exGst(x.gross):x.amt/(1-COMM)),tf=r2(v.lines.reduce((n,x)=>n+fee(x),0));
   const lines=v.lines.map(x=>[`${ds(new Date(x.d))} · ${x.who} · ${x.dur} min ${x.st==='ns'?'(learner no-show)':'mentoring call'}`,rp2(fee(x))]);
-  const sum=[...lines,[`Session fees · ${v.lines.length} call${v.lines.length>1?'s':''}`,rp2(tf)],[`Less YourDegree commission (${COMM_PCT}%)`,'− '+rp2(r2(tf-v.amt))],['Net payable to alum',rp2(v.amt),1]];
+  const sum=[...lines,[`Session fees · ${v.lines.length} call${v.lines.length>1?'s':''}`,rp2(tf)],[`Less YourDegree commission`,'− '+rp2(r2(tf-v.amt))],['Amount payable (before TDS)',rp2(v.amt),1]];
   const note=`Self-billed invoice. Generated by YourDegree on behalf of ${v.name} for mentoring calls delivered on Alumni Connect, as agreed when they joined as an alum. No signature required.`;
   rcModal(`<div class="rc-h"><div><small>Invoice · self-billed</small><h2>${rupee(v.amt)}</h2><span class="rc-st" style="--c:${v.paid?'#1a7f4b':'#b26b00'}">${v.paid?'Paid':'Payment due'}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
     <p class="inv-by">Issued by YourDegree on behalf of <b>${esc(v.name)}</b></p>
     <dl class="rc-dl">${meta.map(([k,x])=>`<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl>
     <div class="po-calls"><div class="po-ch">Services</div>${v.lines.map(x=>`<div><span><b>Mentoring call · ${x.dur} min</b><small>${ds(new Date(x.d))} · ${esc(x.who)}${x.st==='ns'?' · learner didn’t join':''}</small></span><b>${rp2(fee(x))}</b></div>`).join('')}</div>
-    <div class="rc-sum"><div><span>Session fees</span><span>${rp2(tf)}</span></div><div><span>Less YourDegree commission (${COMM_PCT}%)</span><span>− ${rp2(r2(tf-v.amt))}</span></div><div class="t"><span>Net payable</span><span>${rp2(v.amt)}</span></div></div><p class="rc-n">${esc(note)}</p>`,
+    <div class="rc-sum"><div><span>Session fees</span><span>${rp2(tf)}</span></div><div><span>Less YourDegree commission</span><span>− ${rp2(r2(tf-v.amt))}</span></div><div class="t"><span>Amount payable (before TDS)</span><span>${rp2(v.amt)}</span></div></div><p class="rc-n">${esc(note)}</p>`,
     ()=>downloadPdf(`invoice-${v.no}.pdf`,'Invoice (self-billed)',`Issued by YourDegree on behalf of ${v.name}`,rupee(v.amt),meta,sum,note));
   const b=document.querySelector('#rcDl');if(b)b.lastChild.textContent='Download invoice (PDF)'}
 function openPayout(u,g){const upi=(u.alum&&u.alum.upi)||'',dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`,fd=d=>`${DOW[d.getDay()].slice(0,3)}, ${dm(d)} ${d.getFullYear()}`;
   const st=g.paid?['Paid','#1a7f4b']:upi?['Scheduled','#b26b00']:['On hold · add a UPI ID','#b42318'];
   const rows=[['Payout ID',g.id],['Payout date',fd(g.date)],['For calls between',`${dm(g.from)} – ${dm(g.to)} ${g.to.getFullYear()}`],['Paid to',upi?'UPI '+upi:g.paid?'Your UPI ID':'No UPI ID yet'],['Bank reference (UTR)',g.utr||'Shared once paid']];
   const crow=x=>[`${DOW[new Date(x.date).getDay()].slice(0,3)}, ${dm(new Date(x.date))} · ${x.who}`,`${x.dur} min · ${x.st==='done'?'Completed':'No-show'} · ${rupee(x.amt)}`];
-  const fee=r2(g.calls.reduce((n,x)=>n+exGst(x.gross||r2(x.amt/(1-COMM)*(1+GST))),0)),cm=r2(fee-g.amt);
-  const sum=[[`${g.calls.length} call${g.calls.length>1?'s':''} · session fees (excl. GST)`,rp2(fee)],[`YourDegree commission (${COMM_PCT}%)`,'− '+rp2(cm)],['TDS','₹0'],[g.paid?'Paid to you':'You’ll receive',rp2(g.amt),1]];
-  const note=`YourDegree keeps ${COMM_PCT}% of each session fee (excluding GST). You are paid for learner no-shows too.`;
-  rcModal(`<div class="rc-h"><div><small>Payout statement</small><h2>${rupee(g.amt)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
+  const fee=r2(g.calls.reduce((n,x)=>n+exGst(x.gross||r2(x.amt/(1-rateFor('me'+u.phone))*(1+GST))),0)),cm=r2(fee-g.amt),td=tdsOf(g.amt),net=r2(g.amt-td);
+  const sum=[[`${g.calls.length} call${g.calls.length>1?'s':''} · session fees (excl. GST)`,rp2(fee)],[`YourDegree commission (${pctFor('me'+u.phone)}%)`,'− '+rp2(cm)],[`TDS (${Math.round(TDS()*1000)/10}%)`,'− '+rp2(td)],[g.paid?'Paid to you':'You’ll receive',rp2(net),1]];
+  const note=`YourDegree keeps ${pctFor('me'+u.phone)}% of each session fee (excluding GST) and deducts TDS, shown in your annual tax statement. You are paid for learner no-shows too.`;
+  rcModal(`<div class="rc-h"><div><small>Payout statement</small><h2>${rp2(r2(g.amt-tdsOf(g.amt)))}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
     <dl class="rc-dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
     <button class="inv-row" id="poInv"><span>${I.doc||''}</span><div><b>Invoice ${invNo(g.id,u.phone)}</b><small>Generated by YourDegree on your behalf</small></div><em>View</em></button>
     <div class="po-calls"><div class="po-ch">Calls in this payout</div>${g.calls.map(x=>`<div><span><b>${esc(x.who)}</b><small>${crow(x)[0].split(' · ')[0]} · ${x.dur} min · ${x.st==='done'?'Completed':'Learner didn’t join'}</small></span><b>${rupee(x.amt)}</b></div>`).join('')}</div>
@@ -3008,7 +3023,7 @@ function AlumBookings(){
   const u=AUTH.user; if(!u.sess){u.sess=seedSess(u);saveUser()}
   const me='me'+u.phone;
   // learners who booked me inside this demo
-  S.bookings.filter(b=>b.aid===me&&!u.sess.some(x=>x.id===b.id)).forEach(b=>u.sess.push({id:b.id,who:b.by||'Learner',ctx:'Booked on Alumni Connect',note:'',date:b.date,slot:b.slot,dur:b.dur,amt:earnOf(b.paid),gross:b.paid,st:'up'}));
+  S.bookings.filter(b=>b.aid===me&&!u.sess.some(x=>x.id===b.id)).forEach(b=>u.sess.push({id:b.id,who:b.by||'Learner',ctx:'Booked on Alumni Connect',note:'',date:b.date,slot:b.slot,dur:b.dur,amt:earnOf(b.paid-(b.pfee||0),me),gross:b.paid-(b.pfee||0),st:'up'}));
   const T0=S.atab||'up', ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
   const hue=n=>[...n].reduce((t,ch)=>t+ch.charCodeAt(0),0)%360;
   const wh=(x,tile)=>`<div class="bc-top">${tile||''}<span class="lav" style="--h:${hue(x.who)}">${ini(x.who)}</span><div><b class="nm">${esc(x.who)}</b></div></div>`;
@@ -3401,7 +3416,7 @@ function admBookings(){
     for(let i=0;i<k;i++){const a=alums[Math.floor(R()*alums.length)],dur=[15,15,15,30,30,45][Math.floor(R()*6)],first=R()<.28,full=Math.round(a.price*dur/15),paid=full;
       const r=R();const st=d>0?'upcoming':d===0&&r<.5?'upcoming':r<.80?'completed':r<.88?'cancelled':r<.94?'no_show':'refunded';
       L.push({id:'YD-AC-'+(n++),date:day,learner:LEARNERS[Math.floor(R()*LEARNERS.length)][0],aid:a.id,alum:a.name,field:a.field,course:a.course,dur,full,paid,first,st,rating:st==='completed'&&R()<.7?(R()<.75?5:4):0})}}
-  S.bookings.forEach(b=>{const a=A.find(x=>x.id===b.aid);if(!a)return;L.push({id:b.id,date:new Date(b.date),learner:b.by||'You',aid:a.id,alum:a.name,field:a.field,course:a.course,dur:b.dur,full:b.paid,paid:b.paid,first:false,st:new Date(b.date)>=today?'upcoming':'completed',rating:0,real:true})});
+  S.bookings.forEach(b=>{const a=A.find(x=>x.id===b.aid);if(!a)return;L.push({id:b.id,date:new Date(b.date),learner:b.by||'You',aid:a.id,alum:a.name,field:a.field,course:a.course,dur:b.dur,full:b.paid-(b.pfee||0),paid:b.paid,first:false,st:new Date(b.date)>=today?'upcoming':'completed',rating:0,real:true})});
   const now=new Date(),td=now.toDateString();let live=L.find(b=>b.st==='upcoming'&&b.date.toDateString()===td)||L.filter(b=>b.st==='upcoming').sort((a,b)=>a.date-b.date)[0];
   L.forEach(b=>{b.at=new Date(b.date);b.at.setHours([10,12,17,18,19,20,21][+admKey(b.id)%7],0,0,0)});
   if(live){live.date=new Date(now);live.date.setHours(0,0,0,0);live.at=new Date(now.getTime()-5*60e3);live.at.setSeconds(0,0);live.dur=Math.max(live.dur,30)}
@@ -3410,10 +3425,10 @@ const admLive=b=>{const t=Date.now();return b.st==='upcoming'&&t>=b.at-10*60e3&&
 const admTm=d=>d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).toUpperCase();
 function admPayouts(){
   const B=admBookings(),G={};
-  B.filter(b=>b.st==='completed'||b.st==='no_show').forEach(b=>{const m=admMon(b.date);m.setDate(m.getDate()+7);const k=m.toDateString()+'|'+b.aid;(G[k]=G[k]||{pay:m,aid:b.aid,alum:b.alum,calls:0,amt:0,lines:[]}).calls++;G[k].amt=r2(G[k].amt+earnOf(b.full));G[k].lines.push({d:b.date,who:b.learner,dur:b.dur,st:b.st==='completed'?'done':'ns',amt:earnOf(b.full),gross:b.full})});
+  B.filter(b=>b.st==='completed'||b.st==='no_show').forEach(b=>{const m=admMon(b.date);m.setDate(m.getDate()+7);const k=m.toDateString()+'|'+b.aid;(G[k]=G[k]||{pay:m,aid:b.aid,alum:b.alum,calls:0,amt:0,lines:[]}).calls++;G[k].amt=r2(G[k].amt+earnOf(b.full,b.aid));G[k].lines.push({d:b.date,who:b.learner,dur:b.dur,st:b.st==='completed'?'done':'ns',amt:earnOf(b.full,b.aid),gross:b.full})});
   const hold=new Set(A.filter(a=>!a.mine).slice(-2).map(a=>a.id));
   return Object.values(G).map(g=>{const id='PO-'+g.pay.getFullYear()+String(g.pay.getMonth()+1).padStart(2,'0')+String(g.pay.getDate()).padStart(2,'0')+'-'+g.aid;
-    const due=g.pay<=today,st=ADM.paid[id]?'paid':due&&!hold.has(g.aid)?'paid':hold.has(g.aid)?'hold':'review';return {...g,id,st}}).sort((a,b)=>b.pay-a.pay||b.amt-a.amt)}
+    const due=g.pay<=today,st=ADM.paid[id]?'paid':due&&!hold.has(g.aid)?'paid':hold.has(g.aid)?'hold':'review';const tds=tdsOf(g.amt);return {...g,id,st,tds,net:r2(g.amt-tds)}}).sort((a,b)=>b.pay-a.pay||b.amt-a.amt)}
 const admKey=id=>{const d=String(id).replace(/\D/g,'');if(d.length>=4)return d;let h=7;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))%9000;return String(1000+h)};
 const admInvNo=p=>invNo(p.id.split('-').slice(0,2).join('-'),admKey(p.aid));
 function Admin(tab){
@@ -3463,7 +3478,7 @@ function admOverview(){
         ${(lv=>lv.length?`<a class="adm-att" href="#/admin/bookings" data-golive="1"><span class="ic">${ADI.book}</span><div><b>${lv.length} ${lv.length===1?'call':'calls'} live now</b><small>${esc(lv[0].alum)} with ${esc(lv[0].learner)} · started ${admTm(lv[0].at)}</small></div><em>Join ›</em></a>`:'')(B.filter(admLive))}
         <a class="adm-att" href="#/admin/verify"><span class="ic">${ADI.ver}</span><div><b>${pend.length} alum ${pend.length===1?'application':'applications'} to verify</b><small>${pend[0]?`Oldest waiting ${Math.max(1,Math.round((Date.now()-Math.min(...pend.map(a=>a.at)))/3600e3))} hours`:'All caught up'}</small></div><em>Review ›</em></a>
         <a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.pay}</span><div><b>${hold.length} ${hold.length===1?'payout':'payouts'} on hold</b><small>${hold.length?`${rupee(hold.reduce((n,p)=>n+p.amt,0))} waiting for alumni to add a UPI ID`:'Nothing on hold'}</small></div><em>View ›</em></a>
-        ${toOk.length?`<a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.ver}</span><div><b>${toOk.length} ${toOk.length===1?'payout':'payouts'} to approve</b><small>${rupee(r2(toOk.reduce((n,p)=>n+p.amt,0)))} · sent by UPI as soon as you approve</small></div><em>Review ›</em></a>`:''}
+        ${toOk.length?`<a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.ver}</span><div><b>${toOk.length} ${toOk.length===1?'payout':'payouts'} to approve</b><small>${rupee(r2(toOk.reduce((n,p)=>n+p.net,0)))} · sent by UPI as soon as you approve</small></div><em>Review ›</em></a>`:''}
         ${toOk.length?'':`<a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.book}</span><div><b>No payouts waiting</b><small>Next batch is prepared on Monday</small></div><em>View ›</em></a>`}</section>
       <section class="adm-card"><div class="adm-ch"><h2>Top alumni</h2><span>By bookings value, last 30 days</span></div>
         <table class="adm-t sm"><thead><tr><th>Alum</th><th class="r">Calls</th><th class="r">Value</th></tr></thead><tbody>${topA.map(t=>`<tr><td><span class="adm-who"><img src="${t.a.img}" alt=""><span><b>${esc(t.a.name)}</b><small>${esc(t.a.course)} · ${esc(t.a.uni)}</small></span></span></td><td class="r">${t.calls}</td><td class="r">${rupee(t.gmv)}</td></tr>`).join('')}</tbody></table></section></div>
@@ -3514,7 +3529,7 @@ function admAlumni(){
   return `<div class="adm-bar"><input class="adm-in" id="admQ" placeholder="Search name, company, degree" value="${esc(S.adq||'')}"><select class="adm-in" id="admF"><option value="">All professions</option>${FIELDS.map(x=>`<option value="${x[0]}" ${f===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><span class="adm-cnt">${rows.length} ${rows.length===1?'alum':'alumni'}</span></div>
     <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Alum</th><th>Works at</th><th>Degree</th><th class="r">Price / 15 min</th><th class="r">Calls</th><th class="r">Rating</th><th class="r">Bookings value</th><th>Status</th><th></th></tr></thead><tbody>
     ${rows.map(r=>`<tr class="click" data-alum="${r.a.id}"><td><span class="adm-who"><img src="${r.a.img}" alt=""><span><b>${esc(r.a.name)}</b><small>${(FIELDS.find(x=>x[0]===r.a.field)||[0,''])[1]}</small></span></span></td><td>${esc(r.a.role)}<small>${esc(r.a.co)}</small></td><td>${esc(r.a.course)}<small>${esc(r.a.uni)}</small></td>
-      <td class="r">${rupee(r.a.price)}</td><td class="r">${r.calls}${r.up?`<small>${r.up} upcoming</small>`:''}</td><td class="r">${r.a.rating?r.a.rating+' ★':'New'}</td><td class="r">${rupee(r.gmv)}</td><td><span class="adm-st ok">Live</span>${ADM.prices[r.a.id]?'<small>Price set by admin</small>':''}</td><td class="r"><button class="adm-btn" data-eprice="${r.a.id}">Edit price</button></td></tr>`).join('')}</tbody></table>${rows.length?'':`<div class="adm-empty in">No alumni match ${q?`“${esc(S.adq)}”`:'this filter'}. Try a different name, company or degree.</div>`}</div>`}
+      <td class="r">${rupee(r.a.price)}</td><td class="r">${r.calls}${r.up?`<small>${r.up} upcoming</small>`:''}</td><td class="r">${r.a.rating?r.a.rating+' ★':'New'}</td><td class="r">${rupee(r.gmv)}</td><td><span class="adm-st ok">Live</span>${ADM.prices[r.a.id]?'<small>Price set by admin</small>':''}${(ADM.acomm||{})[r.a.id]!=null?`<small>${pctFor(r.a.id)}% commission</small>`:''}</td><td class="r"><button class="adm-btn" data-eprice="${r.a.id}">Edit pricing</button></td></tr>`).join('')}</tbody></table>${rows.length?'':`<div class="adm-empty in">No alumni match ${q?`“${esc(S.adq)}”`:'this filter'}. Try a different name, company or degree.</div>`}</div>`}
 const ADM_BST={completed:['Completed','ok'],upcoming:['Upcoming','mu'],cancelled:['Cancelled','mu'],no_show:['No-show','wip'],refunded:['Refunded','bad']};
 function admBk(){
   const B=admBookings(),f=S.adb||'all',q=(S.adq2||'').toLowerCase(),pg=S.adp||1,PER=15;
@@ -3525,11 +3540,11 @@ function admBk(){
     <div class="adm-bar"><input class="adm-in" id="admQ2" placeholder="Search booking ID, learner or alum" value="${esc(S.adq2||'')}"><span class="adm-cnt">${L.length} ${L.length===1?'booking':'bookings'}</span></div>
     <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Booking</th><th>Learner</th><th>Alum</th><th>Call</th><th class="r">Learner paid</th><th class="r">GST incl.</th><th class="r">Commission</th><th>Status</th><th></th></tr></thead><tbody>
     ${P.map(b=>`<tr><td><b class="mono">${b.id}</b><small>${admFmt(b.date)} ${b.date.getFullYear()}</small></td><td>${esc(b.learner)}</td><td>${esc(b.alum)}<small>${esc(b.course)}</small></td><td><span class="nw">${admTm(b.at)}</span><small>${b.dur} min</small></td>
-      <td class="r">${rupee(b.paid)}</td><td class="r mu">${rp2(b.paid-b.paid/(1+GST))}</td><td class="r">${b.st==='completed'||b.st==='no_show'?rp2(commOf(b.paid)):'–'}</td><td>${admLive(b)?'<span class="adm-st live">● Live now</span>':`<span class="adm-st ${ADM_BST[b.st][1]}">${ADM_BST[b.st][0]}</span>`}</td><td class="r">${admLive(b)?`<button class="adm-btn join" data-ajoin="${b.id}">Join call</button>`:''}</td></tr>`).join('')}</tbody></table>${L.length?'':`<div class="adm-empty in">No bookings match ${q?`“${esc(S.adq2)}”`:'this filter'}. Search by booking ID, learner or alum name.</div>`}
+      <td class="r">${rupee(b.paid)}</td><td class="r mu">${rp2(b.paid-b.paid/(1+GST))}</td><td class="r">${b.st==='completed'||b.st==='no_show'?rp2(commOf(b.full,b.aid)):'–'}</td><td>${admLive(b)?'<span class="adm-st live">● Live now</span>':`<span class="adm-st ${ADM_BST[b.st][1]}">${ADM_BST[b.st][0]}</span>`}</td><td class="r">${admLive(b)?`<button class="adm-btn join" data-ajoin="${b.id}">Join call</button>`:''}</td></tr>`).join('')}</tbody></table>${L.length?'':`<div class="adm-empty in">No bookings match ${q?`“${esc(S.adq2)}”`:'this filter'}. Search by booking ID, learner or alum name.</div>`}
     <div class="adm-pg"><span>Page ${pg} of ${pages}</span><div><button class="btn-line" data-pg="${pg-1}" ${pg<=1?'disabled':''}>Previous</button><button class="btn-line" data-pg="${pg+1}" ${pg>=pages?'disabled':''}>Next</button></div></div></div>`}
 function admPay(){
   const PO=admPayouts(),f=S.adpo||'review',L=PO.filter(p=>p.st===f),c=k=>PO.filter(p=>p.st===k),run=PO.filter(p=>p.st==='review');
-  const tot=k=>rupee(r2(c(k).reduce((n,p)=>n+p.amt,0))),rt=rupee(r2(run.reduce((n,p)=>n+p.amt,0)));
+  const tot=k=>rupee(r2(c(k).reduce((n,p)=>n+p.net,0))),rt=rupee(r2(run.reduce((n,p)=>n+p.net,0)));
   return `<div class="adm-kpis three">
       <div class="adm-kpi"><span>Waiting for approval</span><b>${rt}</b><small class="mu">${run.length} ${run.length===1?'payout':'payouts'} · prepared ${run[0]?'Mon '+admFmt(admMon(run[0].pay)):'–'}</small></div>
       <div class="adm-kpi"><span>On hold</span><b>${tot('hold')}</b><small class="mu">No UPI ID added yet</small></div>
@@ -3538,7 +3553,7 @@ function admPay(){
     <div class="adm-seg">${[['review','To approve'],['hold','On hold'],['paid','Paid']].map(x=>`<button class="${f===x[0]?'on':''}" data-adpo="${x[0]}">${x[1]} <em>${c(x[0]).length}</em></button>`).join('')}</div>
     ${f==='review'&&L.length?`<div class="adm-bar adm-okbar"><span>Payouts are never sent automatically. Approving one sends it to the alum’s UPI ID straight away.</span><button class="btn-dark" data-pookall="1">Approve and pay all ${L.length} · ${tot('review')}</button></div>`:''}
     <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Payout</th><th>Alum</th><th>Pay date</th><th class="r">Calls</th><th class="r">Amount</th><th>Status</th><th>Invoice</th>${f==='paid'?'':'<th></th>'}</tr></thead><tbody>
-    ${L.slice(0,40).map(p=>`<tr><td><b class="mono">${p.id.split('-').slice(0,2).join('-')}</b></td><td>${esc(p.alum)}</td><td>Mon, ${admFmt(p.pay)}</td><td class="r">${p.calls}</td><td class="r"><b>${rupee(p.amt)}</b></td>
+    ${L.slice(0,40).map(p=>`<tr><td><b class="mono">${p.id.split('-').slice(0,2).join('-')}</b></td><td>${esc(p.alum)}</td><td>Mon, ${admFmt(p.pay)}</td><td class="r">${p.calls}</td><td class="r"><b>${rp2(p.net)}</b><small>TDS ${rp2(p.tds)}</small></td>
       <td><span class="adm-st ${p.st==='paid'?'ok':p.st==='hold'?'bad':p.st==='review'?'wip':'mu'}">${p.st==='paid'?'Paid':p.st==='hold'?'On hold · no UPI':'Needs approval'}</span></td><td><button class="adm-inv" data-inv="${p.id}">${ADI.doc}${admInvNo(p)}</button></td>${f==='paid'?'':`<td class="r">${p.st==='hold'?`<button class="adm-btn" data-remind="${esc(p.alum)}">Remind</button>`:`<button class="adm-btn dark" data-pook="${p.id}">Approve &amp; pay</button>`}</td>`}</tr>`).join('')}</tbody></table>
     ${L.length?'':'<div class="adm-empty in">Nothing here.</div>'}</div>`}
 function admSet(){
@@ -3548,24 +3563,36 @@ function admSet(){
     <div class="adm-cr"><label for="admComm">Commission rate</label><div class="adm-pct"><button class="adm-btn" id="cDn" aria-label="Lower by 1%">−</button><input id="admComm" inputmode="numeric" value="${pct}" aria-label="Commission rate in percent"><span>%</span><button class="adm-btn" id="cUp" aria-label="Raise by 1%">+</button></div><small>Allowed 0–50%</small></div>
     <div class="adm-ex" id="admEx"></div>
     <div class="adm-sbar"><button class="btn-dark" id="admCSave">Save commission</button><span class="adm-cnt">Alumni are emailed before a new rate starts</span></div></section>
-    <section class="adm-card adm-set"><div class="adm-ch"><h2>Change history</h2><span>Commission and alum price changes</span></div>
+    <section class="adm-card adm-set"><div class="adm-ch"><h2>Learner platform fee</h2><span>${PF().on?'On':'Off'} · for later, once we reach scale</span></div>
+    <p class="adm-sub">An optional fee added to what learners pay at checkout. It doesn’t change the alum’s price or earning. Off until the business decides the amount.</p>
+    <div class="adm-cr"><label class="as-chk"><input type="checkbox" id="pfOn" ${PF().on?'checked':''}> Charge a platform fee</label>
+      <select id="pfType" class="adm-in" aria-label="Fee type"><option value="flat" ${PF().type!=='pct'?'selected':''}>Flat amount (₹)</option><option value="pct" ${PF().type==='pct'?'selected':''}>Percentage of price (%)</option></select>
+      <div class="adm-pct"><input id="pfVal" inputmode="decimal" value="${PF().val||0}" aria-label="Fee value"></div></div>
+    <div class="adm-sbar"><button class="btn-line" id="pfSave">Save platform fee</button><span class="adm-cnt" id="pfEx"></span></div></section>
+    <section class="adm-card adm-set"><div class="adm-ch"><h2>TDS on payouts</h2><span>Deducted from every payout</span></div>
+    <p class="adm-sub">Tax deducted at source on each alum payout and shown on their statement. Set by Finance.</p>
+    <div class="adm-cr"><label for="tdsV">TDS rate</label><div class="adm-pct"><input id="tdsV" inputmode="decimal" value="${Math.round(TDS()*1000)/10}" aria-label="TDS rate in percent"><span>%</span></div><button class="btn-line" id="tdsSave">Save TDS rate</button></div></section>
+    <section class="adm-card adm-set"><div class="adm-ch"><h2>Change history</h2><span>Commission, price, fee and TDS changes</span></div>
     ${ADM.log.length?`<table class="adm-t sm"><thead><tr><th>When</th><th>Change</th><th>Reason</th></tr></thead><tbody>${ADM.log.slice().reverse().map(l=>`<tr><td class="nw">${admFmt(new Date(l.at))}</td><td>${esc(l.what)}</td><td>${esc(l.why||'–')}</td></tr>`).join('')}</tbody></table>`:'<div class="adm-empty in">No changes yet. Commission is 20%, the launch rate.</div>'}</section>`}
 function admExample(pct){const ex=149,fee=exGst(ex),cm=r2(fee*pct/100);return `<div><span>Learner pays</span><b>₹149.00</b></div><div><span>GST (18%)</span><b>${rp2(r2(ex-fee))}</b></div><div><span>YourDegree keeps</span><b>${rp2(cm)}</b></div><div><span>Alum earns</span><b>${rp2(r2(fee-cm))}</b></div><small>Example: a 15 min call at ₹149</small>`}
 function admPriceModal(id){
   const a=A.find(x=>x.id===id);if(!a)return;let v=a.price;const PMIN=99,PMAX=499,PSTEP=10;
-  $('#modalRoot').innerHTML=`<div class="scrim" id="scrim"><div class="modal adm-m adm-pm" role="dialog" aria-label="Edit price"><button class="ax" id="ax" aria-label="Close">${I.x}</button>
-    <div class="adm-mh"><img src="${a.img}" alt="" class="av"><div><h3>Edit price · ${esc(a.name)}</h3><p>${esc(a.role)} at ${esc(a.co)} · now ${rupee(a.price)} per 15 min</p></div></div>
+  $('#modalRoot').innerHTML=`<div class="scrim" id="scrim"><div class="modal adm-m adm-pm" role="dialog" aria-label="Edit pricing"><button class="ax" id="ax" aria-label="Close">${I.x}</button>
+    <div class="adm-mh"><img src="${a.img}" alt="" class="av"><div><h3>Edit pricing · ${esc(a.name)}</h3><p>${esc(a.role)} at ${esc(a.co)} · ${rupee(a.price)} per 15 min · ${pctFor(a.id)}% commission</p></div></div>
     <div class="adm-mb"><h4>New price per 15 minutes</h4><div class="adm-pct"><button class="adm-btn" id="pmDn" aria-label="Lower by ₹${PSTEP}">−</button><span>₹</span><input id="pmV" inputmode="numeric" value="${v}" aria-label="New price"><button class="adm-btn" id="pmUp" aria-label="Raise by ₹${PSTEP}">+</button></div>
     <p class="adm-hint" id="pmHint"></p>
-    <h4>Reason</h4><select id="pmWhy" class="adm-in"><option value="">Choose a reason</option><option>Alum asked us to change it</option><option>Price outside our guidelines for this degree</option><option>Correcting a mistake</option></select>
+    <h4>Commission for this alum</h4><div class="adm-cr"><select id="pmCm" class="adm-in" style="width:auto"><option value="">Default (${Math.round(COMM*100)}%)</option><option value="c" ${(ADM.acomm||{})[a.id]!=null?'selected':''}>Custom rate</option></select><div class="adm-pct"><input id="pmCv" inputmode="decimal" value="${pctFor(a.id)}" aria-label="Custom commission %"><span>%</span></div></div>
+    <h4>Reason</h4><select id="pmWhy" class="adm-in"><option value="">Choose a reason</option><option>Alum asked us to change it</option><option>Alum asked for a different commission</option><option>Price outside our guidelines for this degree</option><option>Correcting a mistake</option></select>
     <p class="adm-hint">Applies to new bookings. Upcoming bookings keep the price the learner paid. ${esc(a.first)} is emailed about the change.</p></div>
-    <div class="adm-mf"><button class="btn-line" id="pmNo">Cancel</button><button class="btn-dark" id="pmYes" disabled>Save price</button></div></div></div>`;
+    <div class="adm-mf"><button class="btn-line" id="pmNo">Cancel</button><button class="btn-dark" id="pmYes" disabled>Save pricing</button></div></div></div>`;
   document.body.style.overflow='hidden';
   const inp=$('#pmV'),why=$('#pmWhy'),yes=$('#pmYes'),hint=$('#pmHint');
-  const upd=()=>{const n=+inp.value;const ok=n>=PMIN&&n<=PMAX;hint.textContent=ok?`Learners pay ${rupee(n)} for 15 min · ${a.first} earns ${rp2(earnOf(n))} after GST and ${COMM_PCT}% commission`:`Enter a price from ₹${PMIN} to ₹${PMAX}`;hint.classList.toggle('err',!ok);yes.disabled=!ok||n===a.price||!why.value};
-  inp.oninput=upd;why.onchange=upd;$('#pmDn').onclick=()=>{inp.value=Math.max(PMIN,(+inp.value||PMIN)-PSTEP);upd()};$('#pmUp').onclick=()=>{inp.value=Math.min(PMAX,(+inp.value||PMIN)+PSTEP);upd()};upd();
+  const cmS=$('#pmCm'),cmV=$('#pmCv'),cr=()=>cmS.value?Math.max(0,Math.min(50,+cmV.value||0))/100:COMM;
+  const upd=()=>{const n=+inp.value;const ok=n>=PMIN&&n<=PMAX;cmV.disabled=!cmS.value;const r=cr(),e=r2(exGst(n)*(1-r));hint.textContent=ok?`Learners pay ${rupee(n)} for 15 min · ${a.first} earns ${rp2(e)} after GST and ${Math.round(r*1000)/10}% commission, before TDS`:`Enter a price from ₹${PMIN} to ₹${PMAX}`;hint.classList.toggle('err',!ok);const cur=(ADM.acomm||{})[a.id];const chg=n!==a.price||(cmS.value?cur!==r:cur!=null);yes.disabled=!ok||!chg||!why.value};
+  inp.oninput=upd;why.onchange=upd;cmS.onchange=upd;cmV.oninput=upd;$('#pmDn').onclick=()=>{inp.value=Math.max(PMIN,(+inp.value||PMIN)-PSTEP);upd()};$('#pmUp').onclick=()=>{inp.value=Math.min(PMAX,(+inp.value||PMIN)+PSTEP);upd()};upd();
   $('#ax').onclick=closeModal;$('#pmNo').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
-  yes.onclick=()=>{const n=+inp.value;ADM.log.push({at:Date.now(),what:`${a.name}: price ${rupee(a.price)} → ${rupee(n)} per 15 min`,why:why.value});ADM.prices[a.id]=n;a.price=n;saveAdm();closeModal();toast(`Price updated · ${a.first} notified`);Admin('alumni')}}
+  yes.onclick=()=>{const n=+inp.value;ADM.acomm=ADM.acomm||{};const old=pctFor(a.id);if(n!==a.price){ADM.log.push({at:Date.now(),what:`${a.name}: price ${rupee(a.price)} → ${rupee(n)} per 15 min`,why:why.value});ADM.prices[a.id]=n;a.price=n}
+    if(cmS.value){ADM.acomm[a.id]=cr()}else delete ADM.acomm[a.id];saveAdm();const nw=pctFor(a.id);if(nw!==old){ADM.log.push({at:Date.now(),what:`${a.name}: commission ${old}% → ${nw}%`,why:why.value});saveAdm()}closeModal();toast(`Pricing updated · ${a.first} notified`);Admin('alumni')}}
 function admWire(tab){
   const all=(x,f)=>document.querySelectorAll(x).forEach(f), re=()=>Admin(tab);
   const tip=$('#admTip');
@@ -3576,14 +3603,14 @@ function admWire(tab){
   all('[data-adb]',b=>b.onclick=()=>{S.adb=b.dataset.adb;S.adp=1;re()});
   all('[data-pg]',b=>b.onclick=()=>{S.adp=+b.dataset.pg;re();scrollTo(0,0)});
   all('[data-adpo]',b=>b.onclick=()=>{S.adpo=b.dataset.adpo;re()});
-  const pok=(ids)=>{const P=admPayouts().filter(x=>ids.includes(x.id));if(!P.length)return;const amt=r2(P.reduce((n,x)=>n+x.amt,0));
+  const pok=(ids)=>{const P=admPayouts().filter(x=>ids.includes(x.id));if(!P.length)return;const amt=r2(P.reduce((n,x)=>n+x.net,0));
     $('#modalRoot').innerHTML=`<div class="scrim" id="scrim"><div class="modal adm-m adm-pm" role="dialog" aria-label="Approve payout"><button class="ax" id="ax" aria-label="Close">${I.x}</button>
       <div class="adm-mh"><div><h3>${P.length===1?`Pay ${esc(P[0].alum)} ${rp2(amt)}?`:`Pay ${P.length} alumni ${rp2(amt)}?`}</h3><p>${P.length===1?`${P[0].calls} ${P[0].calls===1?'call':'calls'} · week of ${admFmt(admMon(new Date(P[0].pay.getTime()-7*864e5)))}`:'Each payout goes to the alum’s UPI ID'}</p></div></div>
-      <div class="adm-mb"><div class="adm-pay-l">${P.slice(0,6).map(x=>`<div><span>${esc(x.alum)}<small>${x.calls} ${x.calls===1?'call':'calls'} · invoice ${admInvNo(x)}</small></span><b>${rp2(x.amt)}</b></div>`).join('')}${P.length>6?`<div class="mu"><span>and ${P.length-6} more</span></div>`:''}</div>
-      <p class="adm-hint">The money is sent by RazorpayX as soon as you approve. This can’t be undone. Alumni get their statement and invoice by email.</p></div>
+      <div class="adm-mb"><div class="adm-pay-l">${P.slice(0,6).map(x=>`<div><span>${esc(x.alum)}<small>${x.calls} ${x.calls===1?'call':'calls'} · invoice ${admInvNo(x)}</small></span><b>${rp2(x.net)}</b></div>`).join('')}${P.length>6?`<div class="mu"><span>and ${P.length-6} more</span></div>`:''}</div>
+      <p class="adm-hint">Amounts are after TDS. The money is sent by RazorpayX as soon as you approve. This can’t be undone. Alumni get their statement and invoice by email.</p></div>
       <div class="adm-mf"><button class="btn-line" id="pkNo">Cancel</button><button class="btn-dark" id="pkYes">Approve and pay ${rp2(amt)}</button></div></div></div>`;
     document.body.style.overflow='hidden';$('#ax').onclick=closeModal;$('#pkNo').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
-    $('#pkYes').onclick=()=>{P.forEach(x=>{ADM.paid[x.id]=1;ADM.log.push({at:Date.now(),what:`Approved and paid ${x.id.split('-').slice(0,2).join('-')} · ${x.alum} · ${rp2(x.amt)}`,why:'Weekly payout'})});saveAdm();closeModal();toast(P.length>1?`${P.length} payouts sent · ${rp2(amt)}`:`${rp2(amt)} sent to ${P[0].alum.split(' ')[0]} by UPI`);re()}};
+    $('#pkYes').onclick=()=>{P.forEach(x=>{ADM.paid[x.id]=1;ADM.log.push({at:Date.now(),what:`Approved and paid ${x.id.split('-').slice(0,2).join('-')} · ${x.alum} · ${rp2(x.net)} (TDS ${rp2(x.tds)})`,why:'Weekly payout'})});saveAdm();closeModal();toast(P.length>1?`${P.length} payouts sent · ${rp2(amt)}`:`${rp2(amt)} sent to ${P[0].alum.split(' ')[0]} by UPI`);re()}};
   all('[data-pook]',b=>b.onclick=e=>{e.stopPropagation();pok([b.dataset.pook])});
   all('[data-pookall]',b=>b.onclick=()=>pok(admPayouts().filter(p=>p.st==='review').map(p=>p.id)));
   all('[data-markpaid]',b=>b.onclick=e=>{e.stopPropagation();ADM.paid[b.dataset.markpaid]=1;saveAdm();toast('Marked as paid');re()});
@@ -3595,6 +3622,9 @@ function admWire(tab){
   const ci=$('#admComm');if(ci){const ex=$('#admEx'),cl=v=>Math.max(0,Math.min(50,Math.round(+v||0))),u=()=>{ex.innerHTML=admExample(cl(ci.value))};u();ci.oninput=u;
     $('#cDn').onclick=()=>{ci.value=cl(ci.value)-1<0?0:cl(ci.value)-1;u()};$('#cUp').onclick=()=>{ci.value=Math.min(50,cl(ci.value)+1);u()};
     $('#admCSave').onclick=()=>{const n=cl(ci.value);if(n===Math.round(COMM*100)){toast('No change to save');return}ADM.log.push({at:Date.now(),what:`Commission ${Math.round(COMM*100)}% → ${n}%`,why:'Applies to new bookings'});ADM.comm=n/100;COMM=n/100;COMM_PCT=n;saveAdm();toast(`Commission set to ${n}% · alumni will be emailed`);re()}}
+  const pfS=$('#pfSave');if(pfS){const ex=()=>{const on=$('#pfOn').checked,t=$('#pfType').value,v=+$('#pfVal').value||0,f=on?(t==='pct'?Math.round(149*v/100):Math.round(v)):0;$('#pfEx').textContent=on?`On a ₹149 call learners would pay ₹${149+f}`:'Learners pay the alum’s price only'};['#pfOn','#pfType','#pfVal'].forEach(x=>{$(x).oninput=ex;$(x).onchange=ex});ex();
+    pfS.onclick=()=>{const f={on:$('#pfOn').checked,type:$('#pfType').value,val:Math.max(0,+$('#pfVal').value||0)};ADM.pf=f;ADM.log.push({at:Date.now(),what:`Platform fee ${f.on?(f.type==='pct'?f.val+'%':'₹'+f.val):'off'}`,why:'Applies to new bookings'});saveAdm();toast(f.on?'Platform fee on for new bookings':'Platform fee off');re()}}
+  const tS=$('#tdsSave');if(tS)tS.onclick=()=>{const v=Math.max(0,Math.min(30,+$('#tdsV').value||0));ADM.log.push({at:Date.now(),what:`TDS ${Math.round(TDS()*1000)/10}% → ${v}%`,why:'Set by Finance'});ADM.tds=v/100;saveAdm();toast(`TDS set to ${v}%`);re()};
   all('[data-remind]',b=>b.onclick=()=>toast(`Reminder sent to ${b.dataset.remind} to add a UPI ID`));
   const q=$('#admQ');if(q)q.oninput=()=>{S.adq=q.value;clearTimeout(admWire.t);admWire.t=setTimeout(()=>{re();const n=$('#admQ');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
   const q2=$('#admQ2');if(q2)q2.oninput=()=>{S.adq2=q2.value;S.adp=1;clearTimeout(admWire.t);admWire.t=setTimeout(()=>{re();const n=$('#admQ2');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
@@ -3670,7 +3700,7 @@ function AlumSettings(){
         <p class="pmsg" id="pMsg">${pmsg}</p>
         <div class="as-sug">Suggested ${[99,149,199].map(v=>`<button data-pv="${v}" class="${+c.price===v?'on':''}">₹${v}</button>`).join('')}</div>`)}
       ${row('Call lengths','Learners can pick any length up to your longest call. Tap to set the longest.',`<div class="lens">${[15,30,45,60].map(d=>`<button class="${d<=c.maxDur?'on':''}" data-md="${d}"><i>${I.check||'✓'}</i><span>${d} min</span><b>${rupee(Math.round((c.price||0)*d/15))}</b></button>`).join('')}</div>`)}
-      <div class="as-note">Learners pay this price, including GST. You earn <b>${rp2(earnOf(+c.price||0))}</b> per 15 minutes after GST and YourDegree’s ${COMM_PCT}% commission on the session fee.</div>`,
+      <div class="as-note">Learners pay this price, including GST. You earn <b>${rp2(earnOf(+c.price||0,'me'+u.phone))}</b> per 15 minutes after GST and YourDegree’s ${pctFor('me'+u.phone)}% commission on the session fee, before TDS. Want a different commission? Contact Help &amp; support.</div>`,
     avail:()=>`
       ${row('Days you take calls','',`<div class="days">${DAYS.map(([d,n])=>`<button class="${c.off.includes(d)?'':'on'}" data-day="${d}" aria-pressed="${!c.off.includes(d)}">${n}</button>`).join('')}</div>${c.off.length===7?'<p class="aerr">Pick at least one day</p>':''}`)}
       ${row('Time slots',`Same slots on every day you’re available. Times in IST.<br><span class="as-cnt">${c.slots.length} selected</span>`,GROUPS.map(([g,l])=>`<div class="sgrp"><div class="sg">${g}</div><div class="slotg">${l.map(sl=>`<button class="${c.slots.includes(sl)?'on':''}" data-sl="${sl}">${sl.replace(/^0/,'')}</button>`).join('')}</div></div>`).join('')+(c.slots.length?'':'<p class="aerr">Pick at least one time slot</p>'))}`,
@@ -3678,7 +3708,7 @@ function AlumSettings(){
       ${row('How learners book','',`<div class="radios">${[[true,'Instant booking','Learners book any open slot straight away'],[false,'Approve each request','You accept or decline within your reply time']].map(([v,t,d])=>`<button class="${c.instant===v?'on':''}" data-inst="${v}" role="radio" aria-checked="${c.instant===v}"><i></i><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`)}
       ${row('Minimum notice','How soon before a call learners can book it.',`<select class="ain" id="asNotice">${[1,3,6,12,24].map(h=>`<option value="${h}" ${c.notice===h?'selected':''}>${h} hour${h>1?'s':''}</option>`).join('')}</select>`)}`,
     book:()=>{if(!u.sess){u.sess=seedSess(u);saveUser()}const me='me'+u.phone;
-      S.bookings.filter(b=>b.aid===me&&!u.sess.some(x=>x.id===b.id)).forEach(b=>u.sess.push({id:b.id,who:b.by||'Learner',ctx:'Booked on Alumni Connect',note:'',date:b.date,slot:b.slot,dur:b.dur,amt:earnOf(b.paid),gross:b.paid,st:'up'}));
+      S.bookings.filter(b=>b.aid===me&&!u.sess.some(x=>x.id===b.id)).forEach(b=>u.sess.push({id:b.id,who:b.by||'Learner',ctx:'Booked on Alumni Connect',note:'',date:b.date,slot:b.slot,dur:b.dur,amt:earnOf(b.paid-(b.pfee||0),me),gross:b.paid-(b.pfee||0),st:'up'}));
       const up=u.sess.filter(x=>x.st==='up'&&new Date(x.date)>=today).sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
       const pend=u.sess.filter(x=>x.st==='req'||x.st==='rs'), done=u.sess.filter(x=>x.st==='done').length;
       const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase(), hue=n=>[...n].reduce((t,ch)=>t+ch.charCodeAt(0),0)%360;
@@ -3706,7 +3736,7 @@ function AlumSettings(){
       ${row('Payout history','Tap a payout for its calls, bank reference and statement.',paid.length?Object.values(M).map(m=>`<div class="po-g"><div class="po-gh"><b>${MON[m.d.getMonth()]} ${m.d.getFullYear()}</b><span>${rupee(m.list.reduce((t,g)=>t+g.amt,0))} · ${m.list.reduce((t,g)=>t+g.calls.length,0)} calls</span></div><div class="po-list">${m.list.map(prow).join('')}</div></div>`).join('')
         :`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}
       ${row('Payout method','We send your earnings to this UPI ID.',`<input class="ain" id="asUpi" placeholder="yourname@bank" value="${esc(c.upi||'')}" autocomplete="off" aria-label="UPI ID">${upiOk()?(c.upi?'<p class="as-ok">✓ Payouts go to this UPI ID</p>':'<p class="as-warn">Add a UPI ID so we can pay you for completed calls</p>'):'<p class="aerr">Enter a valid UPI ID, like yourname@bank</p>'}`)}
-      ${row('How payouts work','',`<ul class="payw"><li><b>Every Monday</b><span>for calls from the week before (Mon–Sun)</span></li><li><b>${COMM_PCT}% commission</b><span>on each session fee, excluding GST</span></li><li><b>No-shows are paid</b><span>if the learner doesn’t join, you still earn</span></li><li><b>Cancelled calls aren’t paid</b><span>the learner gets a full refund</span></li></ul>`)}`},
+      ${row('How payouts work','',`<ul class="payw"><li><b>Every Monday</b><span>for calls from the week before (Mon–Sun)</span></li><li><b>${pctFor('me'+u.phone)}% commission</b><span>on each session fee, excluding GST · TDS deducted at payout</span></li><li><b>No-shows are paid</b><span>if the learner doesn’t join, you still earn</span></li><li><b>Cancelled calls aren’t paid</b><span>the learner gets a full refund</span></li></ul>`)}`},
     work:()=>{const r=ob.role,e=ob.edu,yrs=sel=>Array.from({length:30},(_,i)=>2026-i).map(y=>`<option ${sel==y?'selected':''}>${y}</option>`).join('');
       const np=needProof().length;
       return `
