@@ -1761,6 +1761,19 @@ button.hx-amt:hover small{text-decoration:underline}
   .bc2-l{border:1px solid #dfe1e6;background:#fff}
   .bc2 .yd-cta{grid-column:1/-1;grid-row:1;justify-content:center;margin:0;height:46px}
 }
+
+/* roomier pending cards on desktop: info row + action footer */
+@media (min-width:861px){
+  .bc.bq,.bc.bw{grid-template-columns:minmax(220px,1fr) auto minmax(260px,320px);grid-template-areas:"who resch st" "acts acts acts";column-gap:40px;row-gap:0;padding:22px 24px 0;align-items:center}
+  .bc.bw{grid-template-areas:"who time st" "acts acts acts"}
+  .bc.bw>.bc-top{grid-area:who}.bc.bw .bc-time{grid-area:time}.bc.bw .bst{grid-area:st}
+  .bc.bq .resch{gap:28px}
+  .bc.bq .bc-acts,.bc.bw .bc-acts{grid-area:acts;display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:20px -24px 0;padding:14px 24px;border-top:1px solid #eef0f2;background:#fafafa;border-radius:0 0 18px 18px}
+  .bc.bq .bc-acts>*,.bc.bw .bc-acts>*{flex:none;height:44px;padding:0 22px;font-size:15px}
+  .bc.bq .demo-ap{grid-area:acts;justify-self:start;align-self:center;margin:20px 0 0;position:relative;z-index:1}
+  .bc.bq,.bc.bw{overflow:hidden}
+  .bst .note{line-height:19px}
+}
 </style>
 </head>
 <body>
