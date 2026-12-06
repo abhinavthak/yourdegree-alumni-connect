@@ -1896,6 +1896,36 @@ body.obx-on #app{padding:0}
   .obx-fr{padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
   .obx-cta{height:48px;padding:0 24px}
 }
+
+/* homepage · alumni distribution */
+.dist{padding-top:72px}
+.dist-h p{margin:8px 0 28px;color:#6b6e75;font-size:16px}
+.dist-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.dist-c{border:1px solid #e5e7eb;border-radius:20px;padding:24px 24px 16px;background:#fff}
+.dist-ch{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dist-ch h3{margin:0;font-size:18px;font-weight:600;color:#1a202c}
+.dist-ch span{font-size:13.5px;color:#6b6e75}
+.dist-r{display:grid;grid-template-columns:32px 132px 1fr 72px;align-items:center;gap:12px;width:100%;padding:8px;margin:0 -8px;width:calc(100% + 16px);border-radius:12px;text-align:left;cursor:pointer}
+.dist-r:hover,.dist-r:focus-visible{background:#f7f7f8;outline:0}
+.dist-r img{width:32px;height:32px;object-fit:contain}
+.dist-l{font-size:15px;color:#1a202c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dist-t{height:10px;display:block;background:#f2f2f3;border-radius:0 4px 4px 0}
+.dist-t i{display:block;height:100%;background:#1a202c;border-radius:0 4px 4px 0;transition:width .5s ease}
+.dist-r:hover .dist-t i{background:#000}
+.dist-v{text-align:right;font-size:15px;color:#1a202c;white-space:nowrap}
+.dist-v small{color:#6b6e75;font-size:13px;margin-left:2px}
+.dist-none{margin:12px 0 4px;padding-top:12px;border-top:1px solid #eef0f2;font-size:13px;line-height:19px;color:#6b6e75}
+.dist-tip{position:fixed;z-index:60;pointer-events:none;background:#1a202c;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);min-width:150px}
+.dist-tip b{display:block;font-size:14px}.dist-tip span{display:block}.dist-tip small{display:block;color:#b8bac0;margin-top:2px}
+@media (max-width:860px){
+  .dist{padding-top:48px}.dist-h p{font-size:14.5px;margin-bottom:20px}
+  .dist-g{grid-template-columns:1fr;gap:16px}
+  .dist-c{padding:18px 16px 12px;border-radius:18px}
+  .dist-ch{flex-direction:column;gap:2px}
+  .dist-r{grid-template-columns:28px 120px 1fr 54px;gap:8px}
+  .dist-r img{width:28px;height:28px}.dist-l{font-size:14px}.dist-v{font-size:14px}.dist-v small{font-size:12px}
+  .dist-tip{display:none}
+}
 </style>
 </head>
 <body>
@@ -2138,6 +2168,12 @@ const FAQS=[
  ['How do I join my call?','Once you book, we send the call details to your phone and email. You can also add the call to your calendar and see it any time under My Booking.'],
  ['What can I ask?','Anything about the programme: fees, exams, live classes, faculty, placements, recognition, or balancing work and study. Each profile lists the topics that alum can help with.']
 ];
+function distCard(t,sub,rows,kind){
+  const tot=rows.reduce((n,r)=>n+r[3],0)||1, live=rows.filter(r=>r[3]>0).sort((a,b)=>b[3]-a[3]), none=rows.filter(r=>!r[3]), mx=Math.max(1,...live.map(r=>r[3]));
+  return `<div class="dist-c"><div class="dist-ch"><h3>${t}</h3><span>${sub}</span></div>
+    <div class="dist-rows" role="list">${live.map(r=>{const pc=Math.round(r[3]/tot*100);return `<button class="dist-r" role="listitem" data-dk="${kind}" data-dv="${esc(r[0])}" data-tip="${esc(r[1])}|${r[3]}|${pc}" aria-label="${esc(r[1])}: ${r[3]} alumni, ${pc}%. Show them">
+      <img src="${r[2]}" alt=""><span class="dist-l">${esc(r[1])}</span><span class="dist-t"><i style="width:${Math.max(4,r[3]/mx*100)}%"></i></span><span class="dist-v"><b>${r[3]}</b> <small>${pc}%</small></span></button>`}).join('')}</div>
+    ${none.length?`<p class="dist-none">No alumni yet in ${none.map(r=>esc(r[1])).join(', ')}</p>`:''}</div>`}
 function Home(){
   const rec=filtered(blankF(),'').slice(0,8);
   $('#app').innerHTML=`
@@ -2166,6 +2202,12 @@ function Home(){
       <div class="scroller" id="jf">${FIELDS.map(x=>`<button class="deg jf" data-field="${x[0]}"><img src="img/job-${x[0]}.png" alt=""><b>${x[1]}</b></button>`).join('')}</div>
       <div class="below">${arrows('jf')}</div>
     </section>
+    <section class="block dist" aria-labelledby="distH">
+      <div class="dist-h"><h2 class="h2" id="distH">Who you can talk to</h2><p>${A.length} verified alumni, by what they do today and the degree they studied. Tap a bar to see them.</p></div>
+      <div class="dist-g">${distCard('By profession','What alumni do today',FIELDS.map(f=>[f[0],f[1],`img/job-${f[0]}.png`,A.filter(a=>a.field===f[0]).length]),'field')}
+      ${distCard('By degree','The course they studied',Object.values(COURSES).flat().map(c=>[c[0],c[0],`img/deg-${c[2]}.png`,A.filter(a=>a.course===c[0]).length]),'course')}</div>
+      <div class="dist-tip" id="distTip" role="tooltip" hidden></div>
+    </section>
     <section class="block" style="padding:94px 0 90px">
       <div class="rowhead rh-rec" style="margin-top:20px"><h2 class="h2">Recommended to meet</h2><div style="display:flex;gap:22px;align-items:center">${arrows('rc')}<a class="ulink" href="#/browse">See All</a></div></div>
       <div class="scroller" id="rc">${rec.map(a=>`
@@ -2184,6 +2226,13 @@ function Home(){
   document.querySelectorAll('.deg[data-course]').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.courses=[b.dataset.course];S.q='';location.hash='#/browse'});
   document.querySelectorAll('.deg[data-field]').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.fields=[b.dataset.field];S.q='';location.hash='#/browse'});
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash='#/alumni/'+b.dataset.go);
+  {const tip=$('#distTip');
+   document.querySelectorAll('.dist-r').forEach(b=>{
+    b.onclick=()=>{S.f=blankF();if(b.dataset.dk==='field')S.f.fields=[b.dataset.dv];else S.f.courses=[b.dataset.dv];S.q='';location.hash='#/browse'};
+    const show=e=>{const [n,c,pc]=b.dataset.tip.split('|');tip.innerHTML=`<b>${n}</b><span>${c} alumni · ${pc}% of all</span><small>Click to see them</small>`;tip.hidden=false;
+      const r=b.getBoundingClientRect(),x=e&&e.clientX?e.clientX:r.left+r.width/2;tip.style.left=Math.min(innerWidth-tip.offsetWidth-12,Math.max(12,x-tip.offsetWidth/2))+'px';tip.style.top=(r.top-tip.offsetHeight-8)+'px'};
+    b.onmousemove=show;b.onfocus=()=>show();b.onmouseleave=b.onblur=()=>{tip.hidden=true}});
+   addEventListener('scroll',()=>{if(tip)tip.hidden=true},{passive:true,once:true})}
   wireArrows();
 }
 function arrows(id){return `<div class="arrows" data-for="${id}"><button data-d="-1" aria-label="Previous">${I.l}</button><button data-d="1" aria-label="Next">${I.r}</button></div>`}
