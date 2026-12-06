@@ -1979,6 +1979,114 @@ body.obx-on #app{padding:0}
   .ig-x img{width:36px;height:36px}.ig-x small{font-size:12px}
   .ig-tip{display:none}
 }
+
+/* ===== admin dashboard ===== */
+.adm a{text-decoration:none!important;color:inherit}
+body.adm-on header.top,body.adm-on footer.yf,body.adm-on nav.main{display:none!important}
+body.adm-on{background:#f7f7f8}
+.adm{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;color:#1a202c}
+.adm-side{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid #ececee;padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.adm-logo{display:flex;align-items:center;gap:12px;padding:0 8px}
+.adm-logo img{height:32px}.adm-logo span{font-size:14px;font-weight:600;line-height:17px;border-left:1px solid #e5e7eb;padding-left:12px}.adm-logo small{display:block;font-size:12px;font-weight:500;color:#6b6e75}
+.adm-side nav{display:grid;gap:4px}
+.adm-side nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:500;color:#4a5568}
+.adm-side nav a svg{width:20px;height:20px;flex:none}
+.adm-side nav a:hover{background:#f4f4f5;color:#1a202c}
+.adm-side nav a.on{background:#f2f2f3;color:#1a202c;font-weight:600}
+.adm-side nav a span{flex:1}
+.adm-side nav em{font-style:normal;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:#1a202c;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.adm-exit{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:14px;color:#4a5568;border-radius:12px}.adm-exit:hover{background:#f4f4f5}.adm-exit svg{width:18px;height:18px}
+.adm-main{padding:32px 40px 64px;min-width:0}
+.adm-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.adm-top h1{font-family:var(--yd-disp,"Cal Sans",system-ui);font-size:30px;font-weight:600;margin:0}
+.adm-top p{margin:4px 0 0;font-size:14px;color:#6b6e75}
+.adm-demo{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#fff7e6;color:#8a5a00}
+.adm-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}.adm-kpis.three{grid-template-columns:repeat(3,1fr);margin-bottom:24px}
+.adm-kpi{background:#fff;border:1px solid #ececee;border-radius:18px;padding:18px 20px}
+.adm-kpi>span{display:block;font-size:13.5px;color:#6b6e75}
+.adm-kpi>b{display:block;font-family:var(--yd-disp,inherit);font-size:28px;font-weight:600;margin:6px 0 4px;letter-spacing:-.2px}
+.adm-kpi small{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600}.adm-kpi small svg{width:16px;height:16px}
+.adm-kpi small.up{color:#1a7f4b}.adm-kpi small.dn{color:#b42318}.adm-kpi small i{font-style:normal;font-weight:400;color:#6b6e75;margin-left:4px}
+.adm-kpi small.mu{font-weight:400;color:#6b6e75}
+.adm-row2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px}
+.adm-card{background:#fff;border:1px solid #ececee;border-radius:18px;padding:20px 22px}
+.adm-card.flush{padding:0;overflow:hidden;overflow-x:auto}
+.adm-ch{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.adm-ch h2{font-size:17px;font-weight:600;margin:0}.adm-ch span{font-size:13px;color:#6b6e75}
+.adm-chart{position:relative;height:200px;margin-left:28px}
+.adm-gl span{position:absolute;left:0;right:0;border-top:1px dashed #e1e2e6}.adm-gl span:last-child{border-top:1px solid #c9cbd0}
+.adm-gl em{position:absolute;left:-28px;top:-8px;width:20px;text-align:right;font-style:normal;font-size:11.5px;color:#8a8d93}
+.adm-cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
+.adm-col{height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:default}
+.adm-col i{display:block;width:60%;max-width:28px;background:#c4c7cd;border-radius:4px 4px 0 0;transition:background .15s}
+.adm-col i.cur,.adm-col:hover i{background:#1a202c}
+.adm-xl{display:grid;grid-template-columns:repeat(12,1fr);margin:8px 0 0 28px}.adm-xl span{font-size:11.5px;color:#8a8d93;text-align:center;white-space:nowrap}
+.adm-tip{position:fixed;z-index:60;pointer-events:none;background:#1a202c;color:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:17px}.adm-tip b{display:block;font-size:14px}.adm-tip small{color:#c4c7cd}
+.adm-out{display:grid;gap:16px;margin-top:4px}
+.adm-out>div{display:grid;grid-template-columns:110px 1fr 64px;align-items:center;gap:12px;font-size:14px}
+.adm-out .lb{display:flex;align-items:center;gap:8px}.adm-out .lb i{width:8px;height:8px;border-radius:50%}
+.adm-out .tr{height:8px;border-radius:4px;background:#f2f2f3;overflow:hidden}.adm-out .tr b{display:block;height:100%;border-radius:0 4px 4px 0}
+.adm-out .v{text-align:right;font-weight:600}.adm-out .v small{display:block;font-weight:400;font-size:12px;color:#6b6e75}
+.adm-att{display:flex;align-items:center;gap:14px;padding:14px 4px;border-top:1px solid #f0f0f2}.adm-att:first-of-type{border-top:0;padding-top:4px}
+.adm-att .ic{width:40px;height:40px;border-radius:12px;background:#f4f4f5;display:grid;place-items:center;flex:none}.adm-att .ic svg{width:20px;height:20px}
+.adm-att div{flex:1;min-width:0}.adm-att b{display:block;font-size:15px;font-weight:600}.adm-att small{font-size:13px;color:#6b6e75}
+.adm-att em{font-style:normal;font-size:14px;font-weight:600;white-space:nowrap}.adm-att:hover em{text-decoration:underline}
+.adm-t{width:100%;border-collapse:collapse;font-size:14px}
+.adm-t th{text-align:left;font-size:12.5px;font-weight:600;color:#6b6e75;padding:12px 16px;border-bottom:1px solid #ececee;background:#fafafa;white-space:nowrap}
+.adm-t td{padding:14px 16px;border-bottom:1px solid #f0f0f2;vertical-align:middle}
+.adm-t tr:last-child td{border-bottom:0}
+.adm-t td small{display:block;font-size:12.5px;color:#6b6e75;margin-top:2px}
+.adm-t .r{text-align:right}.adm-t .mu{color:#6b6e75}.adm-t .mono{font-weight:600;font-variant-numeric:tabular-nums}
+.adm-t tr.click{cursor:pointer}.adm-t tr.click:hover td{background:#fafafa}
+.adm-t.sm th{background:none;padding:0 0 8px;border-bottom:1px solid #ececee}.adm-t.sm td{padding:10px 0}.adm-t.sm .r{padding-left:12px}
+.adm-who{display:flex;align-items:center;gap:12px}.adm-who img,.adm-who .av{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:#eceef1}
+.adm-who .av,.adm-mh .av{display:grid;place-items:center;font-size:13px;font-weight:600;color:#1a202c}
+.adm-who b{font-weight:600}.adm-tag{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:#f2f2f3;margin-left:4px}
+.adm-pf{display:inline-flex;align-items:center;gap:4px;font-size:13px;margin-right:10px;color:#4a5568}.adm-pf svg{width:15px;height:15px}
+.adm-btn{height:34px;padding:0 14px;border-radius:999px;border:1px solid #dfe1e6;background:#fff;font-size:13.5px;font-weight:500;white-space:nowrap}.adm-btn:hover{border-color:#1a202c}
+.adm-st{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.adm-st.ok{background:#e9f7ef;color:#1a7f4b}.adm-st.wip{background:#fff7e6;color:#8a5a00}.adm-st.bad{background:#fef3f2;color:#b42318}.adm-st.mu{background:#f2f2f3;color:#4a5568}
+.adm-seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#ececee;border-radius:999px;padding:4px;margin-bottom:16px}
+.adm-seg button{height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;color:#4a5568}
+.adm-seg button em{font-style:normal;font-size:12px;color:#8a8d93;margin-left:4px}
+.adm-seg button.on{background:#fff;color:#1a202c;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.adm-bar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.adm-in{height:42px;border:1px solid #dfe1e6;border-radius:12px;padding:0 14px;font-size:14.5px;background:#fff;font-family:inherit;min-width:0}
+input.adm-in{flex:0 1 360px}
+.adm-cnt{margin-left:auto;font-size:13.5px;color:#6b6e75}
+.adm-pg{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid #ececee;font-size:13.5px;color:#6b6e75}.adm-pg div{display:flex;gap:8px}.adm-pg .btn-line{height:36px;padding:0 14px;font-size:13.5px}
+.adm-empty{background:#fff;border:1px dashed #d0d2d7;border-radius:18px;padding:40px;text-align:center;color:#6b6e75}.adm-empty.in{border:0;border-radius:0}
+.adm-m{width:560px;max-width:100%;position:relative}
+.adm-mh{display:flex;align-items:center;gap:14px;padding:24px 28px 16px;border-bottom:1px solid #f0f0f2}
+.adm-mh .av{width:48px;height:48px;border-radius:50%;background:#eceef1;font-size:16px}
+.adm-mh h3{margin:0;font-size:19px}.adm-mh p{margin:2px 0 0;font-size:13px;color:#6b6e75}
+.adm-mb{padding:8px 28px 20px;overflow-y:auto}
+.adm-mb h4{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#6b6e75;margin:20px 0 10px}
+.adm-mb dl{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin:0 0 12px;font-size:14.5px}.adm-mb dt{color:#6b6e75}.adm-mb dd{margin:0}
+.adm-doc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #ececee;border-radius:12px;font-size:14px}.adm-doc>svg{width:20px;height:20px;flex:none}.adm-doc div{flex:1}.adm-doc small{display:block;color:#6b6e75;font-size:12.5px}
+.adm-doc.miss{color:#b42318;background:#fef3f2;border-color:#f5d0cc}
+.adm-chk{display:grid;gap:10px}.adm-chk label{display:flex;gap:10px;align-items:center;font-size:14.5px;cursor:pointer}.adm-chk input{width:18px;height:18px;accent-color:#1a202c}
+.adm-rej select{width:100%;height:44px;border:1px solid #dfe1e6;border-radius:12px;padding:0 12px;font-size:14.5px;font-family:inherit}
+.adm-res{margin-top:20px;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px}.adm-res svg{width:18px;height:18px}
+.adm-res.approved{background:#e9f7ef;color:#1a7f4b}.adm-res.rejected{background:#fff7e6;color:#8a5a00}
+.adm-mf{display:flex;justify-content:flex-end;gap:10px;padding:14px 28px;border-top:1px solid #f0f0f2}
+.adm-mf .btn-line.warn{border-color:#b42318;color:#b42318}
+@media (max-width:1100px){.adm-kpis{grid-template-columns:1fr 1fr}.adm-row2{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .adm{grid-template-columns:1fr}
+  .adm-side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:8px;border-right:0;border-bottom:1px solid #ececee;overflow-x:auto;scrollbar-width:none}
+  .adm-side::-webkit-scrollbar{display:none}
+  .adm-logo span,.adm-exit span{display:none}.adm-logo{padding:0 4px}.adm-logo img{height:26px}
+  .adm-side nav{display:flex;gap:4px}.adm-side nav a{height:38px;padding:0 12px;font-size:14px;white-space:nowrap}.adm-side nav a svg{display:none}
+  .adm-exit{display:none}
+  .adm-main{padding:20px 16px 48px}
+  .adm-top h1{font-size:24px}
+  .adm-kpis,.adm-kpis.three{grid-template-columns:1fr 1fr;gap:10px}.adm-kpi{padding:14px}.adm-kpi>b{font-size:21px}.adm-kpi small i{display:none}
+  .adm-seg{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}.adm-seg button{flex:none}
+  .adm-bar{flex-wrap:wrap}input.adm-in{flex:1 1 100%}
+  .adm-t{min-width:720px}.adm-t.sm{min-width:0}
+  .adm-m{border-radius:24px 24px 0 0}
+}
 </style>
 </head>
 <body>
@@ -2196,7 +2304,7 @@ function filtered(f=S.f,q=S.q){
 const fCount = f=>(f.unis.length?1:0)+(f.courses.length?1:0)+((f.fields||[]).length)+(f.mode!=='any'?1:0)+f.topics.length+(f.price!=='any'?1:0);
 
 /* ============ router ============ */
-function route(){document.body.classList.remove('as-dirty','obx-on');
+function route(){document.body.classList.remove('as-dirty','obx-on','adm-on');
   const h=location.hash.replace(/^#\/?/,'');
   const [r,arg]=h.split('/');
   document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on', a.dataset.r===(r==='alumni'?'browse':(r||'home'))));
@@ -2206,6 +2314,7 @@ function route(){document.body.classList.remove('as-dirty','obx-on');
   if(r==='bookings') return Bookings();
   if(r==='saved') return Saved();
   if(r==='onboarding') return Onboarding();
+  if(r==='admin') return Admin(arg);
   if(r==='alum') return AlumSettings();
   if(r==='profile') return MyProfile(arg);
   Home();
@@ -3181,6 +3290,11 @@ function Onboarding(){
 }
 function obStatus(u){
   const O=u.onb,r=O.role,e=O.edu,v=O.status==='verified';
+  if(O.status==='rejected'){$('#app').innerHTML=`<div class="wrap"><div class="ob ob-done"><img class="ob-ill" src="img/f-verified.png" alt="">
+    <span class="st-pill" style="--c:#b42318">Changes needed</span><h1>We couldn’t verify your details yet</h1>
+    <p class="ob-sub">Our team asked for a change: <b>${esc(O.rej||'Please check your documents')}</b>. Update your details or upload a clearer document, then send it again.</p>
+    <div class="ob-acts"><button class="btn-dark" id="obFix">Update and resubmit</button><a class="btn-line" href="#/browse">Browse Alumni</a></div></div></div>`;
+    $('#obFix').onclick=()=>{O.status='';O.i=OB_SCR.indexOf('review');O.decl=false;saveUser();drawMe();Onboarding()};return}
   const d=new Date(O.submitted||Date.now());
   const pf=x=>x.file&&x.doc?`${x.doc} uploaded`:v?`Confirmed via ${esc(x.email)}`:`Waiting for you to confirm the link sent to ${esc(x.email)}`;
   $('#app').innerHTML=`<div class="wrap"><div class="ob ob-done">
@@ -3201,6 +3315,195 @@ function obStatus(u){
   const dm=$('#obDemo'); if(dm) dm.onclick=()=>{O.status='verified';u.alum=u.alum||defaultAlum(u);saveUser();syncAlumni();toast('Verified · your profile is live');Onboarding()};
 }
 
+
+/* ============ ADMIN DASHBOARD (#/admin) ============ */
+const LSAD='yd-ac-admin';
+const ADM=JSON.parse(localStorage.getItem(LSAD)||'null')||{dec:{},paid:{}};
+const saveAdm=()=>localStorage.setItem(LSAD,JSON.stringify(ADM));
+const ADI={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  ver:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+  alum:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 14 5-5 5 5"/></svg>',
+  dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>'
+};
+function admRng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const admDay=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const admFmt=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;
+const admMon=d=>{const x=new Date(d);x.setHours(0,0,0,0);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x};
+/* demo applications (plus any real onboarding submissions on this device) */
+const ADM_APPS=[
+  {id:'APP-301',name:'Kavya Iyer',phone:'98xxxxxx21',email:'kavya.i@example.com',title:'Data Analyst',co:'Flipkart',field:'data',since:'Aug 2023',course:'MCA',uni:'Kaveri Institute of Technology',yr:'2022',mode:'Online',wdoc:'Payslip',wfile:'payslip_oct.pdf',edoc:'Degree certificate',efile:'mca_certificate.pdf',ago:5},
+  {id:'APP-302',name:'Arjun Malhotra',phone:'97xxxxxx08',email:'arjun.m@example.com',title:'Marketing Manager',co:'Nykaa',field:'marketing',since:'Jan 2022',course:'MBA',uni:'Northfield University',yr:'2020',mode:'Online',wdoc:'Offer letter',wfile:'offer_letter.pdf',edoc:'',email2:'arjun@northfield.edu.in',ago:20},
+  {id:'APP-303',name:'Sana Qureshi',phone:'99xxxxxx47',email:'sana.q@example.com',title:'HR Business Partner',co:'Infosys',field:'hr',since:'Mar 2021',course:'MBA',uni:'Deccan University',yr:'2019',mode:'Distance',wdoc:'Employee ID card',wfile:'emp_id.jpg',edoc:'Final-year marksheet',efile:'marksheet_final.pdf',ago:30},
+  {id:'APP-304',name:'Vikram Rao',phone:'90xxxxxx65',email:'vikram.r@example.com',title:'Software Engineer',co:'Razorpay',field:'tech',since:'Jun 2023',course:'BCA',uni:'Coromandel University',yr:'2021',mode:'Online',wdoc:'Experience letter',wfile:'experience.pdf',edoc:'Provisional certificate',efile:'provisional.png',ago:52},
+  {id:'APP-305',name:'Meera Nair',phone:'88xxxxxx12',email:'meera.n@example.com',title:'Teacher',co:'Delhi Public School',field:'education',since:'Jul 2020',course:'MA',uni:'Narmada University',yr:'2019',mode:'Distance',wdoc:'Payslip',wfile:'salary_slip.pdf',edoc:'Degree certificate',efile:'ma_degree.pdf',ago:76}
+];
+function admApps(){
+  const real=AUTH.accounts.filter(u=>u.role==='alum'&&u.onb&&['review','verified','rejected'].includes(u.onb.status)).map(u=>{const o=u.onb,r=o.role,e=o.edu;
+    return {id:'U-'+u.phone,real:u.phone,name:u.name,phone:u.phone,email:u.email,title:r.title,co:r.co,field:r.field,since:`${r.sm} ${r.sy}`,course:e.course,uni:e.uni,yr:e.yr,mode:e.mode,
+      wdoc:r.file?r.doc:'',wfile:r.file?r.file.name:'',email1:r.emailSent?r.email:'',edoc:e.file?e.doc:'',efile:e.file?e.file.name:'',email2:e.emailSent?e.email:'',
+      at:o.submitted||Date.now(),st:o.status==='review'?'pending':o.status==='verified'?'approved':'rejected',reason:o.rej||'',past:o.past||[],edu2:o.edu2||[]}});
+  const demo=ADM_APPS.map(a=>{const d=ADM.dec[a.id];return {...a,at:Date.now()-a.ago*3600e3,st:d?d.st:'pending',reason:d?d.reason:''}});
+  return [...real,...demo].sort((a,b)=>b.at-a.at)}
+/* demo bookings over the last 12 weeks + next 2 weeks, plus real bookings on this device */
+function admBookings(){
+  if(admBookings.c)return admBookings.c;
+  const R=admRng(7),L=[],alums=A.filter(a=>!a.mine);let n=4100;
+  for(let d=-84;d<=14;d++){const day=admDay(d),grow=1+(d+84)/84*0.9,k=Math.floor(R()*3.2*grow);
+    for(let i=0;i<k;i++){const a=alums[Math.floor(R()*alums.length)],dur=[15,15,15,30,30,45][Math.floor(R()*6)],first=R()<.28,full=Math.round(a.price*dur/15),paid=first?Math.round(full*.75):full;
+      const r=R();const st=d>0?'upcoming':d===0&&r<.5?'upcoming':r<.80?'completed':r<.88?'cancelled':r<.94?'no_show':'refunded';
+      L.push({id:'YD-AC-'+(n++),date:day,learner:LEARNERS[Math.floor(R()*LEARNERS.length)][0],aid:a.id,alum:a.name,field:a.field,course:a.course,dur,full,paid,first,st,rating:st==='completed'&&R()<.7?(R()<.75?5:4):0})}}
+  S.bookings.forEach(b=>{const a=A.find(x=>x.id===b.aid);if(!a)return;L.push({id:b.id,date:new Date(b.date),learner:b.by||'You',aid:a.id,alum:a.name,field:a.field,course:a.course,dur:b.dur,full:b.paid,paid:b.paid,first:false,st:new Date(b.date)>=today?'upcoming':'completed',rating:0,real:true})});
+  return admBookings.c=L.sort((a,b)=>b.date-a.date)}
+function admPayouts(){
+  const B=admBookings(),G={};
+  B.filter(b=>b.st==='completed'||b.st==='no_show').forEach(b=>{const m=admMon(b.date);m.setDate(m.getDate()+7);const k=m.toDateString()+'|'+b.aid;(G[k]=G[k]||{pay:m,aid:b.aid,alum:b.alum,calls:0,amt:0}).calls++;G[k].amt+=b.full});
+  const hold=new Set(A.filter(a=>!a.mine).slice(-2).map(a=>a.id));
+  return Object.values(G).map(g=>{const id='PO-'+g.pay.getFullYear()+String(g.pay.getMonth()+1).padStart(2,'0')+String(g.pay.getDate()).padStart(2,'0')+'-'+g.aid;
+    const due=g.pay<=today,st=ADM.paid[id]?'paid':due&&!hold.has(g.aid)?'paid':hold.has(g.aid)?'hold':'scheduled';return {...g,id,st}}).sort((a,b)=>b.pay-a.pay||b.amt-a.amt)}
+function Admin(tab){
+  tab=['overview','verify','alumni','bookings','payouts'].includes(tab)?tab:'overview';
+  document.body.classList.add('adm-on');
+  const apps=admApps(),pend=apps.filter(a=>a.st==='pending');
+  const NAV=[['overview','Overview',ADI.home],['verify','Verifications',ADI.ver,pend.length],['alumni','Alumni',ADI.alum],['bookings','Bookings',ADI.book],['payouts','Payouts',ADI.pay]];
+  const T={overview:'Overview',verify:'Verifications',alumni:'Alumni',bookings:'Bookings',payouts:'Payouts'}[tab];
+  $('#app').innerHTML=`<div class="adm">
+    <aside class="adm-side"><a class="adm-logo" href="#/"><img src="img/yourdegree-logo.svg" alt="YourDegree"><span>Alumni Connect<small>Admin</small></span></a>
+      <nav>${NAV.map(n=>`<a href="#/admin/${n[0]}" class="${tab===n[0]?'on':''}">${n[2]}<span>${n[1]}</span>${n[3]?`<em>${n[3]}</em>`:''}</a>`).join('')}</nav>
+      <a class="adm-exit" href="#/">${ADI.back}Back to site</a></aside>
+    <main class="adm-main"><header class="adm-top"><div><h1>${T}</h1><p>${admFmt(today)} ${today.getFullYear()} · <span class="adm-demo">Demo data</span></p></div></header>
+      <div id="admBody">${({overview:admOverview,verify:admVerify,alumni:admAlumni,bookings:admBk,payouts:admPay})[tab]()}</div></main></div>`;
+  admWire(tab);
+}
+function admKpi(label,val,cur,prev,fmt){const d=prev?Math.round((cur-prev)/prev*100):0;
+  return `<div class="adm-kpi"><span>${label}</span><b>${val}</b>${prev!==undefined?`<small class="${d>=0?'up':'dn'}">${d>=0?ADI.up:ADI.dn}${Math.abs(d)}% <i>vs previous 30 days</i></small>`:fmt||''}</div>`}
+function admOverview(){
+  const B=admBookings(),apps=admApps(),inR=(b,a,z)=>b.date>=admDay(a)&&b.date<admDay(z);
+  const cur=B.filter(b=>inR(b,-30,1)&&b.st!=='upcoming'),prev=B.filter(b=>inR(b,-60,-29)&&b.st!=='upcoming');
+  const sum=(L,f)=>L.reduce((n,b)=>n+f(b),0),gmv=L=>sum(L.filter(b=>b.st!=='refunded'&&b.st!=='cancelled'),b=>b.paid);
+  const done=L=>L.filter(b=>b.st==='completed').length;
+  const rated=B.filter(b=>b.rating),avg=rated.length?(sum(rated,b=>b.rating)/rated.length).toFixed(2):'–';
+  const live=A.length,pend=apps.filter(a=>a.st==='pending');
+  const PO=admPayouts(),hold=PO.filter(p=>p.st==='hold'),next=PO.filter(p=>p.st==='scheduled');
+  // weekly calls (12 weeks)
+  const wk=[];for(let i=11;i>=0;i--){const s=admMon(admDay(-7*i));const e=new Date(s);e.setDate(e.getDate()+7);wk.push({s,n:B.filter(b=>b.date>=s&&b.date<e&&b.st!=='upcoming'&&b.st!=='cancelled').length})}
+  const mx=Math.max(...wk.map(w=>w.n)),top=Math.ceil((mx+2)/10)*10;
+  // outcomes
+  const fin=cur.filter(b=>b.st!=='upcoming'),O=[['completed','Completed','#1a7f4b'],['cancelled','Cancelled','#8a8d93'],['no_show','No-show','#b26b00'],['refunded','Refunded','#b42318']].map(o=>({...o,c:fin.filter(b=>b.st===o[0]).length}));
+  const topA=Object.values(cur.filter(b=>b.st==='completed').reduce((m,b)=>{(m[b.aid]=m[b.aid]||{a:A.find(x=>x.id===b.aid),calls:0,gmv:0}).calls++;m[b.aid].gmv+=b.paid;return m},{})).sort((a,b)=>b.gmv-a.gmv).slice(0,5);
+  return `<div class="adm-kpis">
+      ${admKpi('Bookings value · 30 days',rupee(gmv(cur)),gmv(cur),gmv(prev))}
+      ${admKpi('Completed calls · 30 days',done(cur),done(cur),done(prev))}
+      ${admKpi('Live alumni',live,0,undefined,`<small class="mu">${pend.length} waiting for verification</small>`)}
+      ${admKpi('Average rating',avg+' ★',0,undefined,`<small class="mu">${rated.length} reviews</small>`)}</div>
+    <div class="adm-row2">
+      <section class="adm-card"><div class="adm-ch"><h2>Calls per week</h2><span>Completed and no-show, last 12 weeks</span></div>
+        <div class="adm-chart"><div class="adm-gl">${[top,top/2,0].map(t=>`<span style="bottom:${t/top*100}%"><em>${t}</em></span>`).join('')}</div>
+          <div class="adm-cols">${wk.map((w,i)=>`<div class="adm-col" data-tip="Week of ${admFmt(w.s)}|${w.n} calls"><i style="height:${w.n/top*100}%" class="${i===11?'cur':''}"></i></div>`).join('')}</div></div>
+        <div class="adm-xl">${wk.map((w,i)=>`<span>${i%2===1||i===11?admFmt(w.s):''}</span>`).join('')}</div></section>
+      <section class="adm-card"><div class="adm-ch"><h2>Call outcomes</h2><span>Last 30 days · ${fin.length} calls</span></div>
+        <div class="adm-out">${O.map(o=>{const pc=fin.length?Math.round(o.c/fin.length*100):0;return `<div><span class="lb"><i style="background:${o[2]}"></i>${o[1]}</span><span class="tr"><b style="width:${pc}%;background:${o[2]}"></b></span><span class="v">${pc}%<small>${o.c}</small></span></div>`}).join('')}</div></section></div>
+    <div class="adm-row2">
+      <section class="adm-card"><div class="adm-ch"><h2>Needs attention</h2></div>
+        <a class="adm-att" href="#/admin/verify"><span class="ic">${ADI.ver}</span><div><b>${pend.length} alum ${pend.length===1?'application':'applications'} to verify</b><small>${pend[0]?`Oldest waiting ${Math.max(1,Math.round((Date.now()-Math.min(...pend.map(a=>a.at)))/3600e3))} hours`:'All caught up'}</small></div><em>Review ›</em></a>
+        <a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.pay}</span><div><b>${hold.length} ${hold.length===1?'payout':'payouts'} on hold</b><small>${hold.length?`${rupee(hold.reduce((n,p)=>n+p.amt,0))} waiting for alumni to add a UPI ID`:'Nothing on hold'}</small></div><em>View ›</em></a>
+        <a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.book}</span><div><b>Next payout run · ${next[0]?admFmt(next[0].pay):'–'}</b><small>${rupee(next.reduce((n,p)=>n+p.amt,0))} to ${new Set(next.map(p=>p.aid)).size} alumni</small></div><em>View ›</em></a></section>
+      <section class="adm-card"><div class="adm-ch"><h2>Top alumni</h2><span>By bookings value, last 30 days</span></div>
+        <table class="adm-t sm"><thead><tr><th>Alum</th><th class="r">Calls</th><th class="r">Value</th></tr></thead><tbody>${topA.map(t=>`<tr><td><span class="adm-who"><img src="${t.a.img}" alt=""><span><b>${esc(t.a.name)}</b><small>${esc(t.a.course)} · ${esc(t.a.uni)}</small></span></span></td><td class="r">${t.calls}</td><td class="r">${rupee(t.gmv)}</td></tr>`).join('')}</tbody></table></section></div>
+    <div class="adm-tip" id="admTip" hidden></div>`}
+function admVerify(){
+  const apps=admApps(),f=S.adv||'pending',L=apps.filter(a=>a.st===f);
+  const c=k=>apps.filter(a=>a.st===k).length;
+  return `<div class="adm-seg">${[['pending','Waiting'],['approved','Approved'],['rejected','Changes asked']].map(x=>`<button class="${f===x[0]?'on':''}" data-adv="${x[0]}">${x[1]} <em>${c(x[0])}</em></button>`).join('')}</div>
+    ${L.length?`<div class="adm-card flush"><table class="adm-t"><thead><tr><th>Applicant</th><th>Current role</th><th>Degree</th><th>Proof</th><th>Submitted</th><th></th></tr></thead><tbody>
+    ${L.map(a=>`<tr class="click" data-app="${a.id}"><td><span class="adm-who"><span class="av">${esc(initials(a.name))}</span><span><b>${esc(a.name)}${a.real?' <i class="adm-tag">This device</i>':''}</b><small>${esc(a.email)}</small></span></span></td>
+      <td>${esc(a.title)}<small>${esc(a.co)}</small></td><td>${esc(a.course)} · ${a.yr}<small>${esc(a.uni)}</small></td>
+      <td><span class="adm-pf">${a.wfile||a.email1?ADI.doc:''}Role</span><span class="adm-pf">${a.efile?ADI.doc:ADI.mail}Degree</span></td>
+      <td>${admAgo(a.at)}</td><td class="r"><button class="adm-btn">${f==='pending'?'Review':'View'}</button></td></tr>`).join('')}</tbody></table></div>`
+    :`<div class="adm-empty">${f==='pending'?'No applications waiting. You’re all caught up.':'Nothing here yet.'}</div>`}`}
+const admAgo=t=>{const h=Math.round((Date.now()-t)/3600e3);return h<1?'Just now':h<24?`${h} hour${h>1?'s':''} ago`:`${Math.round(h/24)} day${h>=36?'s':''} ago`};
+function admAppModal(id){
+  const a=admApps().find(x=>x.id===id);if(!a)return;
+  const pf=(doc,file,em)=>file?`<div class="adm-doc">${ADI.doc}<div><b>${esc(doc)}</b><small>${esc(file)}</small></div><button class="ulink" data-open="${esc(file)}">Open</button></div>`:em?`<div class="adm-doc">${ADI.mail}<div><b>Email link sent</b><small>${esc(em)}</small></div><span class="adm-st ${a.st==='approved'?'ok':'wip'}">${a.st==='approved'?'Confirmed':'Not clicked yet'}</span></div>`:'<div class="adm-doc miss">No proof</div>';
+  $('#modalRoot').innerHTML=`<div class="scrim" id="scrim"><div class="modal adm-m" role="dialog" aria-label="Review application"><button class="ax" id="ax" aria-label="Close">${I.x}</button>
+    <div class="adm-mh"><span class="av">${esc(initials(a.name))}</span><div><h3>${esc(a.name)}</h3><p>${esc(a.email)} · +91 ${esc(a.phone)} · ${admAgo(a.at)}</p></div></div>
+    <div class="adm-mb">
+      <h4>Current role</h4><dl><dt>Role</dt><dd>${esc(a.title)} at ${esc(a.co)}</dd><dt>Field</dt><dd>${(FIELDS.find(f=>f[0]===a.field)||[0,'–'])[1]}</dd><dt>Since</dt><dd>${esc(a.since)}</dd></dl>
+      ${pf(a.wdoc,a.wfile,a.email1)}
+      <h4>Degree</h4><dl><dt>Course</dt><dd>${esc(a.course)} · ${a.yr}</dd><dt>University</dt><dd>${esc(a.uni)}</dd><dt>Mode</dt><dd>${esc(a.mode)}</dd></dl>
+      ${pf(a.edoc,a.efile,a.email2)}
+      ${a.st==='pending'?`<h4>Checks</h4><div class="adm-chk">${['Name on documents matches the applicant','Role and company match the work proof','University and course match the degree proof'].map((t,i)=>`<label><input type="checkbox" data-chk="${i}"> ${t}</label>`).join('')}</div>
+      <div class="adm-rej" id="admRej" hidden><h4>What needs to change?</h4><select id="admWhy"><option>Work proof doesn’t show the name or company</option><option>Degree proof is unclear or from a different university</option><option>Details don’t match the documents</option><option>Document is expired or unreadable</option></select></div>`
+      :`<div class="adm-res ${a.st}">${a.st==='approved'?`${ADI.ver} Approved · profile is live`:`Changes asked: ${esc(a.reason)}`}</div>`}
+    </div>
+    ${a.st==='pending'?`<div class="adm-mf"><button class="btn-line" id="admNo">Ask for changes</button><button class="btn-dark" id="admYes" disabled>Approve</button></div>`:''}</div></div>`;
+  document.body.style.overflow='hidden';
+  const close=()=>closeModal();$('#ax').onclick=close;$('#scrim').onclick=e=>{if(e.target.id==='scrim')close()};
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>toast(`Demo: ${b.dataset.open} would open here`));
+  const yes=$('#admYes'),no=$('#admNo');if(!yes)return;
+  const chks=[...document.querySelectorAll('[data-chk]')];chks.forEach(c=>c.onchange=()=>{yes.disabled=!chks.every(x=>x.checked)});
+  const decide=(st,reason)=>{
+    if(a.real){const u=AUTH.accounts.find(x=>x.phone===a.real);if(u){u.onb.status=st==='approved'?'verified':'rejected';u.onb.rej=reason||'';if(st==='approved'){u.alum=u.alum||defaultAlum(u)}
+      if(AUTH.user&&AUTH.user.phone===u.phone){Object.assign(AUTH.user,u)}saveAuth();syncAlumni();drawMe()}}
+    else{ADM.dec[a.id]={st,reason:reason||'',at:Date.now()};saveAdm()}
+    closeModal();toast(st==='approved'?`${a.name.split(' ')[0]} approved · profile is live`:`Asked ${a.name.split(' ')[0]} for changes`);Admin('verify')};
+  yes.onclick=()=>decide('approved');
+  no.onclick=()=>{const r=$('#admRej');if(r.hidden){r.hidden=false;no.textContent='Send request';no.classList.add('warn');return}decide('rejected',$('#admWhy').value)};
+}
+function admAlumni(){
+  const B=admBookings(),q=(S.adq||'').toLowerCase(),f=S.adf||'';
+  const rows=A.map(a=>{const L=B.filter(b=>b.aid===a.id),d=L.filter(b=>b.st==='completed');return {a,calls:d.length,gmv:d.reduce((n,b)=>n+b.paid,0),up:L.filter(b=>b.st==='upcoming').length}})
+    .filter(r=>(!f||r.a.field===f)&&(!q||(r.a.name+' '+r.a.co+' '+r.a.course+' '+r.a.uni).toLowerCase().includes(q))).sort((x,y)=>y.gmv-x.gmv);
+  return `<div class="adm-bar"><input class="adm-in" id="admQ" placeholder="Search name, company, degree" value="${esc(S.adq||'')}"><select class="adm-in" id="admF"><option value="">All professions</option>${FIELDS.map(x=>`<option value="${x[0]}" ${f===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><span class="adm-cnt">${rows.length} alumni</span></div>
+    <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Alum</th><th>Works at</th><th>Degree</th><th class="r">Price / 15 min</th><th class="r">Calls</th><th class="r">Rating</th><th class="r">Bookings value</th><th>Status</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr class="click" data-alum="${r.a.id}"><td><span class="adm-who"><img src="${r.a.img}" alt=""><span><b>${esc(r.a.name)}</b><small>${(FIELDS.find(x=>x[0]===r.a.field)||[0,''])[1]}</small></span></span></td><td>${esc(r.a.role)}<small>${esc(r.a.co)}</small></td><td>${esc(r.a.course)}<small>${esc(r.a.uni)}</small></td>
+      <td class="r">${rupee(r.a.price)}</td><td class="r">${r.calls}${r.up?`<small>${r.up} upcoming</small>`:''}</td><td class="r">${r.a.rating?r.a.rating+' ★':'New'}</td><td class="r">${rupee(r.gmv)}</td><td><span class="adm-st ok">Live</span></td></tr>`).join('')}</tbody></table></div>`}
+const ADM_BST={completed:['Completed','ok'],upcoming:['Upcoming','mu'],cancelled:['Cancelled','mu'],no_show:['No-show','wip'],refunded:['Refunded','bad']};
+function admBk(){
+  const B=admBookings(),f=S.adb||'all',q=(S.adq2||'').toLowerCase(),pg=S.adp||1,PER=15;
+  const L=B.filter(b=>(f==='all'||b.st===f)&&(!q||(b.id+' '+b.learner+' '+b.alum).toLowerCase().includes(q)));
+  const pages=Math.max(1,Math.ceil(L.length/PER)),P=L.slice((pg-1)*PER,pg*PER);
+  const c=k=>B.filter(b=>b.st===k).length;
+  return `<div class="adm-seg">${[['all','All',B.length],['upcoming','Upcoming',c('upcoming')],['completed','Completed',c('completed')],['cancelled','Cancelled',c('cancelled')],['no_show','No-show',c('no_show')],['refunded','Refunded',c('refunded')]].map(x=>`<button class="${f===x[0]?'on':''}" data-adb="${x[0]}">${x[1]} <em>${x[2]}</em></button>`).join('')}</div>
+    <div class="adm-bar"><input class="adm-in" id="admQ2" placeholder="Search booking ID, learner or alum" value="${esc(S.adq2||'')}"><span class="adm-cnt">${L.length} bookings</span></div>
+    <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Booking</th><th>Learner</th><th>Alum</th><th>Call</th><th class="r">Learner paid</th><th class="r">GST incl.</th><th>Status</th></tr></thead><tbody>
+    ${P.map(b=>`<tr><td><b class="mono">${b.id}</b><small>${admFmt(b.date)} ${b.date.getFullYear()}</small></td><td>${esc(b.learner)}${b.first?'<small>First call · 25% off</small>':''}</td><td>${esc(b.alum)}<small>${esc(b.course)}</small></td><td>${b.dur} min</td>
+      <td class="r">${rupee(b.paid)}</td><td class="r mu">${rp2(b.paid-b.paid/(1+GST))}</td><td><span class="adm-st ${ADM_BST[b.st][1]}">${ADM_BST[b.st][0]}</span></td></tr>`).join('')}</tbody></table>
+    <div class="adm-pg"><span>Page ${pg} of ${pages}</span><div><button class="btn-line" data-pg="${pg-1}" ${pg<=1?'disabled':''}>Previous</button><button class="btn-line" data-pg="${pg+1}" ${pg>=pages?'disabled':''}>Next</button></div></div></div>`}
+function admPay(){
+  const PO=admPayouts(),f=S.adpo||'scheduled',L=PO.filter(p=>p.st===f),c=k=>PO.filter(p=>p.st===k);
+  const tot=k=>rupee(c(k).reduce((n,p)=>n+p.amt,0));
+  return `<div class="adm-kpis three">
+      <div class="adm-kpi"><span>Next payout run</span><b>${tot('scheduled')}</b><small class="mu">${c('scheduled')[0]?'Monday '+admFmt(c('scheduled')[0].pay):'–'} · ${new Set(c('scheduled').map(p=>p.aid)).size} alumni</small></div>
+      <div class="adm-kpi"><span>On hold</span><b>${tot('hold')}</b><small class="mu">No UPI ID added yet</small></div>
+      <div class="adm-kpi"><span>Paid · last 12 weeks</span><b>${tot('paid')}</b><small class="mu">${c('paid').length} payouts</small></div></div>
+    <div class="adm-seg">${[['scheduled','Scheduled'],['hold','On hold'],['paid','Paid']].map(x=>`<button class="${f===x[0]?'on':''}" data-adpo="${x[0]}">${x[1]} <em>${c(x[0]).length}</em></button>`).join('')}</div>
+    <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Payout</th><th>Alum</th><th>Pay date</th><th class="r">Calls</th><th class="r">Amount</th><th>Status</th>${f==='paid'?'':'<th></th>'}</tr></thead><tbody>
+    ${L.slice(0,40).map(p=>`<tr><td><b class="mono">${p.id.split('-').slice(0,2).join('-')}</b></td><td>${esc(p.alum)}</td><td>Mon, ${admFmt(p.pay)}</td><td class="r">${p.calls}</td><td class="r"><b>${rupee(p.amt)}</b></td>
+      <td><span class="adm-st ${p.st==='paid'?'ok':p.st==='hold'?'bad':'mu'}">${p.st==='paid'?'Paid':p.st==='hold'?'On hold · no UPI':'Scheduled'}</span></td>${f==='paid'?'':`<td class="r">${p.st==='hold'?`<button class="adm-btn" data-remind="${esc(p.alum)}">Remind</button>`:`<button class="adm-btn" data-markpaid="${p.id}">Mark paid</button>`}</td>`}</tr>`).join('')}</tbody></table>
+    ${L.length?'':'<div class="adm-empty in">Nothing here.</div>'}</div>`}
+function admWire(tab){
+  const all=(x,f)=>document.querySelectorAll(x).forEach(f), re=()=>Admin(tab);
+  const tip=$('#admTip');
+  all('.adm-col',c=>{c.onmouseenter=()=>{const [a,b]=c.dataset.tip.split('|');tip.innerHTML=`<b>${b}</b><small>${a}</small>`;tip.hidden=false;const r=c.querySelector('i').getBoundingClientRect();tip.style.left=Math.min(innerWidth-tip.offsetWidth-12,r.left+r.width/2-tip.offsetWidth/2)+'px';tip.style.top=(r.top-tip.offsetHeight-8)+'px'};c.onmouseleave=()=>tip.hidden=true});
+  all('[data-adv]',b=>b.onclick=()=>{S.adv=b.dataset.adv;re()});
+  all('[data-app]',r=>r.onclick=()=>admAppModal(r.dataset.app));
+  all('[data-alum]',r=>r.onclick=()=>{location.hash='#/alumni/'+r.dataset.alum});
+  all('[data-adb]',b=>b.onclick=()=>{S.adb=b.dataset.adb;S.adp=1;re()});
+  all('[data-pg]',b=>b.onclick=()=>{S.adp=+b.dataset.pg;re();scrollTo(0,0)});
+  all('[data-adpo]',b=>b.onclick=()=>{S.adpo=b.dataset.adpo;re()});
+  all('[data-markpaid]',b=>b.onclick=e=>{e.stopPropagation();ADM.paid[b.dataset.markpaid]=1;saveAdm();toast('Marked as paid');re()});
+  all('[data-remind]',b=>b.onclick=()=>toast(`Reminder sent to ${b.dataset.remind} to add a UPI ID`));
+  const q=$('#admQ');if(q)q.oninput=()=>{S.adq=q.value;clearTimeout(admWire.t);admWire.t=setTimeout(()=>{re();const n=$('#admQ');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+  const q2=$('#admQ2');if(q2)q2.oninput=()=>{S.adq2=q2.value;S.adp=1;clearTimeout(admWire.t);admWire.t=setTimeout(()=>{re();const n=$('#admQ2');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+  const fs=$('#admF');if(fs)fs.onchange=()=>{S.adf=fs.value;re()};
+}
 
 /* ============ ALUM PROFILE SETTINGS (after verification) ============ */
 const ALL_SLOTS=['07:00 AM','08:00 AM','09:00 AM','12:00 PM','01:00 PM','05:00 PM','06:00 PM','06:30 PM','07:00 PM','08:00 PM','09:00 PM','09:30 PM','10:00 PM'];
@@ -3529,7 +3832,7 @@ $('#meBtn').onclick=()=>{
   const ava=u?`<span class="ydm-ava">${initials(u.name)}</span>`:`<span class="ydm-ava out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></span>`;
   const isAlum=u&&u.role==='alum', ver=isAlum&&u.onb&&u.onb.status==='verified';
   const sub=!u?'Book calls with alumni and save your favourites.':`My profile · +91 ${u.phone}`;
-  const aSt=isAlum?(ver?((u.alum&&u.alum.paused)?['Paused','wip']:['Live','ok']):!u.onb||!u.onb.status?['Finish setting up','wip']:['In verification','wip']):null;
+  const aSt=isAlum?(ver?((u.alum&&u.alum.paused)?['Paused','wip']:['Live','ok']):!u.onb||!u.onb.status?['Finish setting up','wip']:u.onb.status==='rejected'?['Changes needed','wip']:['In verification','wip']):null;
   const dest='#/profile';
   const m=document.createElement('nav');m.className='menu ydm';m.setAttribute('aria-label','Menu');
   m.innerHTML=`
