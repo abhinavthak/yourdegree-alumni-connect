@@ -3167,20 +3167,13 @@ function MyProfile(sub){
   if(sub&&!PAGES.some(x=>x[0]===sub)){location.hash='#/profile';return}
   const row=(href,t,d,ic,extra='')=>`<a class="pf-row" href="${href}"><span class="pf-ri">${ic}</span><span class="pf-rt"><b>${t}</b><small>${d}</small></span>${extra}<span class="pf-ar">›</span></a>`;
   const crumbs=t=>`<div class="pf-crumb"><a href="#/profile" class="pf-back" aria-label="Back to profile">‹</a><a href="#/profile">Profile</a><span>›</span><b>${t}</b></div>`;
-  const side=()=>`<aside class="pf-side"><a class="${!sub?'on':''}" href="#/profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Overview</a>${PAGES.map(([k,t,,ic])=>`<a class="${sub===k?'on':''}" href="#/profile/${k}">${ic}${t}</a>`).join('')}<button id="pfOut2">${PF_ICON.out}Sign out</button></aside>`;
+  const side=()=>`<aside class="pf-side"><a class="${!sub?'on':''}" href="#/profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Overview</a>${PAGES.map(([k,t,,ic])=>`<a class="${sub===k?'on':''}" href="#/profile/${k}">${ic}${t}</a>`).join('')}</aside>`;
   const pages={
     overview:()=>{
       const up=S.bookings.length, sv=S.saved.size;
-      const alumCard=isAlum?`<section class="pf-alum ${ver?'live':inRev?'rev':'todo'}">
-          <div class="pf-ah"><div><span class="pf-pill">${ver?((u.alum&&u.alum.paused)?'Bookings paused':'Live · accepting bookings'):inRev?'Verification in progress':'Setup incomplete'}</span><h2>Alum profile</h2>
-          <p>${ver?'Manage your price, availability and how learners book you.':inRev?'We’re checking your role and degree. This usually takes 24–48 hours.':'Finish setting up to start taking calls with learners.'}</p></div></div>
-          ${ver?`<div class="pf-stats"><div><b>${rupee((u.alum&&u.alum.price)||149)}</b><small>per 15 min</small></div><div><b>${alumMoney(u).done}</b><small>calls done</small></div><div><b>${alumMoney(u).rating?'★ '+alumMoney(u).rating:'New'}</b><small>rating</small></div></div>`:''}
-          <div class="pf-aa">${ver?`<a class="btn-dark" href="#/alum">Manage alum profile</a><a class="btn-line" href="#/alumni/me${u.phone}">View public profile</a>`:`<a class="btn-dark" href="#/onboarding">${inRev?'View verification status':'Continue setup'}</a>`}</div></section>`:'';
       return `
         <section class="pf-card"><div class="pf-ch"><h2>Personal details</h2><a class="ulink" href="#/profile/personal">Edit</a></div>
           <dl class="pf-dl"><dt>Full name</dt><dd>${esc(u.name)}</dd><dt>Mobile number</dt><dd>+91 ${u.phone} <span class="pf-ok">✓ Verified</span></dd><dt>Email</dt><dd>${esc(u.email)}</dd></dl></section>
-        <h3 class="pf-gh">Your activity</h3>
-        <div class="pf-group">${row('#/bookings','My bookings',up?`${up} upcoming · pending and past calls`:'Upcoming, pending and past calls',PF_ICON.cal)}${row('#/saved','Saved alumni',sv?`${sv} saved`:'None saved yet',PF_ICON.heart)}</div>
         <h3 class="pf-gh">Support</h3>
         <div class="pf-group">${row('#/profile/help','Help & support','FAQs and contact options',PF_ICON.help)}<a class="pf-row" href="https://www.yourdegree.com/terms" target="_blank" rel="noopener"><span class="pf-ri">${PF_ICON.doc}</span><span class="pf-rt"><b>Terms & privacy</b><small>Opens yourdegree.com</small></span><span class="pf-ar">↗</span></a></div>
         <button class="pf-signout" id="pfOut">${PF_ICON.out}Sign out</button>
@@ -3206,8 +3199,7 @@ function MyProfile(sub){
         ['How do calls work?','Calls are 1:1 video calls. You get the joining link by WhatsApp and email once the booking is confirmed.'],
         ['Where are my receipts and refunds?','On each booking in My bookings. Tap Receipt to see what you paid and any refund.'],
         ['Can I reschedule or cancel?','Yes, from My bookings. A reschedule is a request that the alum approves. Cancel more than 24 hours before the call for a full refund.'],
-        ['What if the alum doesn’t join?','You get a full refund automatically, back to your original payment method in 5–7 working days.'],
-        ...(isAlum?[['How are alumni verified?','We check your latest role with proof of work and your degree with proof of education before your profile goes live.'],['When do I get paid?','Every Monday, for calls completed the week before, to the UPI ID in your alum profile under Earnings & payouts.']]:[])
+        ['What if the alum doesn’t join?','You get a full refund automatically, back to your original payment method in 5–7 working days.']
       ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
       <h3 class="pf-gh">Still need help?</h3>
       <section class="pf-card pf-list"><div class="pf-li"><div><b>Chat with support</b><small>Mon–Sat, 10 AM – 7 PM</small></div><a class="ulink" href="https://www.yourdegree.com/" target="_blank" rel="noopener">Open chat ↗</a></div>
@@ -3215,7 +3207,7 @@ function MyProfile(sub){
   };
   const page=PAGES.find(x=>x[0]===sub);
   $('#app').innerHTML=`<div class="wrap"><div class="pf ${sub?'sub':''}">
-    ${sub?crumbs(page[1]):`<div class="pf-head"><span class="pf-ava">${initials(u.name)}</span><div><h1>${esc(u.name)}</h1><p>+91 ${u.phone}</p><div class="pf-chips"><span>✓ Mobile verified</span></div></div></div>`}
+    ${sub?crumbs(page[1]):`<div class="pf-head"><span class="pf-ava">${initials(u.name)}</span><div><h1>${esc(u.name)}</h1><p>${esc(u.email||'')}</p></div></div>`}
     <div class="pf-grid">${side()}<div class="pf-main">${sub?`<h1 class="pf-h1">${page[1]}</h1><p class="pf-sub">${page[2]}</p>`:''}${pages[sub||'overview']()}</div></div>
   </div></div>`;
   window.scrollTo(0,0);
