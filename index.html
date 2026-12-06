@@ -2376,8 +2376,6 @@ function MyProfile(sub){
   const isAlum=u.role==='alum', ver=isAlum&&u.onb&&u.onb.status==='verified', inRev=isAlum&&u.onb&&u.onb.status==='review';
   const PAGES=[
     ['personal','Personal details','Name, mobile number and email',PF_ICON.user],
-    ['security','Login & security','Mobile login, devices and account',PF_ICON.shield],
-    ['notifications','Notifications','WhatsApp, SMS and email updates',PF_ICON.bell],
     ['payments','Payments & refunds','Receipts and refund status',PF_ICON.card],
     ...(isAlum?[['payouts','Payouts','Earnings and where we send them',PF_ICON.wallet]]:[]),
     ['help','Help & support','FAQs and contact options',PF_ICON.help]];
@@ -2412,7 +2410,7 @@ function MyProfile(sub){
         <div class="ob-l">Full name</div><input class="ain" id="pfName" value="${esc(u.name)}" autocomplete="name">
         <div class="ob-l">Email</div><input class="ain" id="pfMail" type="email" value="${esc(u.email)}" autocomplete="email">
         <div class="ob-l">Mobile number</div><div class="pf-lock"><span>+91 ${u.phone}</span><span class="pf-ok">✓ Verified</span></div>
-        <p class="pf-note">Your mobile number is how you log in. To change it, go to <a href="#/profile/security">Login & security</a>.</p>
+        <p class="pf-note">Your mobile number is how you log in, so it can’t be changed here. Contact <a href="#/profile/help">Help & support</a> to change it.</p>
         <p class="aerr" id="pfErr" hidden></p>
         <div class="pf-acts"><a class="btn-line" href="#/profile">Cancel</a><button class="btn-dark" id="pfSave">Save changes</button></div></section>`,
     security:()=>`<section class="pf-card pf-list">
