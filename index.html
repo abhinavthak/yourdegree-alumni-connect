@@ -1214,6 +1214,28 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   .pf-cb:after{content:attr(data-l)}
   .pf-dm{width:100%;border-radius:24px 24px 0 0}
 }
+
+.as-earn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}
+.as-earn>div{background:#f7f7f8;border-radius:12px;padding:14px 16px}.as-earn b{display:block;font-size:20px}.as-earn small{font-size:13px;color:var(--muted)}
+.as-ok{color:#1a7f4b;font-size:13px;margin:8px 0 0}.as-warn{color:#b26b00;font-size:13px;margin:8px 0 0}
+.as-txt{margin:0;font-size:14.5px;line-height:21px;color:var(--ink2);max-width:440px}.as-txt.muted{color:var(--muted)}
+/* booking money line + receipt */
+.payl{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;flex-wrap:wrap}
+.payl .pd{color:#1a7f4b;font-weight:500}.payl .hd{color:#b26b00;font-weight:500}.payl .rf{color:#2f5bea;font-weight:500}.payl .nr{color:var(--muted)}
+.payl .rc{font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px;padding:0}
+.bc .foot+.payl{margin-top:10px}
+.rcpt{width:420px;padding:0 24px 22px}
+.rc-h{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 0 16px;border-bottom:1px dashed #dcdde0}
+.rc-h small{font-size:13px;color:var(--muted)}.rc-h h2{font-size:30px;font-weight:700;margin:2px 0 8px;letter-spacing:-.5px}
+.rc-h .bx{position:static}
+.rc-st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--c)}.rc-st:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c)}
+.rc-dl{display:grid;grid-template-columns:100px 1fr;gap:10px 12px;margin:16px 0;font-size:14px}.rc-dl dt{color:var(--muted)}.rc-dl dd{margin:0;font-weight:500}
+.rc-sum{background:#f7f7f8;border-radius:12px;padding:12px 14px;font-size:14px}
+.rc-sum>div{display:flex;justify-content:space-between;padding:5px 0}
+.rc-sum .t{border-top:1px solid #e4e5e8;margin-top:5px;padding-top:9px;font-weight:700}
+.rc-sum .rf{color:#2f5bea;font-weight:500}
+.rc-n{font-size:13px;color:var(--muted);line-height:19px;margin:14px 0 0}.rc-n a{color:var(--ink)}
+@media (max-width:860px){.as-earn{grid-template-columns:1fr 1fr}.as-earn>div:last-child{grid-column:1/-1}.rcpt{width:100%;border-radius:24px 24px 0 0;padding-bottom:30px}}
 </style>
 </head>
 <body>
@@ -1848,6 +1870,35 @@ function downloadICS(a,bk){
 
 /* ============ MY BOOKINGS ============ */
 function empty2(t,p){return `<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>${t}</h3><p>${p}</p><a class="btn-dark" href="#/browse">Explore Alumni</a></div>`}
+function payl(kind,amt,id,first){
+  const L={paid:[`Paid ${rupee(amt)}`,'pd'],held:[`${rupee(amt)} paid · full refund if ${first} says no`,'hd'],refunded:[`Refunded ${rupee(amt)}`,'rf'],norefund:[`Paid ${rupee(amt)} · no refund`,'nr']}[kind];
+  return `<div class="payl"><span class="${L[1]}">${L[0]}</span><button class="rc" data-rcpt="${id}">Receipt</button></div>`}
+function findRec(id){
+  const b=S.bookings.find(x=>x.id===id);if(b)return {...b,kind:'paid'};
+  const p=S.pending.find(x=>x.id===id);if(p){const a=get(p.aid);return {...p,paid:priceFor(a,p.dur),kind:p.kind==='wait'?'held':'paid'}}
+  const h=S.history.find(x=>x.id===id);if(h){const a=get(h.aid);return {...h,paid:h.paid||priceFor(a,h.dur),kind:h.st==='done'?'paid':h.st==='ns_you'?'norefund':'refunded'}}
+  return null}
+function openReceipt(id){
+  const r=findRec(id);if(!r)return;const a=get(r.aid),full=priceFor(a,r.dur),disc=Math.max(0,full-r.paid);
+  const paidOn=new Date(r.at||new Date(r.date).getTime()-3*864e5);
+  const rid=/^YD-/.test(r.id)?r.id:'YD-AC-'+(47000+r.id.replace(/\D/g,'')*37);
+  const st={paid:['Paid','#1a7f4b'],held:['Paid · awaiting alum','#b26b00'],refunded:['Refunded','#2f5bea'],norefund:['Paid · not refundable','#6b6e74']}[r.kind];
+  const root=$('#modalRoot');
+  root.innerHTML=`<div class="scrim" id="scrim"><div class="modal rcpt" role="dialog" aria-label="Payment receipt">
+    <div class="rc-h"><div><small>Receipt</small><h2>${rupee(r.paid)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
+    <dl class="rc-dl">
+      <dt>Booking ID</dt><dd>${rid}</dd>
+      <dt>Alum</dt><dd>${esc(a.name)}</dd>
+      <dt>Call</dt><dd>${dFull(r.date)} · ${tShort(r.slot)} IST · ${r.dur} min</dd>
+      <dt>Paid on</dt><dd>${paidOn.getDate()} ${MON[paidOn.getMonth()].slice(0,3)} ${paidOn.getFullYear()} · UPI</dd>
+    </dl>
+    <div class="rc-sum"><div><span>${r.dur} min call</span><span>${rupee(full)}</span></div>${disc?`<div><span>First-call discount</span><span>− ${rupee(disc)}</span></div>`:''}<div class="t"><span>Total paid</span><span>${rupee(r.paid)}</span></div>
+      ${r.kind==='refunded'?`<div class="rf"><span>Refunded to your original payment method</span><span>${rupee(r.paid)}</span></div>`:''}</div>
+    <p class="rc-n">${r.kind==='refunded'?'Refunds reach your account within 5–7 working days of the cancellation.':r.kind==='held'?`If ${a.first} doesn’t accept, you get ${rupee(r.paid)} back in full within 5–7 working days.`:r.kind==='norefund'?'This call wasn’t refunded because you didn’t join.':`You’re refunded in full if ${a.first} cancels or doesn’t join.`} <a href="#/profile/help">Need help?</a></p>
+  </div></div>`;
+  document.body.style.overflow='hidden';
+  $('#rcx').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+}
 const dShort=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`};
 const dFull=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`};
 const tShort=sl=>fmtMin(parseSlot(sl));
@@ -1865,7 +1916,7 @@ function Bookings(){
   const asked=ds=>`${new Date(ds).getDate()} ${MON[new Date(ds).getMonth()].slice(0,3)}`;
   if(T0==='up'){
     body=up.length?up.map((b,i)=>{const a=get(b.aid);return `${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
-      <div class="bc bu">${who(a,dtile(b.date))}<div class="bc-time"><b>${range(b.slot,b.dur)}</b><small>${b.dur} min video call<span class="xm"> · Paid ${rupee(b.paid)} · ${b.id}</span></small>
+      <div class="bc bu">${who(a,dtile(b.date))}<div class="bc-time"><b>${range(b.slot,b.dur)}</b><small>${b.dur} min video call</small>${payl('paid',b.paid,b.id)}
       ${b.rs&&b.rs.state==='approved'?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}</div>
       <div class="bc-acts"><button class="btn-line" data-cancel="${b.id}">Cancel</button><button class="btn-line" data-resched="${b.id}">Reschedule</button>${i===0?`<button class="btn-dark jn" data-join="${b.id}">Join Call</button>`:''}</div></div>`}).join('')
       :S.bookings.some(b=>b.rs&&b.rs.state==='pending')?`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Waiting on a new time</h3><p>Your reschedule request is with the alum. It’ll show up here once they approve it.</p><button class="btn-dark" data-bt="pend">View Pending</button></div>`:empty2('Your calendar’s looking empty','Book a quick call with an alum and fill it with something good.');
@@ -1878,17 +1929,17 @@ function Bookings(){
         <div class="resch"><div><small>You picked</small><s>${dShort(p.old.date)} · ${tShort(p.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
           <div><small>New time</small><b>${dShort(p.date)} · ${tShort(p.slot)} IST</b></div></div>
         <div class="bc-acts"><button class="btn-line" data-decline="${p.id}">Decline</button><button class="btn-dark" data-accept="${p.id}">Accept new time</button></div>
-        <p class="foot">Declining cancels this booking and refunds ${rupee(fee)} in full.</p></div>`}).join('')}
+        <p class="foot">Declining cancels this booking and refunds ${rupee(fee)} in full.</p>${payl('paid',fee,p.id)}</div>`}).join('')}
       ${(wt.length||rq.length)?`<h2 class="bsec-h" style="margin-top:${rs.length?28:6}px">Waiting for the alum</h2>`:''}${rq.map(b=>{const a=get(b.aid);return `
       <div class="bc bq">${who(a,dtile(b.rs.date))}
         <div class="resch"><div><small>Current time</small><s>${dShort(b.date)} · ${tShort(b.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
           <div><small>Requested time</small><b>${dShort(b.rs.date)} · ${tShort(b.rs.slot)} IST</b></div></div>
         <div class="bst"><span class="st-pill" style="--c:#e8a317">Reschedule pending approval</span>
-        <p class="note">Requested on ${asked(b.rs.at)} · ${a.first} usually replies within ${a.reply} hours</p></div>
+        <p class="note">Requested on ${asked(b.rs.at)} · ${a.first} usually replies within ${a.reply} hours</p>${payl('paid',b.paid,b.id)}</div>
         <div class="bc-acts"><button class="btn-line" data-withdraw="${b.id}">Withdraw request</button></div>
         <button class="demo-ap" data-approve="${b.id}">Demo: approve as ${a.first}</button></div>`}).join('')}${wt.map(p=>{const a=get(p.aid);return `
       <div class="bc bw">${who(a,dtile(p.date))}<div class="bc-time"><b>${range(p.slot,p.dur)}</b><small>${p.dur} min video call</small></div>
-        <div class="bst"><span class="st-pill" style="--c:#e8a317">Waiting for ${a.first}</span><p class="note">Asked on ${asked(p.asked)}</p></div>
+        <div class="bst"><span class="st-pill" style="--c:#e8a317">Waiting for ${a.first}</span><p class="note">Asked on ${asked(p.asked)}</p>${payl('held',priceFor(a,p.dur),p.id,a.first)}</div>
         <div class="bc-acts"><button class="btn-line" data-creq="${p.id}">Cancel request</button></div></div>`}).join('')}`
       :empty2('No one’s keeping you waiting','Ask an alum for a call and it’ll show up here until they say yes.');
   }
@@ -1897,9 +1948,9 @@ function Bookings(){
     const L=hist.filter(F[S.hf]);
     body=hist.length?`<div class="hchips">${[['all','All'],['done','Completed'],['cxl','Cancelled'],['ns','No-show']].map(c=>`<button class="chip ${S.hf===c[0]?'on':''}" data-hf="${c[0]}">${c[1]}</button>`).join('')}</div>
       ${L.length?`<div class="hlist"><div class="hh"><span>Mentor</span><span>Date and session</span><span>Status</span><span></span></div>${L.map(h=>{const a=get(h.aid),st=HST[h.st],fee=h.paid||a.price,
-        amt=h.st==='done'?`Paid ${rupee(fee)}`:h.st==='ns_you'?'No refund':`Refunded ${rupee(fee)}`;
+        amt=payl(h.st==='done'?'paid':h.st==='ns_you'?'norefund':'refunded',fee,h.id);
         return `<div class="hi">${who(a)}<div class="when"><b>${dFull(h.date)}</b><small>${tShort(h.slot)} · ${h.dur} min video call</small></div>
-          <div class="hst"><span class="st-pill" style="--c:${st[1]}">${st[0].replace('{f}',a.first)}</span><div class="amt">${amt}</div></div>
+          <div class="hst"><span class="st-pill" style="--c:${st[1]}">${st[0].replace('{f}',a.first)}</span>${amt}</div>
           <div class="ha">${h.st==='ns_you'?'':`<a class="again" href="#/alumni/${a.id}">Book again</a>`}
           ${h.st==='done'?(h.reviewed?'<div class="wr"><span class="done-rv">✓ Review submitted</span></div>':`<div class="wr"><button class="btn-line" data-rev="${h.id}">Write Review</button></div>`):''}</div></div>`}).join('')}</div>`
       :'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
@@ -1912,7 +1963,9 @@ function Bookings(){
   const on=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
   on('[data-bt]',b=>{S.btab=b.dataset.bt;Bookings()});
   on('[data-hf]',b=>{S.hf=b.dataset.hf;Bookings()});
-  on('[data-cancel]',b=>{S.bookings=S.bookings.filter(x=>x.id!==b.dataset.cancel);persist();toast('Booking cancelled · full refund started');Bookings()});
+  on('[data-cancel]',b=>{const x=S.bookings.find(y=>y.id===b.dataset.cancel);S.bookings=S.bookings.filter(y=>y!==x);
+    if(x)S.history.unshift({id:x.id,aid:x.aid,date:x.date,slot:x.slot,dur:x.dur,st:'cxl_you',paid:x.paid,at:x.at,refAt:Date.now()});persist();toast('Booking cancelled · refund of '+rupee(x?x.paid:0)+' started');Bookings()});
+  on('[data-rcpt]',b=>openReceipt(b.dataset.rcpt));
   on('[data-resched]',b=>openResched(b.dataset.resched));
   on('[data-withdraw]',b=>{const x=S.bookings.find(y=>y.id===b.dataset.withdraw);delete x.rs;persist();toast('Request withdrawn · your call stays at the original time');Bookings()});
   on('[data-approve]',b=>{const x=S.bookings.find(y=>y.id===b.dataset.approve),a=get(x.aid);x.date=x.rs.date;x.slot=x.rs.slot;x.rs.state='approved';persist();toast(`${a.first} approved · call moved to ${dShort(x.date)} · ${tShort(x.slot)}`);Bookings()});
@@ -2169,11 +2222,13 @@ function AlumSettings(){
   const MAXT=5;
   const PMIN=99,PMAX=499,PSTEP=10; const clampP=v=>Math.min(PMAX,Math.max(PMIN,Math.round(v)||PMIN)); c.price=clampP(c.price); let pmsg='';
   const priceOk=()=>c.price>=PMIN&&c.price<=PMAX;
-  const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,prof:()=>!c.topics.length};
+  const upiOk=()=>!c.upi||/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(c.upi);
+  const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,prof:()=>!c.topics.length,earn:()=>!upiOk()};
   const valid=()=>!Object.values(err).some(f=>f());
   const dayTxt=()=>{const on=DAYS.filter(([d])=>!c.off.includes(d)).map(x=>x[1]);return on.length===7?'Every day':on.join()==='Mon,Tue,Wed,Thu,Fri'?'Mon–Fri':on.length?on.join(', '):'No days'};
   const NAV=[['price','Pricing',I.tag||'',()=>`₹${c.price||0} · up to ${c.maxDur} min`],['avail','Availability',I.cal||'',()=>`${dayTxt()} · ${c.slots.length} slot${c.slots.length===1?'':'s'}`],
-    ['rules','Booking rules',I.clock||'',()=>`${c.instant?'Instant':'Approve first'} · ${c.notice}h notice`],['prof','Profile',I.user||'',()=>`${c.topics.length} topic${c.topics.length===1?'':'s'}${c.photo?' · photo':''}`]];
+    ['rules','Booking rules',I.clock||'',()=>`${c.instant?'Instant':'Approve first'} · ${c.notice}h notice`],['prof','Profile',I.user||'',()=>`${c.topics.length} topic${c.topics.length===1?'':'s'}${c.photo?' · photo':''}`],
+    ['earn','Earnings & payouts','',()=>c.upi&&upiOk()?`UPI · ${c.upi}`:'Add a UPI ID']];
   const row=(t,h,ctl,cls='')=>`<div class="srow ${cls}"><div class="sl"><b>${t}</b>${h?`<small>${h}</small>`:''}</div><div class="sc">${ctl}</div></div>`;
   const sec={
     price:()=>`
@@ -2190,6 +2245,11 @@ function AlumSettings(){
       ${row('How learners book','',`<div class="radios">${[[true,'Instant booking','Learners book any open slot straight away'],[false,'Approve each request','You accept or decline within your reply time']].map(([v,t,d])=>`<button class="${c.instant===v?'on':''}" data-inst="${v}" role="radio" aria-checked="${c.instant===v}"><i></i><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`)}
       ${row('Minimum notice','How soon before a call learners can book it.',`<select class="ain" id="asNotice">${[1,3,6,12,24].map(h=>`<option value="${h}" ${c.notice===h?'selected':''}>${h} hour${h>1?'s':''}</option>`).join('')}</select>`)}
       ${row('Usual reply time','Shown on your profile.',`<select class="ain" id="asReply">${[2,4,6,12,24].map(h=>`<option value="${h}" ${c.reply===h?'selected':''}>Within ${h} hours</option>`).join('')}</select>`)}`,
+    earn:()=>{const nm=(()=>{const d=new Date(today);d.setDate(d.getDate()+((8-d.getDay())%7||7));return `${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`})();return `
+      <div class="as-earn"><div><b>₹0</b><small>Earned this month</small></div><div><b>₹0</b><small>Waiting to be paid</small></div><div><b>Mon, ${nm}</b><small>Next payout</small></div></div>
+      ${row('Payout method','We send your earnings to this UPI ID.',`<input class="ain" id="asUpi" placeholder="yourname@bank" value="${esc(c.upi||'')}" autocomplete="off" aria-label="UPI ID">${upiOk()?(c.upi?'<p class="as-ok">✓ Payouts go to this UPI ID</p>':'<p class="as-warn">Add a UPI ID so we can pay you for completed calls</p>'):'<p class="aerr">Enter a valid UPI ID, like yourname@bank</p>'}`)}
+      ${row('Payout schedule','',`<p class="as-txt">Every Monday, for calls completed the week before. You keep your full price — YourDegree covers first-call discounts for learners.</p>`)}
+      ${row('Payout history','',`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}`},
     prof:()=>{const a=alumFromUser({...u,alum:c});return `
       ${row('Photo','A clear, friendly photo gets more bookings.',`<div class="as-photo"><img src="${a.img}" alt=""><label class="btn-line sm"><input type="file" accept="image/*" id="asPhoto" hidden>${c.photo?'Change':'Upload photo'}</label>${c.photo?'<button class="ulink" id="asPhotoRm">Remove</button>':''}</div>`)}
       ${row('Headline','Leave empty to use your role and degree.',`<input class="ain" id="asHead" maxlength="120" placeholder="${esc(a.headline)}" value="${esc(c.headline)}"><div class="as-cc"><span id="hdN">${c.headline.length}</span>/120</div>`)}
@@ -2240,6 +2300,7 @@ function AlumSettings(){
     all('[data-tp]',b=>b.onclick=()=>ch(()=>{const v=b.dataset.tp;c.topics=c.topics.includes(v)?c.topics.filter(x=>x!==v):c.topics.length<MAXT?[...c.topics,v]:c.topics}));
     const no=q('#asNotice');if(no)no.onchange=e=>ch(()=>{c.notice=+e.target.value});
     const re=q('#asReply');if(re)re.onchange=e=>ch(()=>{c.reply=+e.target.value});
+    const up=q('#asUpi');if(up){up.oninput=()=>{c.upi=up.value.trim();soft()};up.onchange=()=>setTimeout(()=>{if(document.contains(up))draw()},0)}
     const hd=q('#asHead');if(hd)hd.oninput=()=>{c.headline=hd.value;q('#hdN').textContent=hd.value.length;soft()};
     const ab=q('#asAbout');if(ab)ab.oninput=()=>{c.about=ab.value;q('#abN').textContent=ab.value.length;soft()};
     const ph=q('#asPhoto');if(ph)ph.onchange=()=>{const f=ph.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Please choose an image');return}
@@ -2376,16 +2437,11 @@ function MyProfile(sub){
   const isAlum=u.role==='alum', ver=isAlum&&u.onb&&u.onb.status==='verified', inRev=isAlum&&u.onb&&u.onb.status==='review';
   const PAGES=[
     ['personal','Personal details','Name, mobile number and email',PF_ICON.user],
-    ['payments','Payments & refunds','Receipts and refund status',PF_ICON.card],
-    ...(isAlum?[['payouts','Payouts','Earnings and where we send them',PF_ICON.wallet]]:[]),
     ['help','Help & support','FAQs and contact options',PF_ICON.help]];
   if(sub&&!PAGES.some(x=>x[0]===sub)){location.hash='#/profile';return}
   const row=(href,t,d,ic,extra='')=>`<a class="pf-row" href="${href}"><span class="pf-ri">${ic}</span><span class="pf-rt"><b>${t}</b><small>${d}</small></span>${extra}<span class="pf-ar">›</span></a>`;
   const crumbs=t=>`<div class="pf-crumb"><a href="#/profile" class="pf-back" aria-label="Back to profile">‹</a><a href="#/profile">Profile</a><span>›</span><b>${t}</b></div>`;
   const side=()=>`<aside class="pf-side"><a class="${!sub?'on':''}" href="#/profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Overview</a>${PAGES.map(([k,t,,ic])=>`<a class="${sub===k?'on':''}" href="#/profile/${k}">${ic}${t}</a>`).join('')}<button id="pfOut2">${PF_ICON.out}Sign out</button></aside>`;
-  const hist=()=>[...S.bookings.map(b=>({id:b.id,aid:b.aid,date:b.date,amt:b.paid,st:'paid'})),
-    ...S.history.map(h=>{const a=get(h.aid);const amt=a?priceFor(a,h.dur):0;return {id:h.id.replace('H-','YD-AC-47'),aid:h.aid,date:h.date,amt,st:h.st==='done'||h.st==='ns_you'?'paid':'refunded'}})];
-  const fmtD=d=>{const x=new Date(d);return `${x.getDate()} ${MON[x.getMonth()].slice(0,3)} ${x.getFullYear()}`};
   const pages={
     overview:()=>{
       const up=S.bookings.length, sv=S.saved.size;
@@ -2400,8 +2456,6 @@ function MyProfile(sub){
         ${alumCard}
         <h3 class="pf-gh">Your activity</h3>
         <div class="pf-group">${row('#/bookings','My bookings',up?`${up} upcoming · pending and past calls`:'Upcoming, pending and past calls',PF_ICON.cal)}${row('#/saved','Saved alumni',sv?`${sv} saved`:'None saved yet',PF_ICON.heart)}</div>
-        <h3 class="pf-gh">Account settings</h3>
-        <div class="pf-group">${PAGES.filter(x=>x[0]!=='help'&&x[0]!=='personal').map(([k,t,d,ic])=>row('#/profile/'+k,t,d,ic)).join('')}</div>
         <h3 class="pf-gh">Support</h3>
         <div class="pf-group">${row('#/profile/help','Help & support','FAQs and contact options',PF_ICON.help)}<a class="pf-row" href="https://www.yourdegree.com/terms" target="_blank" rel="noopener"><span class="pf-ri">${PF_ICON.doc}</span><span class="pf-rt"><b>Terms & privacy</b><small>Opens yourdegree.com</small></span><span class="pf-ar">↗</span></a></div>
         <button class="pf-signout" id="pfOut">${PF_ICON.out}Sign out</button>
@@ -2423,20 +2477,12 @@ function MyProfile(sub){
       return `<section class="pf-card pf-ntf"><div class="pf-nh"><span></span><b>WhatsApp</b><b>SMS</b><b>Email</b></div>
         ${CATS.map(([k,t,d,lock])=>`<div class="pf-nr"><div><b>${t}</b><small>${d}${lock?' · always on':''}</small></div>${['wa','sms','em'].map(ch=>`<label class="pf-cb" data-l="${ch==='wa'?'WhatsApp':ch==='sms'?'SMS':'Email'}"><input type="checkbox" data-n="${k}|${ch}" ${(n[k]||{})[ch]?'checked':''} ${lock?'disabled':''}><span></span></label>`).join('')}</div>`).join('')}</section>
         <p class="pf-note">Booking updates can’t be turned off, so you never miss a call.</p>`},
-    payments:()=>{const h=hist();return `
-        <section class="pf-card pf-list">${h.length?h.map(x=>{const a=get(x.aid);return `<div class="pf-pay"><div><b>${a?esc(a.name):'Alumni call'}</b><small>${fmtD(x.date)} · ${x.id}</small></div><div class="pf-amt"><b>${rupee(x.amt)}</b><span class="pf-st ${x.st}">${x.st==='paid'?'Paid':'Refunded'}</span></div></div>`}).join(''):'<p class="pf-none">No payments yet. Your receipts appear here after you book a call.</p>'}</section>
-        <p class="pf-note">Refunds go back to your original payment method within 5–7 working days. You’re refunded in full if an alum cancels or doesn’t join.</p>`},
-    payouts:()=>{const up=u.payout||'';return `
-        <section class="pf-card"><div class="pf-stats big"><div><b>₹0</b><small>Earned this month</small></div><div><b>₹0</b><small>Pending payout</small></div><div><b>Mondays</b><small>Weekly payout day</small></div></div></section>
-        <h3 class="pf-gh">Payout method</h3>
-        <section class="pf-card">${up&&!window.__pfEdUpi?`<div class="pf-li"><div><b>UPI · ${esc(up)}</b><small>Payouts are sent here every Monday for calls completed the week before.</small></div><button class="ulink" id="pfUpiEd">Change</button></div>`
-          :`<div class="ob-l">UPI ID</div><input class="ain" id="pfUpi" placeholder="yourname@bank" value="${esc(up)}" autocomplete="off"><p class="aerr" id="pfUpiErr" hidden></p><p class="pf-note">We send your earnings to this UPI ID every Monday.</p><div class="pf-acts"><button class="btn-dark" id="pfUpiSave">Save UPI ID</button></div>`}</section>
-        <h3 class="pf-gh">Payout history</h3><section class="pf-card"><p class="pf-none">No payouts yet. They appear here after your first completed call.</p></section>`},
     help:()=>`<section class="pf-card pf-faq">${[
         ['How do calls work?','Calls are 1:1 video calls. You get the joining link by WhatsApp and email once the booking is confirmed.'],
+        ['Where are my receipts and refunds?','On each booking in My bookings. Tap Receipt to see what you paid and any refund.'],
         ['Can I reschedule or cancel?','Yes, from My bookings. A reschedule is a request that the alum approves. Cancel more than 24 hours before the call for a full refund.'],
         ['What if the alum doesn’t join?','You get a full refund automatically, back to your original payment method in 5–7 working days.'],
-        ...(isAlum?[['How are alumni verified?','We check your latest role with proof of work and your degree with proof of education before your profile goes live.'],['When do I get paid?','Every Monday, for calls completed the week before, to the UPI ID in Payouts.']]:[])
+        ...(isAlum?[['How are alumni verified?','We check your latest role with proof of work and your degree with proof of education before your profile goes live.'],['When do I get paid?','Every Monday, for calls completed the week before, to the UPI ID in your alum profile under Earnings & payouts.']]:[])
       ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
       <h3 class="pf-gh">Still need help?</h3>
       <section class="pf-card pf-list"><div class="pf-li"><div><b>Chat with support</b><small>Mon–Sat, 10 AM – 7 PM</small></div><a class="ulink" href="https://www.yourdegree.com/" target="_blank" rel="noopener">Open chat ↗</a></div>
@@ -2463,10 +2509,6 @@ function MyProfile(sub){
     document.body.style.overflow='hidden';q('#pdNo').onclick=closeModal;q('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
     q('#pdYes').onclick=()=>{AUTH.accounts=AUTH.accounts.filter(x=>x.phone!==u.phone);AUTH.user=null;saveAuth();syncAlumni();drawMe();closeModal();toast('Account deleted');location.hash='#/'}};
   all('[data-n]',cb=>cb.onchange=()=>{const [k,ch]=cb.dataset.n.split('|');u.notif[k][ch]=cb.checked;saveUser();toast('Preferences saved')});
-  if(q('#pfUpiEd'))q('#pfUpiEd').onclick=()=>{window.__pfEdUpi=true;MyProfile(sub)};
-  if(q('#pfUpiSave'))q('#pfUpiSave').onclick=()=>{const v=q('#pfUpi').value.trim(),er=q('#pfUpiErr');
-    if(!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(v)){er.hidden=false;er.textContent='Enter a valid UPI ID, like yourname@bank';return}
-    u.payout=v;saveUser();window.__pfEdUpi=false;toast('UPI ID saved');MyProfile(sub)};
 }
 
 document.querySelectorAll('.yf h4').forEach(h=>h.onclick=()=>{if(matchMedia('(max-width:860px)').matches)h.parentElement.classList.toggle('open')});
