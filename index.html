@@ -2001,7 +2001,7 @@ body.adm-on{background:#f7f7f8}
 .adm-top h1{font-family:var(--yd-disp,"Cal Sans",system-ui);font-size:30px;font-weight:600;margin:0}
 .adm-top p{margin:4px 0 0;font-size:14px;color:#6b6e75}
 .adm-demo{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#fff7e6;color:#8a5a00}
-.adm-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}.adm-kpis.three{grid-template-columns:repeat(3,1fr);margin-bottom:24px}
+.adm-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}.adm-kpis.three{grid-template-columns:repeat(4,1fr);margin-bottom:24px}
 .adm-kpi{background:#fff;border:1px solid #ececee;border-radius:18px;padding:18px 20px}
 .adm-kpi>span{display:block;font-size:13.5px;color:#6b6e75}
 .adm-kpi>b{display:block;font-family:var(--yd-disp,inherit);font-size:28px;font-weight:600;margin:6px 0 4px;letter-spacing:-.2px}
@@ -2087,6 +2087,12 @@ input.adm-in{flex:0 1 360px}
   .adm-t{min-width:720px}.adm-t.sm{min-width:0}
   .adm-m{border-radius:24px 24px 0 0}
 }
+
+.inv-by{margin:-4px 0 14px;font-size:13.5px;color:#4a5568}
+.inv-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:4px 0 16px;padding:12px 14px;border:1px solid #ececee;border-radius:14px;background:#fafafa}
+.inv-row:hover{border-color:#1a202c}.inv-row>span svg{width:20px;height:20px}.inv-row div{flex:1}.inv-row b{display:block;font-size:14px}.inv-row small{font-size:12.5px;color:#6b6e75}.inv-row em{font-style:normal;font-weight:600;font-size:13.5px;text-decoration:underline}
+.adm-inv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#1a202c;white-space:nowrap;padding:4px 0}.adm-inv svg{width:15px;height:15px}.adm-inv:hover{text-decoration:underline}
+@media (max-width:860px){.adm-kpis.three{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -2780,7 +2786,7 @@ function downloadPdf(file,title,sub,amount,rows,sum,note){
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',`<< /Length ${cs.length} >>\nstream\n${cs}endstream`];
   let pdf='%PDF-1.4\n';const off=[];objs.forEach((o,i)=>{off.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
   const xr=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
-  const url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Receipt downloaded')}
+  const url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast(file.startsWith('invoice')?'Invoice downloaded':file.startsWith('payout')?'Statement downloaded':'Receipt downloaded')}
 function rcModal(html,onDl){const root=$('#modalRoot');root.innerHTML=`<div class="scrim" id="scrim"><div class="modal rcpt" role="dialog" aria-label="Receipt">${html}<button class="btn-dark rc-dl-btn" id="rcDl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download receipt (PDF)</button></div></div>`;
   document.body.style.overflow='hidden';$('#rcx').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};$('#rcDl').onclick=onDl}
 function openAlumReceipt(u,x){if(!x)return;
@@ -2950,6 +2956,21 @@ function payouts(u){const L=(u.sess||[]).filter(x=>x.st==='done'||x.st==='ns_lea
   L.forEach(x=>{const d=payDate(x.date),k=d.getTime();(G[k]=G[k]||{date:d,calls:[]}).calls.push(x)});
   return Object.values(G).map(g=>{g.calls.sort((a,b)=>new Date(a.date)-new Date(b.date));g.amt=g.calls.reduce((t,x)=>t+x.amt,0);g.paid=g.calls.every(x=>x.paidOut);
     const ws=new Date(g.date);ws.setDate(ws.getDate()-7);const we=new Date(g.date);we.setDate(we.getDate()-1);g.from=ws;g.to=we;g.utr=g.paid?payUtr(g.date):'';g.id='PO-'+g.date.getFullYear()+String(g.date.getMonth()+1).padStart(2,'0')+String(g.date.getDate()).padStart(2,'0');return g}).sort((a,b)=>b.date-a.date)}
+/* self-billed invoice: YourDegree issues it on the alum's behalf for each payout */
+function invNo(payId,phone){return 'SBI-'+payId.replace(/^PO-/,'').slice(0,8)+'-'+String(phone).replace(/\D/g,'').slice(-4)}
+function openInvoice(v){ // v={no,date,name,phone,email,upi,from,to,lines:[{d,who,dur,st,amt}],amt,paid}
+  const dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`,ds=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;
+  const meta=[['Invoice no.',v.no],['Invoice date',dm(v.date)],['Service period',`${ds(v.from)} – ${dm(v.to)}`],['Supplier (alum)',v.name],['Supplier contact',`+91 ${v.phone}${v.email?' · '+v.email:''}`],['Paid to',v.upi?'UPI '+v.upi:'UPI ID not added yet'],['Billed to','YourDegree · Alumni Connect'],['Status',v.paid?'Paid':'Payment due on '+dm(v.date)]];
+  const lines=v.lines.map(x=>[`${ds(new Date(x.d))} · ${x.who} · ${x.dur} min ${x.st==='ns'?'(learner no-show)':'mentoring call'}`,rupee(x.amt)]);
+  const sum=[...lines,[`Total · ${v.lines.length} call${v.lines.length>1?'s':''}`,rupee(v.amt),1]];
+  const note=`Self-billed invoice. Generated by YourDegree on behalf of ${v.name} for mentoring calls delivered on Alumni Connect, as agreed when they joined as an alum. No signature required.`;
+  rcModal(`<div class="rc-h"><div><small>Invoice · self-billed</small><h2>${rupee(v.amt)}</h2><span class="rc-st" style="--c:${v.paid?'#1a7f4b':'#b26b00'}">${v.paid?'Paid':'Payment due'}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
+    <p class="inv-by">Issued by YourDegree on behalf of <b>${esc(v.name)}</b></p>
+    <dl class="rc-dl">${meta.map(([k,x])=>`<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl>
+    <div class="po-calls"><div class="po-ch">Services</div>${v.lines.map(x=>`<div><span><b>Mentoring call · ${x.dur} min</b><small>${ds(new Date(x.d))} · ${esc(x.who)}${x.st==='ns'?' · learner didn’t join':''}</small></span><b>${rupee(x.amt)}</b></div>`).join('')}</div>
+    <div class="rc-sum"><div class="t"><span>Total</span><span>${rupee(v.amt)}</span></div></div><p class="rc-n">${esc(note)}</p>`,
+    ()=>downloadPdf(`invoice-${v.no}.pdf`,'Invoice (self-billed)',`Issued by YourDegree on behalf of ${v.name}`,rupee(v.amt),meta,sum,note));
+  const b=document.querySelector('#rcDl');if(b)b.lastChild.textContent='Download invoice (PDF)'}
 function openPayout(u,g){const upi=(u.alum&&u.alum.upi)||'',dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`,fd=d=>`${DOW[d.getDay()].slice(0,3)}, ${dm(d)} ${d.getFullYear()}`;
   const st=g.paid?['Paid','#1a7f4b']:upi?['Scheduled','#b26b00']:['On hold · add a UPI ID','#b42318'];
   const rows=[['Payout ID',g.id],['Payout date',fd(g.date)],['For calls between',`${dm(g.from)} – ${dm(g.to)} ${g.to.getFullYear()}`],['Paid to',upi?'UPI '+upi:g.paid?'Your UPI ID':'No UPI ID yet'],['Bank reference (UTR)',g.utr||'Shared once paid']];
@@ -2958,10 +2979,13 @@ function openPayout(u,g){const upi=(u.alum&&u.alum.upi)||'',dm=d=>`${d.getDate()
   const note='You keep your full price. YourDegree covers first-call discounts. You are paid for learner no-shows too.';
   rcModal(`<div class="rc-h"><div><small>Payout statement</small><h2>${rupee(g.amt)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
     <dl class="rc-dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <button class="inv-row" id="poInv"><span>${I.doc||''}</span><div><b>Invoice ${invNo(g.id,u.phone)}</b><small>Generated by YourDegree on your behalf</small></div><em>View</em></button>
     <div class="po-calls"><div class="po-ch">Calls in this payout</div>${g.calls.map(x=>`<div><span><b>${esc(x.who)}</b><small>${crow(x)[0].split(' · ')[0]} · ${x.dur} min · ${x.st==='done'?'Completed':'Learner didn’t join'}</small></span><b>${rupee(x.amt)}</b></div>`).join('')}</div>
     <div class="rc-sum">${sum.map(([k,v,b])=>`<div class="${b?'t':''}"><span>${k}</span><span>${v}</span></div>`).join('')}</div><p class="rc-n">${note}</p>`,
     ()=>downloadPdf(`payout-${g.id}.pdf`,'Payout statement',`${u.name} | Alum on YourDegree Alumni Connect`,rupee(g.amt),[...rows,...g.calls.map(crow)],sum,note));
-  const b=document.querySelector('#rcDl');if(b)b.lastChild.textContent='Download statement (PDF)'}
+  const b=document.querySelector('#rcDl');if(b)b.lastChild.textContent='Download statement (PDF)';
+  const iv=$('#poInv');if(iv)iv.onclick=()=>openInvoice({no:invNo(g.id,u.phone),date:g.date,name:u.name,phone:u.phone,email:u.email,upi,from:g.from,to:g.to,paid:g.paid,amt:g.amt,
+    lines:g.calls.map(x=>({d:x.date,who:x.who,dur:x.dur,st:x.st==='done'?'done':'ns',amt:x.amt}))})}
 function alumMoney(u){if(!u.sess&&u.onb&&u.onb.status==='verified'){u.sess=seedSess(u);if(AUTH.user===u)saveUser()}const L=(u.sess||[]).filter(x=>x.st==='done'||x.st==='ns_learner');const m=today.getMonth();
   return {month:L.filter(x=>new Date(x.date).getMonth()===m).reduce((t,x)=>t+x.amt,0),pending:L.filter(x=>!x.paidOut).reduce((t,x)=>t+x.amt,0),done:(u.sess||[]).filter(x=>x.st==='done').length,
     rating:(()=>{const r=(u.sess||[]).filter(x=>x.rating);return r.length?(r.reduce((t,x)=>t+x.rating,0)/r.length).toFixed(1):''})()}}
@@ -3221,7 +3245,7 @@ function Onboarding(){
         <div><span>${OBI.shield}</span><p><b>We verify your details</b>Usually within 24–48 hours. We’ll message you when it’s done.</p></div>
         <div><span>${OBI.cal}</span><p><b>Set your price and times</b>Choose what a call costs and when you’re free.</p></div>
         <div><span>${OBI.live}</span><p><b>Go live</b>Learners can find and book a call with you.</p></div></div></div>
-      <label class="ob-chk big obx-decl"><input type="checkbox" id="obDecl" ${O.decl?'checked':''}> I confirm these details are true and the documents are mine</label>`}
+      <label class="ob-chk big obx-decl"><input type="checkbox" id="obDecl" ${O.decl?'checked':''}> I confirm these details are true and the documents are mine, and I agree that YourDegree issues invoices on my behalf for my payouts</label>`}
   }};
   const segFill=n=>{const ph=OB_PH[cur()];if(ph>n)return 100;if(ph<n)return 0;const L=OB_SCR.filter(x=>OB_PH[x]===n);return Math.round((L.indexOf(cur())+1)/L.length*100)};
   const draw=()=>{
@@ -3363,10 +3387,12 @@ function admBookings(){
   return admBookings.c=L.sort((a,b)=>b.date-a.date)}
 function admPayouts(){
   const B=admBookings(),G={};
-  B.filter(b=>b.st==='completed'||b.st==='no_show').forEach(b=>{const m=admMon(b.date);m.setDate(m.getDate()+7);const k=m.toDateString()+'|'+b.aid;(G[k]=G[k]||{pay:m,aid:b.aid,alum:b.alum,calls:0,amt:0}).calls++;G[k].amt+=b.full});
+  B.filter(b=>b.st==='completed'||b.st==='no_show').forEach(b=>{const m=admMon(b.date);m.setDate(m.getDate()+7);const k=m.toDateString()+'|'+b.aid;(G[k]=G[k]||{pay:m,aid:b.aid,alum:b.alum,calls:0,amt:0,lines:[]}).calls++;G[k].amt+=b.full;G[k].lines.push({d:b.date,who:b.learner,dur:b.dur,st:b.st==='completed'?'done':'ns',amt:b.full})});
   const hold=new Set(A.filter(a=>!a.mine).slice(-2).map(a=>a.id));
   return Object.values(G).map(g=>{const id='PO-'+g.pay.getFullYear()+String(g.pay.getMonth()+1).padStart(2,'0')+String(g.pay.getDate()).padStart(2,'0')+'-'+g.aid;
     const due=g.pay<=today,st=ADM.paid[id]?'paid':due&&!hold.has(g.aid)?'paid':hold.has(g.aid)?'hold':'scheduled';return {...g,id,st}}).sort((a,b)=>b.pay-a.pay||b.amt-a.amt)}
+const admKey=id=>{const d=String(id).replace(/\D/g,'');if(d.length>=4)return d;let h=7;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))%9000;return String(1000+h)};
+const admInvNo=p=>invNo(p.id.split('-').slice(0,2).join('-'),admKey(p.aid));
 function Admin(tab){
   tab=['overview','verify','alumni','bookings','payouts'].includes(tab)?tab:'overview';
   document.body.classList.add('adm-on');
@@ -3482,11 +3508,12 @@ function admPay(){
   return `<div class="adm-kpis three">
       <div class="adm-kpi"><span>Next payout run</span><b>${tot('scheduled')}</b><small class="mu">${c('scheduled')[0]?'Monday '+admFmt(c('scheduled')[0].pay):'–'} · ${new Set(c('scheduled').map(p=>p.aid)).size} alumni</small></div>
       <div class="adm-kpi"><span>On hold</span><b>${tot('hold')}</b><small class="mu">No UPI ID added yet</small></div>
+      <div class="adm-kpi"><span>Invoices this run</span><b>${new Set(c('scheduled').map(p=>p.aid)).size}</b><small class="mu">Self-billed · generated for each payout</small></div>
       <div class="adm-kpi"><span>Paid · last 12 weeks</span><b>${tot('paid')}</b><small class="mu">${c('paid').length} payouts</small></div></div>
     <div class="adm-seg">${[['scheduled','Scheduled'],['hold','On hold'],['paid','Paid']].map(x=>`<button class="${f===x[0]?'on':''}" data-adpo="${x[0]}">${x[1]} <em>${c(x[0]).length}</em></button>`).join('')}</div>
-    <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Payout</th><th>Alum</th><th>Pay date</th><th class="r">Calls</th><th class="r">Amount</th><th>Status</th>${f==='paid'?'':'<th></th>'}</tr></thead><tbody>
+    <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Payout</th><th>Alum</th><th>Pay date</th><th class="r">Calls</th><th class="r">Amount</th><th>Status</th><th>Invoice</th>${f==='paid'?'':'<th></th>'}</tr></thead><tbody>
     ${L.slice(0,40).map(p=>`<tr><td><b class="mono">${p.id.split('-').slice(0,2).join('-')}</b></td><td>${esc(p.alum)}</td><td>Mon, ${admFmt(p.pay)}</td><td class="r">${p.calls}</td><td class="r"><b>${rupee(p.amt)}</b></td>
-      <td><span class="adm-st ${p.st==='paid'?'ok':p.st==='hold'?'bad':'mu'}">${p.st==='paid'?'Paid':p.st==='hold'?'On hold · no UPI':'Scheduled'}</span></td>${f==='paid'?'':`<td class="r">${p.st==='hold'?`<button class="adm-btn" data-remind="${esc(p.alum)}">Remind</button>`:`<button class="adm-btn" data-markpaid="${p.id}">Mark paid</button>`}</td>`}</tr>`).join('')}</tbody></table>
+      <td><span class="adm-st ${p.st==='paid'?'ok':p.st==='hold'?'bad':'mu'}">${p.st==='paid'?'Paid':p.st==='hold'?'On hold · no UPI':'Scheduled'}</span></td><td><button class="adm-inv" data-inv="${p.id}">${ADI.doc}${admInvNo(p)}</button></td>${f==='paid'?'':`<td class="r">${p.st==='hold'?`<button class="adm-btn" data-remind="${esc(p.alum)}">Remind</button>`:`<button class="adm-btn" data-markpaid="${p.id}">Mark paid</button>`}</td>`}</tr>`).join('')}</tbody></table>
     ${L.length?'':'<div class="adm-empty in">Nothing here.</div>'}</div>`}
 function admWire(tab){
   const all=(x,f)=>document.querySelectorAll(x).forEach(f), re=()=>Admin(tab);
@@ -3499,6 +3526,8 @@ function admWire(tab){
   all('[data-pg]',b=>b.onclick=()=>{S.adp=+b.dataset.pg;re();scrollTo(0,0)});
   all('[data-adpo]',b=>b.onclick=()=>{S.adpo=b.dataset.adpo;re()});
   all('[data-markpaid]',b=>b.onclick=e=>{e.stopPropagation();ADM.paid[b.dataset.markpaid]=1;saveAdm();toast('Marked as paid');re()});
+  all('[data-inv]',b=>b.onclick=e=>{e.stopPropagation();const p=admPayouts().find(x=>x.id===b.dataset.inv);if(!p)return;const a=A.find(x=>x.id===p.aid)||{};const fr=new Date(p.pay);fr.setDate(fr.getDate()-7);const to=new Date(p.pay);to.setDate(to.getDate()-1);
+    openInvoice({no:admInvNo(p),date:p.pay,name:p.alum,phone:a.mine?a.id.replace(/\D/g,''):'98xxxx'+admKey(p.aid),email:'',upi:p.st==='hold'?'':(p.alum.split(' ')[0].toLowerCase()+'@okaxis'),from:fr,to,paid:p.st==='paid',amt:p.amt,lines:p.lines.sort((x,y)=>x.d-y.d)})});
   all('[data-remind]',b=>b.onclick=()=>toast(`Reminder sent to ${b.dataset.remind} to add a UPI ID`));
   const q=$('#admQ');if(q)q.oninput=()=>{S.adq=q.value;clearTimeout(admWire.t);admWire.t=setTimeout(()=>{re();const n=$('#admQ');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
   const q2=$('#admQ2');if(q2)q2.oninput=()=>{S.adq2=q2.value;S.adp=1;clearTimeout(admWire.t);admWire.t=setTimeout(()=>{re();const n=$('#admQ2');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
