@@ -1322,6 +1322,18 @@ button.hx-amt:hover small{text-decoration:underline}
 .stb-d .hx-rv{color:#1a7f4b}
 .rc-dl-btn{width:100%;height:46px;justify-content:center;gap:8px;margin-top:16px;font-size:15px}
 .rc-dl-btn svg{width:18px;height:18px}
+
+.vbadge{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:#1a7f4b;background:#e7f6ee;border-radius:12px;padding:3px 9px}
+.vbadge.wip{color:#b26b00;background:#fff3da}
+.as-chk{display:flex;align-items:center;gap:8px;height:50px;font-size:14.5px;cursor:pointer}.as-chk input{width:18px;height:18px;accent-color:var(--ink)}
+.wl{display:flex;flex-direction:column;gap:10px}
+.wi{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px}
+.wg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.wg .ain{margin:0!important;height:42px;font-size:14px;max-width:none}
+.wi .ob-x{margin-top:6px}
+.wlock{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f7f7f8;border-radius:12px;padding:14px 16px;max-width:460px}
+.wlock small{display:block;font-size:12.5px;color:var(--muted)}.wlock b{font-size:14.5px;font-weight:600}
+.as .ob-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.as .ob-g2 .ain{max-width:none}
+@media (max-width:860px){.wlock{grid-template-columns:1fr}.as .ob-g2{grid-template-columns:1fr}.as .ob-g2.tight{grid-template-columns:1fr 1fr}.wg>input.ain{grid-column:1/-1}.as-chk{height:auto;margin-top:-4px}}
 </style>
 </head>
 <body>
@@ -2464,18 +2476,21 @@ function AlumSettings(){
   if(!u||u.role!=='alum'){location.hash='#/';return}
   if(!u.onb||u.onb.status!=='verified'){location.hash='#/onboarding';return}
   if(!u.alum){u.alum=defaultAlum(u);saveUser();syncAlumni()}
-  let c=JSON.parse(JSON.stringify(u.alum)), dirty=false, tab=window.__asTab||'price';
+  let c=JSON.parse(JSON.stringify(u.alum)), ob=JSON.parse(JSON.stringify(u.onb)), dirty=false, tab=window.__asTab||'price';
+  ob.past=ob.past||[];ob.edu2=ob.edu2||[];
   const DAYS=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
   const GROUPS=[['Morning',['07:00 AM','08:00 AM','09:00 AM']],['Afternoon',['12:00 PM','01:00 PM','05:00 PM']],['Evening',['06:00 PM','06:30 PM','07:00 PM','08:00 PM','09:00 PM','09:30 PM','10:00 PM']]];
   const MAXT=5;
   const PMIN=99,PMAX=499,PSTEP=10; const clampP=v=>Math.min(PMAX,Math.max(PMIN,Math.round(v)||PMIN)); c.price=clampP(c.price); let pmsg='';
   const priceOk=()=>c.price>=PMIN&&c.price<=PMAX;
   const upiOk=()=>!c.upi||/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(c.upi);
-  const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,prof:()=>!c.topics.length,earn:()=>!upiOk()};
+  const roleChanged=()=>ob.role.title.trim()!==u.onb.role.title||ob.role.co.trim()!==u.onb.role.co;
+  const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,prof:()=>!c.topics.length,work:()=>!ob.role.title.trim()||!ob.role.co.trim()||!ob.role.field||ob.past.some(x=>!x.title.trim()||!x.co.trim())||ob.edu2.some(x=>!x.course||!x.uni.trim()),earn:()=>!upiOk()};
   const valid=()=>!Object.values(err).some(f=>f());
   const dayTxt=()=>{const on=DAYS.filter(([d])=>!c.off.includes(d)).map(x=>x[1]);return on.length===7?'Every day':on.join()==='Mon,Tue,Wed,Thu,Fri'?'Mon–Fri':on.length?on.join(', '):'No days'};
   const NAV=[['price','Pricing',I.tag||'',()=>`₹${c.price||0} · up to ${c.maxDur} min`],['avail','Availability',I.cal||'',()=>`${dayTxt()} · ${c.slots.length} slot${c.slots.length===1?'':'s'}`],
     ['rules','Booking rules',I.clock||'',()=>`${c.instant?'Instant':'Approve first'} · ${c.notice}h notice`],['prof','Profile',I.user||'',()=>`${c.topics.length} topic${c.topics.length===1?'':'s'}${c.photo?' · photo':''}`],
+    ['work','Experience & education','',()=>`${ob.role.title||'Role'} at ${ob.role.co||'company'}`],
     ['earn','Earnings & payouts','',()=>c.upi&&upiOk()?`UPI · ${c.upi}`:'Add a UPI ID']];
   const row=(t,h,ctl,cls='')=>`<div class="srow ${cls}"><div class="sl"><b>${t}</b>${h?`<small>${h}</small>`:''}</div><div class="sc">${ctl}</div></div>`;
   const sec={
@@ -2498,14 +2513,31 @@ function AlumSettings(){
       ${row('Payout method','We send your earnings to this UPI ID.',`<input class="ain" id="asUpi" placeholder="yourname@bank" value="${esc(c.upi||'')}" autocomplete="off" aria-label="UPI ID">${upiOk()?(c.upi?'<p class="as-ok">✓ Payouts go to this UPI ID</p>':'<p class="as-warn">Add a UPI ID so we can pay you for completed calls</p>'):'<p class="aerr">Enter a valid UPI ID, like yourname@bank</p>'}`)}
       ${row('Payout schedule','',`<p class="as-txt">Every Monday, for calls completed the week before. You keep your full price — YourDegree covers first-call discounts for learners.</p>`)}
       ${row('Payout history','',(u.sess||[]).some(x=>x.paidOut)?`<div class="as-ph"><div><span>${(()=>{const d=lastMonday();return `Mon, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`})()}</span><b>${rupee((u.sess||[]).filter(x=>x.paidOut).reduce((t,x)=>t+x.amt,0))}</b><small>Paid${c.upi?' to '+esc(c.upi):''}</small></div></div>`:`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}`},
-    prof:()=>{const a=alumFromUser({...u,alum:c});return `
+    work:()=>{const r=ob.role,e=ob.edu,yrs=sel=>Array.from({length:30},(_,i)=>2026-i).map(y=>`<option ${sel==y?'selected':''}>${y}</option>`).join('');
+      const vb=ob.recheck?'<span class="vbadge wip">Re-checking</span>':'<span class="vbadge">✓ Verified</span>';
+      return `
+      ${row('Latest role',`What learners see on your card and profile.<br>${vb}`,`<div class="ob-g2"><div><div class="ob-l">Job title</div><input class="ain" data-w="title" value="${esc(r.title)}"></div><div><div class="ob-l">Company</div><input class="ain" data-w="co" value="${esc(r.co)}"></div></div>
+        ${roleChanged()?'<p class="as-warn" style="margin:-6px 0 14px">A new title or company needs new proof of work. After you save, we’ll ask for it by email. Your profile stays live while we check.</p>':''}
+        <div class="ob-l">Job field</div><div class="tps" style="margin-bottom:16px">${FIELDS.map(([k,n])=>`<button class="${r.field===k?'on':''}" data-wf="${k}">${n}</button>`).join('')}</div>
+        <div class="ob-g2"><div><div class="ob-l">Started</div><div class="ob-g2 tight"><select class="ain" data-w="sm">${MONTHS.map(m=>`<option ${r.sm===m?'selected':''}>${m}</option>`).join('')}</select><select class="ain" data-w="sy">${yrs(r.sy)}</select></div></div>
+        <div><div class="ob-l">&nbsp;</div><label class="as-chk"><input type="checkbox" id="wCur" ${r.cur?'checked':''}> I currently work here</label></div></div>`)}
+      ${row('Earlier roles','Past jobs help learners see your path.',`<div class="wl">${ob.past.map((x,i)=>`<div class="wi"><div class="wg"><input class="ain" data-pl="past|${i}|title" value="${esc(x.title)}" placeholder="Job title" aria-label="Job title"><input class="ain" data-pl="past|${i}|co" value="${esc(x.co)}" placeholder="Company" aria-label="Company">
+          <select class="ain" data-pl="past|${i}|from" aria-label="From"><option value="">From</option>${yrs(x.from)}</select><select class="ain" data-pl="past|${i}|to" aria-label="To"><option value="">To</option>${yrs(x.to)}</select></div><button class="ob-x" data-prm="past|${i}" aria-label="Remove role">${I.x}</button></div>`).join('')}
+        <button class="ob-add" data-padd="past">+ Add earlier role</button></div>`)}
+      ${row('Degree',`The degree learners book you to talk about.<br><span class="vbadge">✓ Verified</span>`,`<div class="wlock"><div><small>Course</small><b>${esc((Object.values(COURSES).flat().find(x=>x[0]===e.course)||[0,e.course])[1])}</b></div><div><small>University</small><b>${esc(e.uni)}</b></div><div><small>Graduated</small><b>${e.yr}</b></div><div><small>How you studied</small><b>${e.mode}</b></div></div>
+        <p class="as-txt muted" style="margin-top:10px;font-size:13px">A verified degree can’t be edited here. To correct it, contact <a href="#/profile/help">Help & support</a>.</p>`)}
+      ${row('Other degrees','Any other qualifications you’d like on your profile.',`<div class="wl">${ob.edu2.map((x,i)=>`<div class="wi"><div class="wg"><select class="ain" data-pl="edu2|${i}|course" aria-label="Course"><option value="">Course</option>${ALL_COURSES.map(cc=>`<option ${x.course===cc?'selected':''}>${cc}</option>`).join('')}</select><input class="ain" data-pl="edu2|${i}|uni" value="${esc(x.uni)}" placeholder="University or college" aria-label="University">
+          <select class="ain" data-pl="edu2|${i}|yr" aria-label="Graduation year"><option value="">Year</option>${yrs(x.yr)}</select></div><button class="ob-x" data-prm="edu2|${i}" aria-label="Remove degree">${I.x}</button></div>`).join('')}
+        <button class="ob-add" data-padd="edu2">+ Add another degree</button></div>`)}
+      ${err.work()?'<p class="aerr" style="margin:0 0 18px">Fill in job title, company and job field, and complete or remove any empty rows.</p>':''}`},
+    prof:()=>{const a=alumFromUser({...u,alum:c,onb:ob});return `
       ${row('Photo','A clear, friendly photo gets more bookings.',`<div class="as-photo"><img src="${a.img}" alt=""><label class="btn-line sm"><input type="file" accept="image/*" id="asPhoto" hidden>${c.photo?'Change':'Upload photo'}</label>${c.photo?'<button class="ulink" id="asPhotoRm">Remove</button>':''}</div>`)}
       ${row('Headline','Leave empty to use your role and degree.',`<input class="ain" id="asHead" maxlength="120" placeholder="${esc(a.headline)}" value="${esc(c.headline)}"><div class="as-cc"><span id="hdN">${c.headline.length}</span>/120</div>`)}
       ${row('About you','What you studied, what you do now and what learners can ask.',`<textarea class="ain as-ta" id="asAbout" maxlength="600" rows="5" placeholder="e.g. I did my MBA online while working full-time at Swiggy…">${esc(c.about)}</textarea><div class="as-cc"><span id="abN">${c.about.length}</span>/600</div>`)}
       ${row('Can help with',`Pick up to ${MAXT}. <span class="as-cnt">${c.topics.length}/${MAXT} selected</span>`,`<div class="tps">${TOPICS.map(t=>{const on=c.topics.includes(t.id);return `<button class="${on?'on':''}" data-tp="${t.id}" ${!on&&c.topics.length>=MAXT?'disabled':''}>${on?I.check||'':''}${t.n}</button>`}).join('')}</div>${c.topics.length?'':'<p class="aerr">Pick at least one topic</p>'}`)}`}
   };
   const draw=()=>{
-    const a=alumFromUser({...u,alum:c}), cur=NAV.find(n=>n[0]===tab);
+    const a=alumFromUser({...u,alum:c,onb:ob}), cur=NAV.find(n=>n[0]===tab);
     $('#app').innerHTML=`<div class="wrap"><div class="as">
       <div class="as-head"><div class="as-me"><img src="${a.img}" alt=""><div><h1>Your alum profile</h1><p>${esc(a.role)} at ${esc(a.co)} · ${esc(a.course)}’${String(a.yr).padStart(2,'0')}</p></div></div>
         <div class="as-ha"><a class="btn-line" href="#/profile">Account</a><button class="btn-line" id="asPrev">Preview card</button><a class="btn-line" href="#/alumni/${a.id}">View profile</a></div></div>
@@ -2521,7 +2553,7 @@ function AlumSettings(){
   };
   const ch=fn=>{fn();dirty=true;draw()};
   const soft=()=>{dirty=true;$('.as-bar').classList.add('show');$('#asSave').disabled=!valid();document.querySelectorAll('[data-tab2]').forEach(b=>b.classList.toggle('err',err[b.dataset.tab2]()))};
-  const preview=()=>{const a=alumFromUser({...u,alum:c});const root=$('#modalRoot');
+  const preview=()=>{const a=alumFromUser({...u,alum:c,onb:ob});const root=$('#modalRoot');
     root.innerHTML=`<div class="scrim" id="scrim"><div class="modal as-pm" role="dialog" aria-label="Card preview"><div class="as-pmh"><b>How learners see you</b><button class="bx" id="pmx" aria-label="Close">${I.x}</button></div><div class="as-pmb">${card(a)}</div><p class="ob-hint">This is your card in Browse Alumni${dirty?', including unsaved changes':''}.</p></div></div>`;
     document.body.style.overflow='hidden';root.querySelectorAll('.as-pmb button,.as-pmb [data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation()});
     $('#pmx').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()}};
@@ -2555,8 +2587,14 @@ function AlumSettings(){
       const im=new Image();im.onload=()=>{const z=360,cv=document.createElement('canvas');cv.width=cv.height=z;const k=Math.min(im.width,im.height);
         cv.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);ch(()=>{c.photo=cv.toDataURL('image/jpeg',.82)});URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
     const prm=q('#asPhotoRm');if(prm)prm.onclick=()=>ch(()=>{c.photo=''});
-    q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));c.price=clampP(c.price);pmsg='';dirty=false;draw()};
-    q('#asSave').onclick=()=>{if(!valid())return;u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
+    all('[data-w]',el=>{const f=el.dataset.w,h=()=>{ob.role[f]=el.value;soft()};el.oninput=h;el.onchange=()=>{h();if(f==='title'||f==='co')setTimeout(()=>{if(document.contains(el))draw()},0)}});
+    all('[data-wf]',b=>b.onclick=()=>ch(()=>{ob.role.field=b.dataset.wf}));
+    const wc=q('#wCur');if(wc)wc.onchange=()=>ch(()=>{ob.role.cur=wc.checked});
+    all('[data-pl]',el=>{const [k,i,f]=el.dataset.pl.split('|'),h=()=>{ob[k][+i][f]=el.value;soft()};el.oninput=h;el.onchange=h});
+    all('[data-prm]',b=>b.onclick=()=>ch(()=>{const [k,i]=b.dataset.prm.split('|');ob[k].splice(+i,1)}));
+    all('[data-padd]',b=>b.onclick=()=>{const k=b.dataset.padd;ch(()=>{ob[k].push(k==='past'?{title:'',co:'',from:'',to:''}:{course:'',uni:'',yr:''})});const L=document.querySelectorAll('.wi');const f=L[L.length-1]&&L[L.length-1].querySelector('.ain');if(f)f.focus()});
+    q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));ob=JSON.parse(JSON.stringify(u.onb));ob.past=ob.past||[];ob.edu2=ob.edu2||[];c.price=clampP(c.price);pmsg='';dirty=false;draw()};
+    q('#asSave').onclick=()=>{if(!valid())return;const rc=roleChanged();ob.role.title=ob.role.title.trim();ob.role.co=ob.role.co.trim();if(rc){ob.recheck=true;toast('Saved · we’ve emailed you to upload new proof of work')}u.onb=JSON.parse(JSON.stringify(ob));u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
   };
   draw();
 }
