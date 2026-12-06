@@ -3517,6 +3517,11 @@ function openAuth(o){
 }
 
 /* ============ account menu (styled after yourdegree.com) ============ */
+function becomeAlum(){
+  const go=()=>{const u=AUTH.user;if(u.role!=='alum'){u.role='alum';saveUser();drawMe()}
+    const to=u.onb&&u.onb.status==='verified'?'#/alum':'#/onboarding';if(location.hash===to)route();else location.hash=to};
+  if(!AUTH.user)return openAuth({role:'alum',why:'to become an alum',then:go});
+  go()}
 const closeMenu=()=>{const m=document.querySelector('.menu');if(m)m.remove();$('#meBtn').setAttribute('aria-expanded','false')};
 $('#meBtn').onclick=()=>{
   if(document.querySelector('.menu'))return closeMenu();
@@ -3529,7 +3534,8 @@ $('#meBtn').onclick=()=>{
   const m=document.createElement('nav');m.className='menu ydm';m.setAttribute('aria-label','Menu');
   m.innerHTML=`
     <button class="ydm-hero" ${u?`data-h="${dest}"`:'id="mSign"'}><span class="ydm-t"><b>${u?esc(u.name):'Log in or sign up'}</b><small>${sub}</small></span>${ava}</button>${aSt?`
-    <button class="ydm-hero ydm-alum" data-h="${ver?'#/alum':'#/onboarding'}"><span class="ydm-t"><b>Alum profile</b><small>Calls, pricing &amp; payouts · <span class="${aSt[1]}">${aSt[0]}</span></small></span><span class="ydm-ava al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg></span></button>`:''}
+    <button class="ydm-hero ydm-alum" data-h="${ver?'#/alum':'#/onboarding'}"><span class="ydm-t"><b>Alum profile</b><small>Calls, pricing &amp; payouts · <span class="${aSt[1]}">${aSt[0]}</span></small></span><span class="ydm-ava al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg></span></button>`:`
+    <button class="ydm-hero ydm-alum ydm-become" id="mBecome"><span class="ydm-t"><b>Become an alum</b><small>Studied with us? Help learners and earn from 1:1 calls</small></span><span class="ydm-ava al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg></span></button>`}
     <hr>
     <a class="ydm-hero" href="${YD}" target="_blank" rel="noopener"><span class="ydm-t"><b>Talk to Disha</b><small>Your AI voice counsellor. Honest suggestions in a few minutes.</small></span><span class="ydm-orb" aria-hidden="true"><i></i></span></a>
     <hr>
@@ -3539,6 +3545,7 @@ $('#meBtn').onclick=()=>{
     <button class="ydm-i ydm-out" id="mOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg>Sign out</button>`:''}`;
   document.querySelector('.mewrap').appendChild(m);$('#meBtn').setAttribute('aria-expanded','true');
   const sg=m.querySelector('#mSign');if(sg)sg.onclick=()=>{closeMenu();openAuth({})};
+  const bc=m.querySelector('#mBecome');if(bc)bc.onclick=()=>{closeMenu();becomeAlum()};
   const so=m.querySelector('#mOut');if(so)so.onclick=()=>{closeMenu();AUTH.user=null;saveAuth();drawMe();toast('Signed out');if(['#/profile','#/alum','#/onboarding'].includes(location.hash))location.hash='#/';else route()};
   m.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{closeMenu();location.hash=b.dataset.h});
   m.querySelectorAll('a').forEach(x=>x.addEventListener('click',closeMenu));
