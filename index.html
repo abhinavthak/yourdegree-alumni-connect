@@ -1734,6 +1734,31 @@ button.hx-amt:hover small{text-decoration:underline}
   .abk-i{padding:12px;gap:12px}.abk-c{display:none}.abk-r{display:block}.abk-r small{display:none}
   .abk-past{padding:12px 14px}.abk-du{display:none}
 }
+
+/* alum upcoming card v2 */
+.bc2{border:1px solid #e5e7eb;border-radius:20px;background:#fff;margin-bottom:14px;overflow:hidden}
+.bc2.nx{border-color:#f3b7bc;box-shadow:0 8px 24px rgba(222,34,50,.07)}
+.bc2-top{display:flex;align-items:center;gap:16px;padding:18px 20px}
+.bc2 .dt{width:56px;height:60px;border-radius:14px}
+.bc2.nx .dt{background:#fcf0f1;color:#c22424}
+.bc2-m{flex:1;min-width:0}.bc2-m b{display:block;font-family:var(--yd-disp,inherit);font-size:19px;font-weight:600;color:#1a202c}
+.bc2-m>span{display:block;font-size:14px;color:#4a5568;margin-top:3px}.bc2-m .st-pill{margin-top:8px}.bc2-vc{font-style:normal}
+.bc2-when{flex:none;align-self:flex-start;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:#f2f2f3;color:#4a5568}
+.bc2.nx .bc2-when{background:#de2232;color:#fff}
+.bc2-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #eef0f2;background:#fafafa}
+.bc2-pay{display:flex;align-items:baseline;gap:6px;font-size:13.5px;color:var(--muted)}.bc2-pay b{font-size:16px;color:#1a7f4b}.bc2-pay .ulink{margin-left:8px;font-size:13.5px}
+.bc2-acts{display:flex;align-items:center;gap:6px}
+.bc2-l{height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;color:#2d3748}.bc2-l:hover{background:#efeff1}
+.bc2-l[data-sx-cancel]{color:#c22424}
+.bc2 .yd-cta{height:42px;margin-left:4px}
+@media (max-width:860px){
+  .bc2-top{padding:16px;gap:12px}.bc2 .dt{width:50px;height:54px}
+  .bc2-m b{font-size:17px}.bc2-m>span{font-size:13px}.bc2-vc{display:none}
+  .bc2-foot{flex-direction:column;align-items:stretch;padding:12px 16px 14px}
+  .bc2-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bc2-l{border:1px solid #dfe1e6;background:#fff}
+  .bc2 .yd-cta{grid-column:1/-1;grid-row:1;justify-content:center;margin:0;height:46px}
+}
 </style>
 </head>
 <body>
@@ -2436,6 +2461,7 @@ function openReceipt(id){
 const dShort=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`};
 const dFull=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`};
 const tShort=sl=>fmtMin(parseSlot(sl));
+const HIA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>';
 function dtile(ds){const d=new Date(ds);return `<div class="dt"><small>${DOW[d.getDay()].slice(0,3).toUpperCase()}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0,3).toUpperCase()}</small></div>`}
 function who(a,tile){return `<div class="bc-top">${tile||''}<img src="${a.img}" alt=""><div><b class="nm">${a.name}</b><span class="rl">${a.role} at ${a.co}</span><span class="rl rl2">Studied at ${a.uni}</span></div></div>`}
 // status badge: [label, tone, detail]
@@ -2586,7 +2612,7 @@ function AlumBookings(){
   S.bookings.filter(b=>b.aid===me&&!u.sess.some(x=>x.id===b.id)).forEach(b=>u.sess.push({id:b.id,who:b.by||'Learner',ctx:'Booked on Alumni Connect',note:'',date:b.date,slot:b.slot,dur:b.dur,amt:b.paid,st:'up'}));
   const T0=S.atab||'up', ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
   const hue=n=>[...n].reduce((t,ch)=>t+ch.charCodeAt(0),0)%360;
-  const wh=(x,tile)=>`<div class="bc-top">${tile||''}<span class="lav" style="--h:${hue(x.who)}">${ini(x.who)}</span><div><b class="nm">${esc(x.who)}</b><span class="rl">${esc(x.ctx)}</span></div></div>`;
+  const wh=(x,tile)=>`<div class="bc-top">${tile||''}<span class="lav" style="--h:${hue(x.who)}">${ini(x.who)}</span><div><b class="nm">${esc(x.who)}</b></div></div>`;
   const q=x=>x.note?`<p class="lq">“${esc(x.note)}”</p>`:'';
   const nm=nextMonday(), fd=d=>`${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;
   const sorted=(L)=>L.sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
@@ -2598,8 +2624,9 @@ function AlumBookings(){
     return `<div class="payl"><span class="${x.st==='done'||x.st==='ns_learner'?'pd':'nr'}">${m}</span></div>`};
   let body='';
   if(T0==='up') body=up.length?up.map((x,i)=>`${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
-      <div class="bc sx">${wh(x,dtile(x.date))}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call</small>${x.appr?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}<div class="payl"><span class="pd">Earning ${rupee(x.amt)}</span><button class="rc" data-arc="${x.id}">Receipt</button></div></div>
-      <div class="bc-acts"><button class="btn-line" data-sx-cancel="${x.id}">Cancel</button><button class="btn-line" data-sx-move="${x.id}">Reschedule</button>${i===0?`<button class="btn-dark jn" data-join="1">Join Call</button>`:''}</div></div>`).join('')
+      <div class="bc2 ${i===0?'nx':''}"><div class="bc2-top">${dtile(x.date)}<div class="bc2-m"><b>${esc(x.who)}</b><span>${range(x.slot,x.dur)} · ${x.dur} min<em class="bc2-vc"> video call</em></span>${x.appr?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}</div><span class="bc2-when">${(d=>{const t=new Date(today);t.setHours(0,0,0,0);const n=Math.round((new Date(x.date)-t)/864e5);return n<=0?'Today':n===1?'Tomorrow':'In '+n+' days'})()}</span></div>
+      <div class="bc2-foot"><div class="bc2-pay"><b>${rupee(x.amt)}</b><span>you earn</span><button class="ulink" data-arc="${x.id}">Receipt</button></div>
+      <div class="bc2-acts"><button class="bc2-l" data-sx-move="${x.id}">Reschedule</button><button class="bc2-l" data-sx-cancel="${x.id}">Cancel</button>${i===0?`<button class="yd-cta jn" data-join="1">Join call ${HIA}</button>`:''}</div></div></div>`).join('')
     :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No calls booked yet</h3><p>When learners book you, their calls show up here. More open slots means more bookings.</p><a class="btn-dark" href="#/alum">Update availability</a></div>`;
   if(T0==='req'){
     const due=x=>{const h=Math.max(1,Math.round(((u.alum&&u.alum.reply)||6)-(Date.now()-x.asked)/3600e3));return `Reply within ${h} hour${h>1?'s':''}`};
