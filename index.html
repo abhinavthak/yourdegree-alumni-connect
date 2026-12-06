@@ -2234,9 +2234,8 @@ function distBody(kind){
         <span class="ig-bar" style="height:${pc/top*100}%"><b>${pc}%</b></span></button>`}).join('')}</div>
     </div>
     <div class="ig-x" style="--n:${live.length}">${live.map(d=>`<span><small>${esc(d.n)}</small></span>`).join('')}</div>
-    <p class="ig-note">Share of verified alumni${live[0]?` · most in <b>${esc(live[0].n)}</b> (${P(live[0])}%)`:''}</p>
   </div>
-  ${none.length?`<div class="dt2-none"><span>Coming soon</span>${none.map(d=>`<em>${esc(d.n)}</em>`).join('')}</div>`:''}`}
+`}
 function Home(){
   const rec=filtered(blankF(),'').slice(0,8);
   $('#app').innerHTML=`
