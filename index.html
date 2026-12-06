@@ -2060,6 +2060,7 @@ input.adm-in{flex:0 1 360px}
   .adm-ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}.adm-ex>div{background:#f7f7f8;border-radius:12px;padding:12px 14px}.adm-ex span{display:block;font-size:12.5px;color:#6b6e75}.adm-ex b{font-size:18px}.adm-ex small{grid-column:1/-1;color:#6b6e75;font-size:12.5px}
   .adm-sbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}.adm-hint{font-size:13px;color:#6b6e75;margin:8px 0 14px}.adm-hint.err{color:#b42318}.adm-pm .adm-mh img.av{width:44px;height:44px;border-radius:50%;object-fit:cover}.adm-pm select.adm-in{width:100%;height:44px}
   @media (max-width:860px){.adm-ex{grid-template-columns:1fr 1fr}}
+  .adm-pay-l>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}.adm-pay-l small{display:block;color:#6b6e75;font-size:12.5px}.adm-pay-l .mu{color:#6b6e75}
   .adm-okbar{justify-content:space-between;background:#fff7e6;border:1px solid #f5de9e;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14px;color:#5c3d06}.adm-okbar .btn-dark{height:40px;padding:0 18px;font-size:14px}.adm-btn.dark{background:#1a202c;color:#fff;border-color:#1a202c}
   .adm-st.live{background:#fdecec;color:#b42318;font-weight:600}.adm-btn.join{background:#c22424;color:#fff;border-color:#c22424}.adm-t td .nw{white-space:nowrap}
 .adm-empty{background:#fff;border:1px dashed #d0d2d7;border-radius:18px;padding:40px;text-align:center;color:#6b6e75}.adm-empty.in{border:0;border-radius:0}
@@ -3412,7 +3413,7 @@ function admPayouts(){
   B.filter(b=>b.st==='completed'||b.st==='no_show').forEach(b=>{const m=admMon(b.date);m.setDate(m.getDate()+7);const k=m.toDateString()+'|'+b.aid;(G[k]=G[k]||{pay:m,aid:b.aid,alum:b.alum,calls:0,amt:0,lines:[]}).calls++;G[k].amt=r2(G[k].amt+earnOf(b.full));G[k].lines.push({d:b.date,who:b.learner,dur:b.dur,st:b.st==='completed'?'done':'ns',amt:earnOf(b.full),gross:b.full})});
   const hold=new Set(A.filter(a=>!a.mine).slice(-2).map(a=>a.id));
   return Object.values(G).map(g=>{const id='PO-'+g.pay.getFullYear()+String(g.pay.getMonth()+1).padStart(2,'0')+String(g.pay.getDate()).padStart(2,'0')+'-'+g.aid;
-    const due=g.pay<=today,st=ADM.paid[id]?'paid':due&&!hold.has(g.aid)?'paid':hold.has(g.aid)?'hold':(ADM.ok||{})[id]?'approved':'review';return {...g,id,st}}).sort((a,b)=>b.pay-a.pay||b.amt-a.amt)}
+    const due=g.pay<=today,st=ADM.paid[id]?'paid':due&&!hold.has(g.aid)?'paid':hold.has(g.aid)?'hold':'review';return {...g,id,st}}).sort((a,b)=>b.pay-a.pay||b.amt-a.amt)}
 const admKey=id=>{const d=String(id).replace(/\D/g,'');if(d.length>=4)return d;let h=7;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))%9000;return String(1000+h)};
 const admInvNo=p=>invNo(p.id.split('-').slice(0,2).join('-'),admKey(p.aid));
 function Admin(tab){
@@ -3438,7 +3439,7 @@ function admOverview(){
   const done=L=>L.filter(b=>b.st==='completed').length;
   const rated=B.filter(b=>b.rating),avg=rated.length?(sum(rated,b=>b.rating)/rated.length).toFixed(2):'–';
   const live=A.length,pend=apps.filter(a=>a.st==='pending');
-  const PO=admPayouts(),hold=PO.filter(p=>p.st==='hold'),next=PO.filter(p=>p.st==='review'||p.st==='approved'),toOk=PO.filter(p=>p.st==='review');
+  const PO=admPayouts(),hold=PO.filter(p=>p.st==='hold'),next=PO.filter(p=>p.st==='review'),toOk=next;
   // weekly calls (12 weeks)
   const wk=[];for(let i=11;i>=0;i--){const s=admMon(admDay(-7*i));const e=new Date(s);e.setDate(e.getDate()+7);wk.push({s,n:B.filter(b=>b.date>=s&&b.date<e&&b.st!=='upcoming'&&b.st!=='cancelled').length})}
   const mx=Math.max(...wk.map(w=>w.n)),top=Math.ceil((mx+2)/10)*10;
@@ -3462,8 +3463,8 @@ function admOverview(){
         ${(lv=>lv.length?`<a class="adm-att" href="#/admin/bookings" data-golive="1"><span class="ic">${ADI.book}</span><div><b>${lv.length} ${lv.length===1?'call':'calls'} live now</b><small>${esc(lv[0].alum)} with ${esc(lv[0].learner)} · started ${admTm(lv[0].at)}</small></div><em>Join ›</em></a>`:'')(B.filter(admLive))}
         <a class="adm-att" href="#/admin/verify"><span class="ic">${ADI.ver}</span><div><b>${pend.length} alum ${pend.length===1?'application':'applications'} to verify</b><small>${pend[0]?`Oldest waiting ${Math.max(1,Math.round((Date.now()-Math.min(...pend.map(a=>a.at)))/3600e3))} hours`:'All caught up'}</small></div><em>Review ›</em></a>
         <a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.pay}</span><div><b>${hold.length} ${hold.length===1?'payout':'payouts'} on hold</b><small>${hold.length?`${rupee(hold.reduce((n,p)=>n+p.amt,0))} waiting for alumni to add a UPI ID`:'Nothing on hold'}</small></div><em>View ›</em></a>
-        ${toOk.length?`<a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.ver}</span><div><b>${toOk.length} ${toOk.length===1?'payout':'payouts'} to approve</b><small>${rupee(r2(toOk.reduce((n,p)=>n+p.amt,0)))} · nothing is sent until approved</small></div><em>Approve ›</em></a>`:''}
-        <a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.book}</span><div><b>Next payout run · ${next[0]?admFmt(next[0].pay):'–'}</b><small>${rupee(next.reduce((n,p)=>n+p.amt,0))} to ${new Set(next.map(p=>p.aid)).size} alumni</small></div><em>View ›</em></a></section>
+        ${toOk.length?`<a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.ver}</span><div><b>${toOk.length} ${toOk.length===1?'payout':'payouts'} to approve</b><small>${rupee(r2(toOk.reduce((n,p)=>n+p.amt,0)))} · sent by UPI as soon as you approve</small></div><em>Review ›</em></a>`:''}
+        ${toOk.length?'':`<a class="adm-att" href="#/admin/payouts"><span class="ic">${ADI.book}</span><div><b>No payouts waiting</b><small>Next batch is prepared on Monday</small></div><em>View ›</em></a>`}</section>
       <section class="adm-card"><div class="adm-ch"><h2>Top alumni</h2><span>By bookings value, last 30 days</span></div>
         <table class="adm-t sm"><thead><tr><th>Alum</th><th class="r">Calls</th><th class="r">Value</th></tr></thead><tbody>${topA.map(t=>`<tr><td><span class="adm-who"><img src="${t.a.img}" alt=""><span><b>${esc(t.a.name)}</b><small>${esc(t.a.course)} · ${esc(t.a.uni)}</small></span></span></td><td class="r">${t.calls}</td><td class="r">${rupee(t.gmv)}</td></tr>`).join('')}</tbody></table></section></div>
     <div class="adm-tip" id="admTip" hidden></div>`}
@@ -3527,18 +3528,18 @@ function admBk(){
       <td class="r">${rupee(b.paid)}</td><td class="r mu">${rp2(b.paid-b.paid/(1+GST))}</td><td class="r">${b.st==='completed'||b.st==='no_show'?rp2(commOf(b.paid)):'–'}</td><td>${admLive(b)?'<span class="adm-st live">● Live now</span>':`<span class="adm-st ${ADM_BST[b.st][1]}">${ADM_BST[b.st][0]}</span>`}</td><td class="r">${admLive(b)?`<button class="adm-btn join" data-ajoin="${b.id}">Join call</button>`:''}</td></tr>`).join('')}</tbody></table>${L.length?'':`<div class="adm-empty in">No bookings match ${q?`“${esc(S.adq2)}”`:'this filter'}. Search by booking ID, learner or alum name.</div>`}
     <div class="adm-pg"><span>Page ${pg} of ${pages}</span><div><button class="btn-line" data-pg="${pg-1}" ${pg<=1?'disabled':''}>Previous</button><button class="btn-line" data-pg="${pg+1}" ${pg>=pages?'disabled':''}>Next</button></div></div></div>`}
 function admPay(){
-  const PO=admPayouts(),f=S.adpo||'review',L=PO.filter(p=>p.st===f),c=k=>PO.filter(p=>p.st===k),run=PO.filter(p=>p.st==='review'||p.st==='approved');
+  const PO=admPayouts(),f=S.adpo||'review',L=PO.filter(p=>p.st===f),c=k=>PO.filter(p=>p.st===k),run=PO.filter(p=>p.st==='review');
   const tot=k=>rupee(r2(c(k).reduce((n,p)=>n+p.amt,0))),rt=rupee(r2(run.reduce((n,p)=>n+p.amt,0)));
   return `<div class="adm-kpis three">
-      <div class="adm-kpi"><span>Next payout run</span><b>${rt}</b><small class="mu">${run[0]?'Monday '+admFmt(run[0].pay):'–'} · ${c('approved').length} of ${run.length} approved</small></div>
+      <div class="adm-kpi"><span>Waiting for approval</span><b>${rt}</b><small class="mu">${run.length} ${run.length===1?'payout':'payouts'} · prepared ${run[0]?'Mon '+admFmt(admMon(run[0].pay)):'–'}</small></div>
       <div class="adm-kpi"><span>On hold</span><b>${tot('hold')}</b><small class="mu">No UPI ID added yet</small></div>
-      <div class="adm-kpi"><span>Invoices this run</span><b>${new Set(run.map(p=>p.aid)).size}</b><small class="mu">Self-billed · generated for each payout</small></div>
+      <div class="adm-kpi"><span>Invoices to issue</span><b>${new Set(run.map(p=>p.aid)).size}</b><small class="mu">Self-billed · generated for each payout</small></div>
       <div class="adm-kpi"><span>Paid · last 12 weeks</span><b>${tot('paid')}</b><small class="mu">${c('paid').length} payouts</small></div></div>
-    <div class="adm-seg">${[['review','To approve'],['approved','Approved'],['hold','On hold'],['paid','Paid']].map(x=>`<button class="${f===x[0]?'on':''}" data-adpo="${x[0]}">${x[1]} <em>${c(x[0]).length}</em></button>`).join('')}</div>
-    ${f==='review'&&L.length?`<div class="adm-bar adm-okbar"><span>Payouts are sent by RazorpayX only after approval. Check the calls and amounts, then approve.</span><button class="btn-dark" data-pookall="1">Approve all ${L.length} · ${tot('review')}</button></div>`:''}
+    <div class="adm-seg">${[['review','To approve'],['hold','On hold'],['paid','Paid']].map(x=>`<button class="${f===x[0]?'on':''}" data-adpo="${x[0]}">${x[1]} <em>${c(x[0]).length}</em></button>`).join('')}</div>
+    ${f==='review'&&L.length?`<div class="adm-bar adm-okbar"><span>Payouts are never sent automatically. Approving one sends it to the alum’s UPI ID straight away.</span><button class="btn-dark" data-pookall="1">Approve and pay all ${L.length} · ${tot('review')}</button></div>`:''}
     <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Payout</th><th>Alum</th><th>Pay date</th><th class="r">Calls</th><th class="r">Amount</th><th>Status</th><th>Invoice</th>${f==='paid'?'':'<th></th>'}</tr></thead><tbody>
     ${L.slice(0,40).map(p=>`<tr><td><b class="mono">${p.id.split('-').slice(0,2).join('-')}</b></td><td>${esc(p.alum)}</td><td>Mon, ${admFmt(p.pay)}</td><td class="r">${p.calls}</td><td class="r"><b>${rupee(p.amt)}</b></td>
-      <td><span class="adm-st ${p.st==='paid'?'ok':p.st==='hold'?'bad':p.st==='review'?'wip':'mu'}">${p.st==='paid'?'Paid':p.st==='hold'?'On hold · no UPI':p.st==='review'?'Needs approval':'Approved · sends Monday'}</span></td><td><button class="adm-inv" data-inv="${p.id}">${ADI.doc}${admInvNo(p)}</button></td>${f==='paid'?'':`<td class="r">${p.st==='hold'?`<button class="adm-btn" data-remind="${esc(p.alum)}">Remind</button>`:p.st==='review'?`<button class="adm-btn dark" data-pook="${p.id}">Approve</button>`:`<button class="adm-btn" data-pounok="${p.id}">Undo</button>`}</td>`}</tr>`).join('')}</tbody></table>
+      <td><span class="adm-st ${p.st==='paid'?'ok':p.st==='hold'?'bad':p.st==='review'?'wip':'mu'}">${p.st==='paid'?'Paid':p.st==='hold'?'On hold · no UPI':'Needs approval'}</span></td><td><button class="adm-inv" data-inv="${p.id}">${ADI.doc}${admInvNo(p)}</button></td>${f==='paid'?'':`<td class="r">${p.st==='hold'?`<button class="adm-btn" data-remind="${esc(p.alum)}">Remind</button>`:`<button class="adm-btn dark" data-pook="${p.id}">Approve &amp; pay</button>`}</td>`}</tr>`).join('')}</tbody></table>
     ${L.length?'':'<div class="adm-empty in">Nothing here.</div>'}</div>`}
 function admSet(){
   const pct=Math.round(COMM*100),ex=149,fee=exGst(ex);
@@ -3575,10 +3576,16 @@ function admWire(tab){
   all('[data-adb]',b=>b.onclick=()=>{S.adb=b.dataset.adb;S.adp=1;re()});
   all('[data-pg]',b=>b.onclick=()=>{S.adp=+b.dataset.pg;re();scrollTo(0,0)});
   all('[data-adpo]',b=>b.onclick=()=>{S.adpo=b.dataset.adpo;re()});
-  const pok=(ids)=>{ADM.ok=ADM.ok||{};const P=admPayouts();ids.forEach(id=>{ADM.ok[id]=1;const p=P.find(x=>x.id===id);ADM.log.push({at:Date.now(),what:`Approved payout ${id.split('-').slice(0,2).join('-')} · ${p?p.alum+' · '+rupee(p.amt):''}`,why:'Weekly payout run'})});saveAdm();toast(ids.length>1?`${ids.length} payouts approved · sent Monday by RazorpayX`:'Payout approved · sent Monday by RazorpayX');re()};
+  const pok=(ids)=>{const P=admPayouts().filter(x=>ids.includes(x.id));if(!P.length)return;const amt=r2(P.reduce((n,x)=>n+x.amt,0));
+    $('#modalRoot').innerHTML=`<div class="scrim" id="scrim"><div class="modal adm-m adm-pm" role="dialog" aria-label="Approve payout"><button class="ax" id="ax" aria-label="Close">${I.x}</button>
+      <div class="adm-mh"><div><h3>${P.length===1?`Pay ${esc(P[0].alum)} ${rp2(amt)}?`:`Pay ${P.length} alumni ${rp2(amt)}?`}</h3><p>${P.length===1?`${P[0].calls} ${P[0].calls===1?'call':'calls'} · week of ${admFmt(admMon(new Date(P[0].pay.getTime()-7*864e5)))}`:'Each payout goes to the alum’s UPI ID'}</p></div></div>
+      <div class="adm-mb"><div class="adm-pay-l">${P.slice(0,6).map(x=>`<div><span>${esc(x.alum)}<small>${x.calls} ${x.calls===1?'call':'calls'} · invoice ${admInvNo(x)}</small></span><b>${rp2(x.amt)}</b></div>`).join('')}${P.length>6?`<div class="mu"><span>and ${P.length-6} more</span></div>`:''}</div>
+      <p class="adm-hint">The money is sent by RazorpayX as soon as you approve. This can’t be undone. Alumni get their statement and invoice by email.</p></div>
+      <div class="adm-mf"><button class="btn-line" id="pkNo">Cancel</button><button class="btn-dark" id="pkYes">Approve and pay ${rp2(amt)}</button></div></div></div>`;
+    document.body.style.overflow='hidden';$('#ax').onclick=closeModal;$('#pkNo').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+    $('#pkYes').onclick=()=>{P.forEach(x=>{ADM.paid[x.id]=1;ADM.log.push({at:Date.now(),what:`Approved and paid ${x.id.split('-').slice(0,2).join('-')} · ${x.alum} · ${rp2(x.amt)}`,why:'Weekly payout'})});saveAdm();closeModal();toast(P.length>1?`${P.length} payouts sent · ${rp2(amt)}`:`${rp2(amt)} sent to ${P[0].alum.split(' ')[0]} by UPI`);re()}};
   all('[data-pook]',b=>b.onclick=e=>{e.stopPropagation();pok([b.dataset.pook])});
   all('[data-pookall]',b=>b.onclick=()=>pok(admPayouts().filter(p=>p.st==='review').map(p=>p.id)));
-  all('[data-pounok]',b=>b.onclick=e=>{e.stopPropagation();delete (ADM.ok||{})[b.dataset.pounok];saveAdm();toast('Approval undone');re()});
   all('[data-markpaid]',b=>b.onclick=e=>{e.stopPropagation();ADM.paid[b.dataset.markpaid]=1;saveAdm();toast('Marked as paid');re()});
   all('[data-inv]',b=>b.onclick=e=>{e.stopPropagation();const p=admPayouts().find(x=>x.id===b.dataset.inv);if(!p)return;const a=A.find(x=>x.id===p.aid)||{};const fr=new Date(p.pay);fr.setDate(fr.getDate()-7);const to=new Date(p.pay);to.setDate(to.getDate()-1);
     openInvoice({no:admInvNo(p),date:p.pay,name:p.alum,phone:a.mine?a.id.replace(/\D/g,''):'98xxxx'+admKey(p.aid),email:'',upi:p.st==='hold'?'':(p.alum.split(' ')[0].toLowerCase()+'@okaxis'),from:fr,to,paid:p.st==='paid',amt:p.amt,lines:p.lines.sort((x,y)=>x.d-y.d)})});
