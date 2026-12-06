@@ -1079,6 +1079,59 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   .as-bar>div{gap:12px}.as-bar .btn-dark{height:40px;padding:0 16px;font-size:14px}
 }
 .as-bar span,.as-bar button{white-space:nowrap}
+
+/* ---- header menu, copied from yourdegree.com ---- */
+.mewrap{position:relative;margin-left:auto;flex:none}
+.ydburger{position:relative;width:46px;height:46px;border-radius:9999px;background:#fff;border:1px solid #ddd;box-shadow:0 2px 6px rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer}
+.ydburger svg{width:20px;height:20px}
+.medot{display:none}
+.medot.in{display:grid;place-items:center;position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--brand);color:#fff;font-size:9.5px;font-weight:700;border:2px solid #fff;letter-spacing:.2px}
+.menu.ydm{position:absolute;right:0;top:calc(100% + 12px);left:auto;z-index:60;width:260px;min-width:0;border-radius:16px;border:1px solid #ebebeb;background:#fff;padding:8px 0;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.ydm hr{border:0;border-top:1px solid #ebebeb;margin:8px 0}
+.ydm .ydm-hero,.ydm .ydm-i{display:flex;width:100%;align-items:center;text-align:left;color:#222;text-decoration:none;transition:background-color .15s;border-radius:0;font-family:inherit}
+.ydm .ydm-hero:hover,.ydm .ydm-i:hover{background:#f7f7f7}
+.ydm .ydm-hero{justify-content:space-between;gap:12px;padding:12px 16px}
+.ydm .ydm-t{display:grid;gap:4px;min-width:0}
+.ydm .ydm-t b{font-size:14px;font-weight:500;line-height:1.3;color:#222;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ydm .ydm-t small{font-size:12px;font-weight:400;line-height:1.35;color:#6a6a6a}
+.ydm .ydm-i{gap:12px;padding:11px 16px;font-size:14px;line-height:1.3;font-weight:400}
+.ydm .ydm-i.md{font-weight:500}
+.ydm .ydm-i .ydm-t{gap:2px}
+.ydm .ydm-i small.ok{color:#1a7f4b}.ydm .ydm-i small.wip{color:#b26b00}
+.ydm-new{display:inline-block;padding:4px 6px;border-radius:9999px;background:#ee2c3c;color:#fff;font-size:9.5px;font-weight:700;line-height:1;letter-spacing:.3px}
+.ydm-ava{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600;flex:none}
+.ydm-ava.out{background:#f2f2f2;color:#6a6a6a}.ydm-ava svg{width:22px;height:22px}
+.ydm-orb{width:64px;height:64px;border-radius:9999px;flex:none;display:grid;place-items:center}
+.ydm-orb i{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3e6 0 12%,transparent 40%),radial-gradient(circle at 70% 75%,#ffb347 0 10%,transparent 45%),radial-gradient(circle at 50% 50%,#f25c6e 0 40%,#e83a5a 60%,rgba(232,58,90,0) 72%);filter:blur(1.2px) saturate(1.1);box-shadow:0 0 18px rgba(242,92,110,.45);animation:orb 6s linear infinite}
+@keyframes orb{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.06)}100%{transform:rotate(360deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.ydm-orb i{animation:none}}
+/* my profile */
+.pf{max-width:720px;margin:0 auto;padding:36px 0 120px}
+.pf-head{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.pf-ava{width:72px;height:72px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:600;flex:none}
+.pf-head h1{font-family:var(--disp);font-size:28px;font-weight:700;letter-spacing:-.6px;margin:0 0 4px}
+.pf-head p{margin:0;color:var(--muted);font-size:14.5px}
+.pf-card{border:1px solid var(--line);border-radius:18px;padding:20px 24px 22px;margin-bottom:16px}
+.pf-ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pf-ch h2{font-size:18px;font-weight:700;margin:0}
+.pf-dl{display:grid;grid-template-columns:160px 1fr;gap:14px 16px;margin:0;font-size:15px}
+.pf-dl dt{color:var(--muted)}.pf-dl dd{margin:0;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.pf-ok{color:#1a7f4b;font-size:13px;font-weight:500;margin-left:6px}
+.pf .ain{margin-bottom:14px}.pf .ain:disabled{background:#f7f7f8;color:var(--muted)}
+.pf-note{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
+.pf-acts{display:flex;justify-content:flex-end;gap:10px}.pf-acts>*{height:44px;padding:0 22px;font-size:15px}.pf-acts .btn-line{border-width:1px}
+.pf-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;color:inherit;text-decoration:none}
+.pf-row:hover{background:#fafafa}
+.pf-row b{display:block;font-size:15.5px;font-weight:600}.pf-row small{font-size:13.5px;color:var(--muted)}
+.pf-ar{font-size:26px;color:var(--muted);line-height:1}
+.pf-foot{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.pf-foot .btn-line{height:44px;padding:0 22px;font-size:15px;border-width:1px}
+.pf-foot .ulink{font-size:13.5px;color:var(--muted)}
+.pf-empty{text-align:center;padding:80px 0 120px}.pf-empty h1{font-size:26px}.pf-empty p{color:var(--muted);margin-bottom:20px}
+@media (max-width:860px){
+  .pf{padding:22px 0 140px}.pf-head h1{font-size:22px}.pf-ava{width:60px;height:60px;font-size:20px}
+  .pf-card{padding:16px 16px 18px}.pf-dl{grid-template-columns:1fr;gap:2px}.pf-dl dd{margin-bottom:12px}
+}
 </style>
 </head>
 <body>
@@ -1093,10 +1146,7 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
       <a href="#/bookings" data-r="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5"/><circle cx="9" cy="13.5" r=".6" fill="currentColor"/><circle cx="9" cy="16.5" r=".6" fill="currentColor"/><circle cx="12" cy="13.5" r=".6" fill="currentColor"/></svg><span class="lf">My Booking</span><span class="ls">Booking</span></a>
       <a href="#/saved" data-r="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.6 13.3A5 5 0 0 1 12 6.6a5 5 0 0 1 8.2 4.9"/><circle cx="18" cy="17.5" r="3.6"/><path d="M18 15.9v3.2M16.4 17.5h3.2"/></svg><span class="lf">Saved Alumni</span><span class="ls">Saved</span></a>
     </nav>
-    <button class="me" id="meBtn" aria-label="Account menu">
-      <span class="ava" id="meAva"></span>
-      <span class="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
-    </button>
+    <div class="mewrap"><button class="ydburger" id="meBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="medot" id="meAva"></span></button></div>
   </div>
 </header>
 <main id="app"></main>
@@ -1248,9 +1298,7 @@ const LSA='yd-ac-auth';
 const AUTH=JSON.parse(localStorage.getItem(LSA)||'null')||{user:null,accounts:[{name:'Aarav Gupta',phone:'9876543210',email:'aarav@example.com',role:'learner'}]};
 const saveAuth=()=>localStorage.setItem(LSA,JSON.stringify(AUTH));
 const initials=n=>n.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-function drawMe(){const u=AUTH.user,el=$('#meAva');
-  el.className='ava'+(u?' in':'');
-  el.innerHTML=u?initials(u.name):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>';}
+function drawMe(){const u=AUTH.user,el=$('#meAva');el.className='medot'+(u?' in':'');el.textContent=u?initials(u.name):'';}
 const firstCall = () => S.bookings.length===0;
 
 /* ============ helpers ============ */
@@ -1309,6 +1357,7 @@ function route(){
   if(r==='saved') return Saved();
   if(r==='onboarding') return Onboarding();
   if(r==='alum') return AlumSettings();
+  if(r==='profile') return MyProfile();
   Home();
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -1651,7 +1700,7 @@ function wireBook(a){
 }
 document.addEventListener('click',e=>{
   if(S.prof.calOpen&&!e.target.closest('#cal')&&!e.target.closest('#dopen')){S.prof.calOpen=false;const el=$('#book');const a=get(curId);if(el&&a){el.innerHTML=bookCard(a);wireBook(a)}}
-  if(!e.target.closest('#meBtn')&&!e.target.closest('.menu')){const m=document.querySelector('.menu');if(m)m.remove()}
+  if(!e.target.closest('#meBtn')&&!e.target.closest('.menu'))closeMenu();
 });
 
 /* ============ PAY + CONFIRM ============ */
@@ -2197,22 +2246,64 @@ function openAuth(o){
   draw();
 }
 
-/* ============ account menu ============ */
+/* ============ account menu (styled after yourdegree.com) ============ */
+const closeMenu=()=>{const m=document.querySelector('.menu');if(m)m.remove();$('#meBtn').setAttribute('aria-expanded','false')};
 $('#meBtn').onclick=()=>{
-  if(document.querySelector('.menu'))return document.querySelector('.menu').remove();
-  const m=document.createElement('div');m.className='menu';
-  const u=AUTH.user;
-  m.innerHTML=(u?`<div class="mu"><b>${esc(u.name)}</b><small>+91 ${u.phone} · ${u.role==='alum'?'Alum':'Learner'}</small></div>`
-    :`<div class="mauth"><button class="btn-red" id="mSign">Sign up</button><button class="btn-line" id="mLog">Log in</button></div>`)+
-    (u&&u.role==='alum'?(u.onb&&u.onb.status==='verified'?`<button data-h="#/alum" class="mob">Alum profile<small class="g">Price, availability and settings</small></button>`:`<button data-h="#/onboarding" class="mob">Alum profile<small>${!u.onb||!u.onb.status?'Finish setting up':'Verification in progress'}</small></button>`):'')+
-    `<button data-h="#/bookings">My Booking</button><button data-h="#/saved">Saved Alumni</button>${u?'<button id="mOut">Log out</button>':''}<button id="rst">Reset demo</button>`;
-  document.body.appendChild(m);
-  const mb=(id,fn)=>{const x=m.querySelector(id);if(x)x.onclick=()=>{m.remove();fn()}};
-  mb('#mSign',()=>openAuth({mode:'signup'}));mb('#mLog',()=>openAuth({mode:'login'}));
-  mb('#mOut',()=>{AUTH.user=null;saveAuth();drawMe();toast('Logged out');route()});
-  m.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h;m.remove()});
-  m.querySelector('#rst').onclick=()=>{localStorage.removeItem(LS);localStorage.removeItem(LSA);location.hash='#/';location.reload()};
+  if(document.querySelector('.menu'))return closeMenu();
+  const u=AUTH.user, YD='https://www.yourdegree.com/';
+  const ava=u?`<span class="ydm-ava">${initials(u.name)}</span>`:`<span class="ydm-ava out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></span>`;
+  let alum='';
+  if(u&&u.role==='alum'){const v=u.onb&&u.onb.status==='verified';
+    alum=`<button class="ydm-i" data-h="${v?'#/alum':'#/onboarding'}"><span class="ydm-t">Alum profile<small class="${v?'ok':'wip'}">${v?'Price, availability and settings':!u.onb||!u.onb.status?'Finish setting up':'Verification in progress'}</small></span></button>`}
+  const m=document.createElement('nav');m.className='menu ydm';m.setAttribute('aria-label','Menu');
+  m.innerHTML=`
+    <button class="ydm-hero" ${u?'data-h="#/profile"':'id="mSign"'}><span class="ydm-t"><b>${u?esc(u.name):'Log in or sign up'}</b><small>${u?`My profile · +91 ${u.phone}`:'Book calls with alumni and save your favourites.'}</small></span>${ava}</button>
+    ${alum}
+    <hr>
+    <a class="ydm-hero" href="${YD}" target="_blank" rel="noopener"><span class="ydm-t"><b>Talk to Disha</b><small>Your AI voice counsellor. Honest suggestions in a few minutes.</small></span><span class="ydm-orb" aria-hidden="true"><i></i></span></a>
+    <hr>
+    <a class="ydm-i" href="${YD}" target="_blank" rel="noopener">Book a free counselling session</a>
+    <a class="ydm-i md" href="${YD}compare" target="_blank" rel="noopener">Compare programs <span class="ydm-new">NEW</span></a>`;
+  document.querySelector('.mewrap').appendChild(m);$('#meBtn').setAttribute('aria-expanded','true');
+  const sg=m.querySelector('#mSign');if(sg)sg.onclick=()=>{closeMenu();openAuth({mode:'signup'})};
+  m.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{closeMenu();location.hash=b.dataset.h});
+  m.querySelectorAll('a').forEach(x=>x.addEventListener('click',closeMenu));
 };
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.menu'))closeMenu()});
+
+/* ============ my profile (learner + alum account) ============ */
+function MyProfile(){
+  const u=AUTH.user;
+  if(!u){$('#app').innerHTML=`<div class="wrap"><div class="pf-empty"><h1>My profile</h1><p>Log in to see your profile.</p><button class="btn-dark" id="pfIn">Log in or sign up</button></div></div>`;$('#pfIn').onclick=()=>openAuth({mode:'signup',then:()=>route()});return}
+  const v=u.onb&&u.onb.status==='verified';
+  let ed=false;
+  const draw=()=>{
+    $('#app').innerHTML=`<div class="wrap"><div class="pf">
+      <div class="pf-head"><span class="pf-ava">${initials(u.name)}</span><div><h1>${esc(u.name)}</h1><p>${u.role==='alum'?'Alum':'Learner'} account · Alumni Connect</p></div></div>
+      <section class="pf-card"><div class="pf-ch"><h2>Personal details</h2>${ed?'':'<button class="ulink" id="pfEd">Edit</button>'}</div>
+        ${ed?`<div class="ob-l">Full name</div><input class="ain" id="pfName" value="${esc(u.name)}">
+          <div class="ob-l">Email</div><input class="ain" id="pfMail" type="email" value="${esc(u.email)}">
+          <div class="ob-l">Mobile number</div><input class="ain" value="+91 ${u.phone}" disabled><p class="pf-note">Your number is your login, so it can’t be changed here.</p>
+          <p class="aerr" id="pfErr" hidden></p>
+          <div class="pf-acts"><button class="btn-line" id="pfCancel">Cancel</button><button class="btn-dark" id="pfSave">Save</button></div>`
+        :`<dl class="pf-dl"><dt>Full name</dt><dd>${esc(u.name)}</dd><dt>Mobile number</dt><dd>+91 ${u.phone} <span class="pf-ok">✓ Verified</span></dd><dt>Email</dt><dd>${esc(u.email)}</dd></dl>`}</section>
+      ${u.role==='alum'?`<a class="pf-row" href="${v?'#/alum':'#/onboarding'}"><span><b>Alum profile</b><small>${v?'Price, availability and settings':!u.onb||!u.onb.status?'Finish setting up to start taking calls':'Verification in progress'}</small></span><span class="pf-ar">›</span></a>`:''}
+      <a class="pf-row" href="#/bookings"><span><b>My bookings</b><small>Upcoming, pending and past calls</small></span><span class="pf-ar">›</span></a>
+      <a class="pf-row" href="#/saved"><span><b>Saved alumni</b><small>${S.saved.size?S.saved.size+" saved":"None saved yet"}</small></span><span class="pf-ar">›</span></a>
+      <div class="pf-foot"><button class="btn-line" id="pfOut">Log out</button><button class="ulink" id="rst">Reset demo data</button></div>
+    </div></div>`;
+    const q=x=>$(x);
+    if(q('#pfEd'))q('#pfEd').onclick=()=>{ed=true;draw();q('#pfName').focus()};
+    if(q('#pfCancel'))q('#pfCancel').onclick=()=>{ed=false;draw()};
+    if(q('#pfSave'))q('#pfSave').onclick=()=>{const n=q('#pfName').value.trim(),m=q('#pfMail').value.trim(),er=q('#pfErr');
+      if(n.length<2){er.hidden=false;er.textContent='Enter your full name';return}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){er.hidden=false;er.textContent='Enter a valid email';return}
+      u.name=n;u.email=m;saveUser();syncAlumni();drawMe();ed=false;draw();toast('Profile updated')};
+    q('#pfOut').onclick=()=>{AUTH.user=null;saveAuth();drawMe();toast('Logged out');location.hash='#/'};
+    q('#rst').onclick=()=>{localStorage.removeItem(LS);localStorage.removeItem(LSA);location.hash='#/';location.reload()};
+  };
+  draw();
+}
 
 document.querySelectorAll('.yf h4').forEach(h=>h.onclick=()=>{if(matchMedia('(max-width:860px)').matches)h.parentElement.classList.toggle('open')});
 drawMe();
