@@ -1948,20 +1948,20 @@ body.obx-on #app{padding:0}
 
 /* who-you-can-talk-to · infographic column chart */
 .ig{background:#f7f7f8;border:1px solid #ececee;border-radius:24px;padding:32px 32px 20px;animation:obxIn .3s ease both}
-.ig-plot{position:relative;height:240px;margin-left:28px}
+.ig-plot{position:relative;height:240px;margin-left:36px}
 .ig-grid span{position:absolute;left:0;right:0;border-top:1px dashed #dcdde1}
 .ig-grid span:last-child{border-top:1.5px solid #c9cbd0}
-.ig-grid em{position:absolute;left:-28px;top:-9px;font-style:normal;font-size:12px;color:#8a8d93;width:20px;text-align:right}
+.ig-grid em{position:absolute;left:-38px;top:-9px;font-style:normal;font-size:12px;color:#8a8d93;width:30px;text-align:right}
 .ig-cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:end}
 .ig-c{height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;padding:0 6px}
 .ig-bar{position:relative;width:min(56px,70%);background:#1a202c;border-radius:10px 10px 4px 4px;transition:height .6s cubic-bezier(.2,.8,.2,1),background .15s,transform .15s;transform-origin:bottom;animation:igUp .7s cubic-bezier(.2,.8,.2,1) both}
 .ig-c:nth-child(2) .ig-bar{animation-delay:.04s}.ig-c:nth-child(3) .ig-bar{animation-delay:.08s}.ig-c:nth-child(4) .ig-bar{animation-delay:.12s}.ig-c:nth-child(5) .ig-bar{animation-delay:.16s}.ig-c:nth-child(n+6) .ig-bar{animation-delay:.2s}
 @keyframes igUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.ig-bar b{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);font-family:var(--disp);font-size:20px;font-weight:700;color:#1a202c}
+.ig-bar b{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-family:var(--disp);font-size:18px;font-weight:700;color:#1a202c}
 .ig-cols:hover .ig-bar{background:#a7abb3}
 .ig-cols .ig-c:hover .ig-bar,.ig-c:focus-visible .ig-bar{background:#1a202c}
 .ig-c:focus-visible{outline:0}
-.ig-x{display:grid;grid-template-columns:repeat(var(--n),1fr);margin:12px 0 0 28px}
+.ig-x{display:grid;grid-template-columns:repeat(var(--n),1fr);margin:10px 0 0 36px}
 .ig-x span{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 4px;min-width:0}
 .ig-x img{width:44px;height:44px;object-fit:contain}
 .ig-x small{font-size:13px;font-weight:500;color:#1a202c;line-height:16px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -1973,9 +1973,9 @@ body.obx-on #app{padding:0}
 @media (max-width:860px){
   .ig{padding:20px 12px 14px;border-radius:20px;overflow-x:auto}
   .ig-plot,.ig-x{min-width:calc(var(--n,9) * 64px)}
-  .ig-plot{height:200px;margin-left:24px}
-  .ig-x{margin-left:24px}.ig-grid em{left:-24px}
-  .ig-bar{width:36px;border-radius:8px 8px 3px 3px}.ig-bar b{font-size:17px}
+  .ig-plot{height:200px;margin-left:32px}
+  .ig-x{margin-left:32px}.ig-grid em{left:-34px}
+  .ig-bar{width:36px;border-radius:8px 8px 3px 3px}.ig-bar b{font-size:14px}
   .ig-x img{width:36px;height:36px}.ig-x small{font-size:12px}
   .ig-tip{display:none}
 }
@@ -2226,15 +2226,15 @@ function distData(kind){
   return rows.map(r=>({k:r[0],n:r[1],img:r[2],L:A.filter(a=>(kind==='field'?a.field:a.course)===r[0])}))}
 function distBody(kind){
   const D=distData(kind),tot=A.length||1,live=D.filter(d=>d.L.length).sort((a,b)=>b.L.length-a.L.length),none=D.filter(d=>!d.L.length),mx=Math.max(1,...live.map(d=>d.L.length));
-  const top=Math.max(2,Math.ceil((mx+1)/2)*2), ticks=[top,top/2,0];
+  const P=d=>Math.round(d.L.length/tot*100), mp=Math.max(1,...live.map(P)), top=Math.min(100,Math.ceil((mp+5)/10)*10), ticks=[top,top/2,0];
   return `<div class="ig">
     <div class="ig-plot" style="--n:${live.length}">
-      <div class="ig-grid">${ticks.map(t=>`<span style="bottom:${t/top*100}%"><em>${t}</em></span>`).join('')}</div>
-      <div class="ig-cols" style="--n:${live.length}">${live.map((d,i)=>{const c=d.L.length,pc=Math.round(c/tot*100);return `<button class="ig-c ${i===0?'lead':''}" data-dk="${kind}" data-dv="${esc(d.k)}" data-tip="${esc(d.n)}|${c}|${pc}|${d.L.slice(0,4).map(a=>a.img).join(',')}" aria-label="${esc(d.n)}: ${c} ${c===1?'alum':'alumni'}, ${pc}% of all. Show them">
-        <span class="ig-bar" style="height:${c/top*100}%"><b>${c}</b></span></button>`}).join('')}</div>
+      <div class="ig-grid">${ticks.map(t=>`<span style="bottom:${t/top*100}%"><em>${t}%</em></span>`).join('')}</div>
+      <div class="ig-cols" style="--n:${live.length}">${live.map((d,i)=>{const c=d.L.length,pc=Math.round(c/tot*100);return `<button class="ig-c ${i===0?'lead':''}" data-dk="${kind}" data-dv="${esc(d.k)}" data-tip="${esc(d.n)}|${pc}|${d.L.slice(0,4).map(a=>a.img).join(',')}" aria-label="${esc(d.n)}: ${pc}% of alumni. Show them">
+        <span class="ig-bar" style="height:${pc/top*100}%"><b>${pc}%</b></span></button>`}).join('')}</div>
     </div>
-    <div class="ig-x" style="--n:${live.length}">${live.map(d=>`<span><img src="${d.img}" alt=""><small>${esc(d.n)}</small></span>`).join('')}</div>
-    <p class="ig-note">Number of verified alumni · ${live[0]?`most in <b>${esc(live[0].n)}</b> (${Math.round(live[0].L.length/tot*100)}%)`:''}</p>
+    <div class="ig-x" style="--n:${live.length}">${live.map(d=>`<span><small>${esc(d.n)}</small></span>`).join('')}</div>
+    <p class="ig-note">Share of verified alumni${live[0]?` · most in <b>${esc(live[0].n)}</b> (${P(live[0])}%)`:''}</p>
   </div>
   ${none.length?`<div class="dt2-none"><span>Coming soon</span>${none.map(d=>`<em>${esc(d.n)}</em>`).join('')}</div>`:''}`}
 function Home(){
@@ -2267,7 +2267,7 @@ function Home(){
     </section>
     <section class="block dist" aria-labelledby="distH">
       <div class="dt2-top"><div><h2 class="h2" id="distH">Who you can talk to</h2>
-        <p><b>${A.length} verified alumni</b> across ${distData('field').filter(d=>d.L.length).length} professions and ${distData('course').filter(d=>d.L.length).length} degrees</p></div>
+</div>
         <div class="dt2-seg" role="tablist" aria-label="Group alumni by"><button role="tab" class="${(S.dk||'field')==='field'?'on':''}" data-dseg="field">By profession</button><button role="tab" class="${S.dk==='course'?'on':''}" data-dseg="course">By degree</button></div></div>
       <div id="distBody">${distBody(S.dk||'field')}</div>
       <div class="ig-tip" id="igTip" role="tooltip" hidden></div>
@@ -2293,7 +2293,7 @@ function Home(){
   {const wireD=()=>{const tip=$('#igTip');
      const sync=()=>{const x=document.querySelector('.ig-x'),c=document.querySelector('.ig-cols');if(x&&c)x.scrollLeft=c.parentElement.scrollLeft};
      document.querySelectorAll('.ig-c').forEach(b=>{b.onclick=()=>{S.f=blankF();if(b.dataset.dk==='field')S.f.fields=[b.dataset.dv];else S.f.courses=[b.dataset.dv];S.q='';location.hash='#/browse'};
-       const show=()=>{const [n,c,pc,im]=b.dataset.tip.split('|');tip.innerHTML=`<b>${n}</b><span>${c} ${c==='1'?'alum':'alumni'} · ${pc}% of all</span><i>${im.split(',').map(x=>`<img src="${x}" alt="">`).join('')}</i><small>Click to see them</small>`;tip.hidden=false;
+       const show=()=>{const [n,pc,im]=b.dataset.tip.split('|');tip.innerHTML=`<b>${n}</b><span>${pc}% of alumni</span><i>${im.split(',').map(x=>`<img src="${x}" alt="">`).join('')}</i><small>Click to see them</small>`;tip.hidden=false;
          const r=b.querySelector('.ig-bar').getBoundingClientRect();tip.style.left=Math.min(innerWidth-tip.offsetWidth-12,Math.max(12,r.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-12)+'px'};
        b.onmouseenter=show;b.onfocus=show;b.onmouseleave=b.onblur=()=>{tip.hidden=true}});};
    document.querySelectorAll('[data-dseg]').forEach(b=>b.onclick=()=>{S.dk=b.dataset.dseg;document.querySelectorAll('[data-dseg]').forEach(x=>x.classList.toggle('on',x===b));$('#distBody').innerHTML=distBody(S.dk);wireD()});
