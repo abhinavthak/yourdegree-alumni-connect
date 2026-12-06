@@ -1218,6 +1218,7 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .as-earn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}
 .as-earn>div{background:#f7f7f8;border-radius:12px;padding:14px 16px}.as-earn b{display:block;font-size:20px}.as-earn small{font-size:13px;color:var(--muted)}
 .as-ok{color:#1a7f4b;font-size:13px;margin:8px 0 0}.as-warn{color:#b26b00;font-size:13px;margin:8px 0 0}
+.as-ph>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:#f7f7f8;border-radius:12px;padding:12px 14px;max-width:440px}.as-ph small{color:#1a7f4b;font-size:12.5px}
 .as-txt{margin:0;font-size:14.5px;line-height:21px;color:var(--ink2);max-width:440px}.as-txt.muted{color:var(--muted)}
 /* booking money line + receipt */
 .payl{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;flex-wrap:wrap}
@@ -1236,6 +1237,41 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .rc-sum .rf{color:#2f5bea;font-weight:500}
 .rc-n{font-size:13px;color:var(--muted);line-height:19px;margin:14px 0 0}.rc-n a{color:var(--ink)}
 @media (max-width:860px){.as-earn{grid-template-columns:1fr 1fr}.as-earn>div:last-child{grid-column:1/-1}.rcpt{width:100%;border-radius:24px 24px 0 0;padding-bottom:30px}}
+
+/* alum-side bookings */
+.bmode{display:inline-flex;background:#f2f2f3;border-radius:24px;padding:4px;margin:-2px 0 18px}
+.bmode button{height:36px;padding:0 16px;border-radius:20px;font-size:14px;color:var(--ink2);white-space:nowrap}
+.bmode button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.asum{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:10px;align-items:center;margin-bottom:18px}
+.asum>div{background:#f7f7f8;border-radius:12px;padding:12px 14px}.asum b{display:block;font-size:18px}.asum small{font-size:12.5px;color:var(--muted)}
+.asum a{font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding-left:6px}
+.btabs .tb{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--brand);color:#fff;font-size:11.5px;font-weight:700;margin-left:4px}
+.lav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:15px;color:hsl(var(--h) 45% 32%);background:hsl(var(--h) 60% 90%)}
+.bc.sx .lq{margin:12px 0 0;font-size:14px;line-height:20px;color:var(--ink2);background:#fafafa;border-left:3px solid #e4e5e8;padding:8px 12px;border-radius:0 8px 8px 0}
+.bc.sx .bc-time .payl{margin-top:6px}
+.bc.sx .due{color:#b26b00;font-weight:500}
+.bc.sx.sh .bst{margin-top:4px}
+.bc.sx .rv{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}.bc.sx .rv span{color:#e8a317;letter-spacing:1px;margin-right:4px}
+.sxm{width:440px;padding:0 22px 22px}.sxm .ob-hint{margin:0 0 14px}
+.sx-days{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.sx-days button{flex:none;width:52px;height:60px;border-radius:12px;border:1px solid #dfe1e6;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sx-days small{font-size:11.5px;color:var(--muted)}.sx-days b{font-size:17px}
+.sx-days button.on{background:var(--ink);border-color:var(--ink);color:#fff}.sx-days button.on small{color:#ddd}
+.sxm .slotg{max-width:none;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
+.sxm .slotg button{height:40px;border-radius:10px;border:1px solid #dfe1e6;font-size:13.5px}
+.sxm .slotg button.on{background:var(--ink);border-color:var(--ink);color:#fff}.sxm .slotg button:disabled{opacity:.35}
+.sxgo{width:100%;height:48px;justify-content:center}
+@media (min-width:861px){
+  .bc.sx{display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:24px;align-items:start}
+  .bc.sx>.bc-top{grid-column:1}.bc.sx>.lq{grid-column:1}
+  .bc.sx>.bc-time{grid-column:2;grid-row:1/span 2;margin:0}
+  .bc.sx>.bc-acts{grid-column:1/-1;margin-top:16px;justify-content:flex-end}.bc.sx>.bc-acts>*{flex:none;padding:0 20px}
+  .bc.sx.sh>.bst{grid-column:2}
+  .bc.sx>.lead,.bc.sx>.resch,.bc.sx>.foot,.bc.sx>.st-pill,.bc.sx>.demo-ap{grid-column:1/-1}
+  .bc.sx>.st-pill{justify-self:start}.bc.sx .bc-top .rl{display:block!important}
+  .bc.sx>.resch{display:flex;align-items:center;gap:18px}.bc.sx>.resch svg{transform:rotate(-90deg);margin:0}
+}
+@media (max-width:860px){.asum{grid-template-columns:repeat(3,1fr)}.asum a{grid-column:1/-1;padding:2px 0 0}.asum>div{padding:10px}.asum b{font-size:16px}.bmode{display:flex}.bmode button{flex:1;padding:0 8px;font-size:13.5px}.sxm{width:100%;border-radius:24px 24px 0 0}}
 </style>
 </head>
 <body>
@@ -1831,7 +1867,7 @@ function openPay(a){
     const b=e.currentTarget;b.disabled=true;b.innerHTML='<span class="spin"></span> Processing payment…';
     setTimeout(()=>{
       const bk={id:'YD-AC-'+(48000+Math.floor(Math.random()*1000)+S.bookings.length*7), aid:a.id, mode:'call', dur:P.dur,
-        date:P.date.toDateString(), slot:P.slot, paid:total, at:Date.now()};
+        date:P.date.toDateString(), slot:P.slot, paid:total, at:Date.now(), by:AUTH.user?AUTH.user.name:'Learner'};
       S.bookings.unshift(bk); persist();
       P.slot=null;
       showDone(a,bk);
@@ -1908,6 +1944,8 @@ const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],c
 function Bookings(){
   if(!AUTH.user){$('#app').innerHTML=`<div class="wrap"><div class="bk-page"><h1>Bookings</h1><div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Log in to see your bookings</h3><p>Your upcoming calls, requests and past sessions live here.</p><button class="btn-dark" id="bkLog">Log in</button><p class="alt">New here? <a class="ulink" id="bkSign">Sign up</a></p></div></div></div>`;
     $('#bkLog').onclick=()=>openAuth({mode:'login',then:Bookings});$('#bkSign').onclick=()=>openAuth({mode:'signup',then:Bookings});return}
+  const AU=AUTH.user, isVA=AU.role==='alum'&&AU.onb&&AU.onb.status==='verified';
+  if(isVA&&S.bmode!=='learner') return AlumBookings();
   const up=S.bookings.filter(b=>new Date(b.date)>=today&&!(b.rs&&b.rs.state==='pending')).sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
   const past=S.bookings.filter(b=>new Date(b.date)<today&&!(b.rs&&b.rs.state==='pending')).map(b=>({...b,st:'done',own:1}));
   const hist=[...past,...S.history].sort((x,y)=>new Date(y.date)-new Date(x.date));
@@ -1957,11 +1995,12 @@ function Bookings(){
       :empty2('Nothing here yet','Your first call is waiting for you. Go find someone who’s been where you’re headed.');
   }
   $('#app').innerHTML=`<div class="wrap"><div class="bk-page">
-    <h1>Bookings</h1>
+    <h1>Bookings</h1>${isVA?bmodeSw('learner'):''}
     <div class="btabs" role="tablist">${[['up','Upcoming'],['pend','Pending'],['hist','History']].map(t=>`<button role="tab" class="${T0===t[0]?'on':''}" data-bt="${t[0]}">${t[1]}</button>`).join('')}</div>
     ${body}</div></div>`;
   const on=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
   on('[data-bt]',b=>{S.btab=b.dataset.bt;Bookings()});
+  on('[data-bmode]',b=>{S.bmode=b.dataset.bmode;Bookings()});
   on('[data-hf]',b=>{S.hf=b.dataset.hf;Bookings()});
   on('[data-cancel]',b=>{const x=S.bookings.find(y=>y.id===b.dataset.cancel);S.bookings=S.bookings.filter(y=>y!==x);
     if(x)S.history.unshift({id:x.id,aid:x.aid,date:x.date,slot:x.slot,dur:x.dur,st:'cxl_you',paid:x.paid,at:x.at,refAt:Date.now()});persist();toast('Booking cancelled · refund of '+rupee(x?x.paid:0)+' started');Bookings()});
@@ -1976,6 +2015,116 @@ function Bookings(){
   on('[data-creq]',b=>{S.pending=S.pending.filter(x=>x.id!==b.dataset.creq);persist();toast('Request cancelled · full refund started');Bookings()});
   on('[data-rev]',b=>openReview(b.dataset.rev));
 }
+
+/* ============ ALUM-SIDE BOOKINGS (calls learners booked with me) ============ */
+function bmodeSw(cur){return `<div class="bmode" role="tablist" aria-label="Whose calls"><button role="tab" class="${cur==='alum'?'on':''}" data-bmode="alum">Calls with learners</button><button role="tab" class="${cur==='learner'?'on':''}" data-bmode="learner">Calls I booked</button></div>`}
+const LEARNERS=[['Ishita Sharma','Working professional · Pune','Thinking about the online MBA while working full-time. How heavy is the weekly load?'],
+  ['Rohit Mehra','Final-year B.Com · Delhi','Did the degree actually help with placements? Which companies came to campus?'],
+  ['Neha Kapoor','Career switcher · Bengaluru','Moving from sales into product. Was the MBA worth it for that switch?'],
+  ['Aditya Rao','Parent of an applicant · Hyderabad','Is the degree recognised for government jobs and higher studies abroad?'],
+  ['Sneha Iyer','Working professional · Chennai','How do the exams work and how much time did you spend on assignments?'],
+  ['Karthik Nair','BBA graduate · Kochi','Fees and EMI options, and whether the alumni network is actually active.'],
+  ['Pooja Verma','Working professional · Jaipur','Live classes or recorded? I travel a lot for work.']];
+function alumMe(u){return A.find(a=>a.id==='me'+u.phone)}
+function seedSess(u){
+  const a=alumMe(u)||{off:[0],slots:['07:00 PM','08:00 PM','09:00 PM']}, c=u.alum||{}, sl=(i)=>a.slots[i%a.slots.length];
+  const nth=(n)=>{let d=new Date(today);let k=0;for(let i=0;i<60;i++){d=new Date(today);d.setDate(d.getDate()+1+i);if(!a.off.includes(d.getDay())&&++k===n)return d.toDateString()}return d.toDateString()};
+  const past=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toDateString()};
+  const pr=d=>Math.round(((c.price)||149)*d/15), L=i=>({who:LEARNERS[i][0],ctx:LEARNERS[i][1],note:LEARNERS[i][2]});
+  const S0=[
+    {id:'S-101',...L(0),date:nth(1),slot:sl(1),dur:30,amt:pr(30),st:'up'},
+    {id:'S-102',...L(1),date:nth(3),slot:sl(0),dur:15,amt:pr(15),st:'up'},
+    {id:'S-103',...L(2),old:{date:nth(2),slot:sl(0)},date:nth(4),slot:sl(2),dur:15,amt:pr(15),st:'rs',asked:Date.now()-5*3600e3},
+    {id:'S-104',...L(3),date:past(3),slot:sl(1),dur:15,amt:pr(15),st:'done',paidOut:false,rating:5,review:'Super honest and clear. Answered everything about recognition.'},
+    {id:'S-105',...L(4),date:past(9),slot:sl(0),dur:30,amt:pr(30),st:'done',paidOut:true,rating:4},
+    {id:'S-106',...L(5),date:past(12),slot:sl(2),dur:15,amt:pr(15),st:'ns_learner',paidOut:true},
+    {id:'S-107',...L(6),date:past(16),slot:sl(1),dur:15,amt:pr(15),st:'cxl_learner'}];
+  if(c.instant===false) S0.splice(2,0,{id:'S-108',...L(6),date:nth(5),slot:sl(1),dur:15,amt:pr(15),st:'req',asked:Date.now()-2*3600e3});
+  return S0}
+function lastMonday(){const d=new Date(today);d.setDate(d.getDate()-((d.getDay()+6)%7||7));return d}
+function nextMonday(){const d=new Date(today);d.setDate(d.getDate()+((8-d.getDay())%7||7));return d}
+function alumMoney(u){if(!u.sess&&u.onb&&u.onb.status==='verified'){u.sess=seedSess(u);if(AUTH.user===u)saveUser()}const L=(u.sess||[]).filter(x=>x.st==='done'||x.st==='ns_learner');const m=today.getMonth();
+  return {month:L.filter(x=>new Date(x.date).getMonth()===m).reduce((t,x)=>t+x.amt,0),pending:L.filter(x=>!x.paidOut).reduce((t,x)=>t+x.amt,0),done:(u.sess||[]).filter(x=>x.st==='done').length,
+    rating:(()=>{const r=(u.sess||[]).filter(x=>x.rating);return r.length?(r.reduce((t,x)=>t+x.rating,0)/r.length).toFixed(1):''})()}}
+function AlumBookings(){
+  const u=AUTH.user; if(!u.sess){u.sess=seedSess(u);saveUser()}
+  const me='me'+u.phone;
+  // learners who booked me inside this demo
+  S.bookings.filter(b=>b.aid===me&&!u.sess.some(x=>x.id===b.id)).forEach(b=>u.sess.push({id:b.id,who:b.by||'Learner',ctx:'Booked on Alumni Connect',note:'',date:b.date,slot:b.slot,dur:b.dur,amt:b.paid,st:'up'}));
+  const T0=S.atab||'up', ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+  const hue=n=>[...n].reduce((t,ch)=>t+ch.charCodeAt(0),0)%360;
+  const wh=(x,tile)=>`<div class="bc-top">${tile||''}<span class="lav" style="--h:${hue(x.who)}">${ini(x.who)}</span><div><b class="nm">${esc(x.who)}</b><span class="rl">${esc(x.ctx)}</span></div></div>`;
+  const q=x=>x.note?`<p class="lq">“${esc(x.note)}”</p>`:'';
+  const nm=nextMonday(), fd=d=>`${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;
+  const sorted=(L)=>L.sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
+  const up=sorted(u.sess.filter(x=>x.st==='up'&&new Date(x.date)>=today));
+  const reqs=u.sess.filter(x=>x.st==='req'), rs=u.sess.filter(x=>x.st==='rs'), prop=u.sess.filter(x=>x.st==='prop');
+  const hist=u.sess.filter(x=>['done','ns_learner','cxl_learner','cxl_alum','declined'].includes(x.st)).sort((x,y)=>new Date(y.date)-new Date(x.date));
+  const HS={done:['Completed','#1a9a5a'],ns_learner:['No-show · learner didn’t join','#d93a1f'],cxl_learner:['Cancelled by learner','#8b8c8f'],cxl_alum:['Cancelled by you','#8b8c8f'],declined:['Request declined','#8b8c8f']};
+  const money=x=>{const m={done:x.paidOut?`Earned ${rupee(x.amt)} · paid out`:`Earned ${rupee(x.amt)} · in payout on ${fd(nm)}`,ns_learner:`Earned ${rupee(x.amt)} · learner didn’t join`,cxl_learner:'No earning · learner refunded',cxl_alum:'No earning · learner refunded in full',declined:'No earning · learner refunded in full'}[x.st];
+    return `<div class="payl"><span class="${x.st==='done'||x.st==='ns_learner'?'pd':'nr'}">${m}</span></div>`};
+  let body='';
+  if(T0==='up') body=up.length?up.map((x,i)=>`${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
+      <div class="bc sx">${wh(x,dtile(x.date))}${q(x)}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call${x.appr?' · new time approved':''}</small><div class="payl"><span class="pd">You earn ${rupee(x.amt)}</span></div></div>
+      <div class="bc-acts"><button class="btn-line" data-sx-cancel="${x.id}">Cancel</button><button class="btn-line" data-sx-move="${x.id}">Suggest new time</button>${i===0?`<button class="btn-dark jn" data-join="1">Join Call</button>`:''}</div></div>`).join('')
+    :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No calls booked yet</h3><p>When learners book you, their calls show up here. More open slots means more bookings.</p><a class="btn-dark" href="#/alum">Update availability</a></div>`;
+  if(T0==='req'){
+    const due=x=>{const h=Math.max(1,Math.round(((u.alum&&u.alum.reply)||6)-(Date.now()-x.asked)/3600e3));return `Reply within ${h} hour${h>1?'s':''}`};
+    body=(reqs.length||rs.length||prop.length)?`
+      ${reqs.length?`<h2 class="bsec-h">New booking requests</h2>${reqs.map(x=>`<div class="bc sx hl">${wh(x,dtile(x.date))}${q(x)}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call · <span class="due">${due(x)}</span></small><div class="payl"><span class="hd">You earn ${rupee(x.amt)} if you accept</span></div></div>
+        <div class="bc-acts"><button class="btn-line" data-sx-decline="${x.id}">Decline</button><button class="btn-dark" data-sx-accept="${x.id}">Accept</button></div></div>`).join('')}`:''}
+      ${rs.length?`<h2 class="bsec-h" ${reqs.length?'style="margin-top:28px"':''}>Reschedule requests</h2>${rs.map(x=>`<div class="bc sx hl"><p class="lead">${esc(x.who.split(' ')[0])} asked to move the call</p>${wh(x)}
+        <div class="resch"><div><small>Booked time</small><s>${dShort(x.old.date)} · ${tShort(x.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><div><small>Requested time</small><b>${dShort(x.date)} · ${tShort(x.slot)} IST</b></div></div>
+        <div class="bc-acts"><button class="btn-line" data-sx-keep="${x.id}">Keep original time</button><button class="btn-dark" data-sx-approve="${x.id}">Approve new time</button></div>
+        <p class="foot">${due(x)} · if you keep the original time, the call stays as booked.</p></div>`).join('')}`:''}
+      ${prop.length?`<h2 class="bsec-h" style="margin-top:28px">Waiting for the learner</h2>${prop.map(x=>`<div class="bc sx">${wh(x)}
+        <div class="resch"><div><small>Booked time</small><s>${dShort(x.old.date)} · ${tShort(x.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><div><small>You suggested</small><b>${dShort(x.date)} · ${tShort(x.slot)} IST</b></div></div>
+        <span class="st-pill" style="--c:#e8a317">Waiting for ${esc(x.who.split(' ')[0])}</span><p class="foot">If they decline, the booking is cancelled and they get a full refund.</p>
+        <div class="bc-acts" style="margin-top:12px"><button class="btn-line" data-sx-withdraw="${x.id}">Withdraw suggestion</button></div>
+        <button class="demo-ap" data-sx-lok="${x.id}">Demo: accept as ${esc(x.who.split(' ')[0])}</button></div>`).join('')}`:''}`
+      :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Nothing to reply to</h3><p>${u.alum&&u.alum.instant===false?'New booking requests and reschedule requests show up here.':'You use instant booking, so only reschedule requests show up here.'}</p></div>`}
+  if(T0==='hist'){const F={all:()=>1,done:h=>h.st==='done',cxl:h=>/^cxl|declined/.test(h.st),ns:h=>h.st==='ns_learner'};const L=hist.filter(F[S.ahf||'all']);
+    body=hist.length?`<div class="hchips">${[['all','All'],['done','Completed'],['cxl','Cancelled'],['ns','No-show']].map(c=>`<button class="chip ${(S.ahf||'all')===c[0]?'on':''}" data-ahf="${c[0]}">${c[1]}</button>`).join('')}</div>
+      ${L.map(x=>`<div class="bc sx sh">${wh(x)}<div class="bc-time"><b>${dFull(x.date)}</b><small>${tShort(x.slot)} · ${x.dur} min video call</small></div>
+        <div class="bst"><span class="st-pill" style="--c:${HS[x.st][1]}">${HS[x.st][0]}</span>${money(x)}${x.rating?`<p class="rv"><span>${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</span>${x.review?` “${esc(x.review)}”`:''}</p>`:''}</div></div>`).join('')||'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
+      :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No past calls yet</h3><p>Completed calls, earnings and reviews from learners show up here.</p></div>`}
+  const mo=alumMoney(u), nReq=reqs.length+rs.length;
+  $('#app').innerHTML=`<div class="wrap"><div class="bk-page">
+    <h1>Bookings</h1>${bmodeSw('alum')}
+    <div class="asum"><div><b>${up.length}</b><small>Upcoming</small></div><div><b>${rupee(mo.month)}</b><small>This month</small></div><div><b>${mo.rating?'★ '+mo.rating:'New'}</b><small>Rating</small></div><a href="#/alum">Earnings & payouts ›</a></div>
+    <div class="btabs" role="tablist">${[['up','Upcoming'],['req','Requests'],['hist','History']].map(t=>`<button role="tab" class="${T0===t[0]?'on':''}" data-at="${t[0]}">${t[1]}${t[0]==='req'&&nReq?` <em class="tb">${nReq}</em>`:''}</button>`).join('')}</div>
+    ${body}</div></div>`;
+  const on=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+  const F=id=>u.sess.find(x=>x.id===id), save=(m)=>{saveUser();if(m)toast(m);AlumBookings()};
+  on('[data-bmode]',b=>{S.bmode=b.dataset.bmode;Bookings()});
+  on('[data-at]',b=>{S.atab=b.dataset.at;AlumBookings()});
+  on('[data-ahf]',b=>{S.ahf=b.dataset.ahf;AlumBookings()});
+  on('[data-join]',()=>toast('Your call link opens 10 minutes before the start time'));
+  on('[data-sx-accept]',b=>{F(b.dataset.sxAccept).st='up';save('Booking accepted · added to Upcoming')});
+  on('[data-sx-decline]',b=>{F(b.dataset.sxDecline).st='declined';save('Request declined · learner gets a full refund')});
+  on('[data-sx-approve]',b=>{const x=F(b.dataset.sxApprove);x.st='up';x.appr=1;delete x.old;save(`New time approved · ${dShort(x.date)} · ${tShort(x.slot)}`)});
+  on('[data-sx-keep]',b=>{const x=F(b.dataset.sxKeep);x.date=x.old.date;x.slot=x.old.slot;delete x.old;x.st='up';save('Kept the original time · learner notified')});
+  on('[data-sx-withdraw]',b=>{const x=F(b.dataset.sxWithdraw);x.date=x.old.date;x.slot=x.old.slot;delete x.old;x.st='up';save('Suggestion withdrawn · call stays at the booked time')});
+  on('[data-sx-lok]',b=>{const x=F(b.dataset.sxLok);delete x.old;x.st='up';x.appr=1;save(`${x.who.split(' ')[0]} accepted · call moved`)});
+  on('[data-sx-cancel]',b=>{const x=F(b.dataset.sxCancel),root=$('#modalRoot');
+    root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pf-dm" role="dialog" aria-label="Cancel call"><h2>Cancel this call?</h2><p>${esc(x.who)} gets a full refund of ${rupee(x.amt)}. Cancelling often lowers how high you appear in Browse Alumni. Suggesting a new time is usually better.</p><div class="pf-acts"><button class="btn-line" id="cxNo">Keep call</button><button class="btn-dark pf-red" id="cxYes">Cancel call</button></div></div></div>`;
+    document.body.style.overflow='hidden';$('#cxNo').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+    $('#cxYes').onclick=()=>{x.st='cxl_alum';closeModal();save('Call cancelled · learner refunded in full')}});
+  on('[data-sx-move]',b=>{const x=F(b.dataset.sxMove),a=alumMe(u)||{off:[0],slots:[x.slot]};
+    const days=[];for(let i=1;days.length<7&&i<40;i++){const d=new Date(today);d.setDate(d.getDate()+i);if(!a.off.includes(d.getDay()))days.push(d.toDateString())}
+    let sd=days[0],ss=null;const root=$('#modalRoot');
+    const draw=()=>{root.innerHTML=`<div class="scrim" id="scrim"><div class="modal sxm" role="dialog" aria-label="Suggest a new time"><div class="as-pmh"><b>Suggest a new time</b><button class="bx" id="mvx" aria-label="Close">${I.x}</button></div>
+      <p class="ob-hint">${esc(x.who.split(' ')[0])} is booked for ${dShort(x.date)} · ${tShort(x.slot)}. They can accept your new time or cancel for a full refund.</p>
+      <div class="ob-l">Date</div><div class="sx-days">${days.map(d=>{const t=new Date(d);return `<button class="${d===sd?'on':''}" data-d="${d}"><small>${DOW[t.getDay()].slice(0,3)}</small><b>${t.getDate()}</b></button>`}).join('')}</div>
+      <div class="ob-l">Time (IST)</div><div class="slotg">${a.slots.map(sl=>{const same=sd===x.date&&sl===x.slot;return `<button class="${ss===sl?'on':''}" data-s="${sl}" ${same?'disabled':''}>${sl.replace(/^0/,'')}</button>`}).join('')}</div>
+      <button class="btn-dark sxgo" id="mvGo" ${ss?'':'disabled'}>Send to ${esc(x.who.split(' ')[0])}</button></div></div>`;
+      $('#mvx').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+      root.querySelectorAll('[data-d]').forEach(z=>z.onclick=()=>{sd=z.dataset.d;ss=null;draw()});
+      root.querySelectorAll('[data-s]').forEach(z=>z.onclick=()=>{ss=z.dataset.s;draw()});
+      $('#mvGo').onclick=()=>{x.old={date:x.date,slot:x.slot};x.date=sd;x.slot=ss;x.st='prop';closeModal();S.atab='req';save(`New time sent to ${x.who.split(' ')[0]}`)}};
+    draw();document.body.style.overflow='hidden'});
+}
+
 function openResched(id){
   const b=S.bookings.find(x=>x.id===id); if(!b) return; const a=get(b.aid);
   const st={date:isAvail(a,new Date(b.date))?new Date(b.date):nextAvail(a), slot:null, cal:false, m:null, pick:null};
@@ -2246,10 +2395,10 @@ function AlumSettings(){
       ${row('Minimum notice','How soon before a call learners can book it.',`<select class="ain" id="asNotice">${[1,3,6,12,24].map(h=>`<option value="${h}" ${c.notice===h?'selected':''}>${h} hour${h>1?'s':''}</option>`).join('')}</select>`)}
       ${row('Usual reply time','Shown on your profile.',`<select class="ain" id="asReply">${[2,4,6,12,24].map(h=>`<option value="${h}" ${c.reply===h?'selected':''}>Within ${h} hours</option>`).join('')}</select>`)}`,
     earn:()=>{const nm=(()=>{const d=new Date(today);d.setDate(d.getDate()+((8-d.getDay())%7||7));return `${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`})();return `
-      <div class="as-earn"><div><b>₹0</b><small>Earned this month</small></div><div><b>₹0</b><small>Waiting to be paid</small></div><div><b>Mon, ${nm}</b><small>Next payout</small></div></div>
+      <div class="as-earn"><div><b>${rupee(alumMoney(u).month)}</b><small>Earned this month</small></div><div><b>${rupee(alumMoney(u).pending)}</b><small>Waiting to be paid</small></div><div><b>Mon, ${nm}</b><small>Next payout</small></div></div>
       ${row('Payout method','We send your earnings to this UPI ID.',`<input class="ain" id="asUpi" placeholder="yourname@bank" value="${esc(c.upi||'')}" autocomplete="off" aria-label="UPI ID">${upiOk()?(c.upi?'<p class="as-ok">✓ Payouts go to this UPI ID</p>':'<p class="as-warn">Add a UPI ID so we can pay you for completed calls</p>'):'<p class="aerr">Enter a valid UPI ID, like yourname@bank</p>'}`)}
       ${row('Payout schedule','',`<p class="as-txt">Every Monday, for calls completed the week before. You keep your full price — YourDegree covers first-call discounts for learners.</p>`)}
-      ${row('Payout history','',`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}`},
+      ${row('Payout history','',(u.sess||[]).some(x=>x.paidOut)?`<div class="as-ph"><div><span>${(()=>{const d=lastMonday();return `Mon, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`})()}</span><b>${rupee((u.sess||[]).filter(x=>x.paidOut).reduce((t,x)=>t+x.amt,0))}</b><small>Paid${c.upi?' to '+esc(c.upi):''}</small></div></div>`:`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}`},
     prof:()=>{const a=alumFromUser({...u,alum:c});return `
       ${row('Photo','A clear, friendly photo gets more bookings.',`<div class="as-photo"><img src="${a.img}" alt=""><label class="btn-line sm"><input type="file" accept="image/*" id="asPhoto" hidden>${c.photo?'Change':'Upload photo'}</label>${c.photo?'<button class="ulink" id="asPhotoRm">Remove</button>':''}</div>`)}
       ${row('Headline','Leave empty to use your role and degree.',`<input class="ain" id="asHead" maxlength="120" placeholder="${esc(a.headline)}" value="${esc(c.headline)}"><div class="as-cc"><span id="hdN">${c.headline.length}</span>/120</div>`)}
@@ -2448,7 +2597,7 @@ function MyProfile(sub){
       const alumCard=isAlum?`<section class="pf-alum ${ver?'live':inRev?'rev':'todo'}">
           <div class="pf-ah"><div><span class="pf-pill">${ver?((u.alum&&u.alum.paused)?'Bookings paused':'Live · accepting bookings'):inRev?'Verification in progress':'Setup incomplete'}</span><h2>Alum profile</h2>
           <p>${ver?'Manage your price, availability and how learners book you.':inRev?'We’re checking your role and degree. This usually takes 24–48 hours.':'Finish setting up to start taking calls with learners.'}</p></div></div>
-          ${ver?`<div class="pf-stats"><div><b>${rupee((u.alum&&u.alum.price)||149)}</b><small>per 15 min</small></div><div><b>0</b><small>calls done</small></div><div><b>New</b><small>rating</small></div></div>`:''}
+          ${ver?`<div class="pf-stats"><div><b>${rupee((u.alum&&u.alum.price)||149)}</b><small>per 15 min</small></div><div><b>${alumMoney(u).done}</b><small>calls done</small></div><div><b>${alumMoney(u).rating?'★ '+alumMoney(u).rating:'New'}</b><small>rating</small></div></div>`:''}
           <div class="pf-aa">${ver?`<a class="btn-dark" href="#/alum">Manage alum profile</a><a class="btn-line" href="#/alumni/me${u.phone}">View public profile</a>`:`<a class="btn-dark" href="#/onboarding">${inRev?'View verification status':'Continue setup'}</a>`}</div></section>`:'';
       return `
         <section class="pf-card"><div class="pf-ch"><h2>Personal details</h2><a class="ulink" href="#/profile/personal">Edit</a></div>
