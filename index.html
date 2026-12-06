@@ -2697,8 +2697,8 @@ function AlumSettings(){
       ${st.pct<100?`<section class="ps"><div class="ps-t"><b>Profile strength</b><span>${st.pct}%</span></div><div class="ps-bar"><i style="width:${st.pct}%"></i></div>
         <div class="ps-tips">${st.todo.slice(0,3).map(t=>`<button data-tab2="${t[3]}">+ ${t[2]} <em>+${t[1]}%</em></button>`).join('')}</div></section>`:''}
       <div class="as-grid">
-        <nav class="as-nav" role="tablist">${GRP.map(([g,ks])=>`<div class="ng"><div class="ngh">${g}</div>${ks.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''} ${err[k]()?'err':''}" data-tab2="${k}"><i>${ASI[k]}</i><span><b>${n[1]}</b><small>${n[3]()}</small></span>${err[k]()?'<em>!</em>':''}</button>`}).join('')}</div>`).join('')}</nav>
-        <section class="as-panel"><div class="ap-h"><i>${ASI[tab]}</i><div><h2>${cur[1]}</h2><p>${DESC[tab]}</p></div></div>${sec[tab]()}</section>
+        <nav class="as-nav" role="tablist">${GRP.map(([g,ks])=>`<div class="ng"><div class="ngh">${g}</div>${ks.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''} ${err[k]()?'err':''}" data-tab2="${k}"><i>${ASI[k]}</i><span><b>${n[1]}</b></span>${err[k]()?'<em>!</em>':''}</button>`}).join('')}</div>`).join('')}</nav>
+        <section class="as-panel"><div class="ap-h"><i>${ASI[tab]}</i><div><h2>${cur[1]}</h2></div></div>${sec[tab]()}</section>
       </div>
       <div class="as-bar ${dirty?'show':''}"><span>Unsaved changes</span><div><button class="ulink" id="asReset">Discard</button><button class="btn-dark" id="asSave" ${valid()?'':'disabled'}>Save changes</button></div></div>
     </div></div>`;
