@@ -1315,6 +1315,13 @@ button.hx-amt:hover small{text-decoration:underline}
   .hx-st{flex-direction:column;align-items:flex-start;gap:3px}
   .ax .ax-rv{grid-column:1/-1!important;margin-left:52px}
 }
+
+.stb{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.stb.ok{background:#e7f6ee;color:#1a7f4b}.stb.mu{background:#f0f0f2;color:#55575c}.stb.bad{background:#fdecea;color:#c2260f}
+.stb-d{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stb-d .hx-rv{color:#1a7f4b}
+.rc-dl-btn{width:100%;height:46px;justify-content:center;gap:8px;margin-top:16px;font-size:15px}
+.rc-dl-btn svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -1957,13 +1964,47 @@ function findRec(id){
   const p=S.pending.find(x=>x.id===id);if(p){const a=get(p.aid);return {...p,paid:priceFor(a,p.dur),kind:p.kind==='wait'?'held':'paid'}}
   const h=S.history.find(x=>x.id===id);if(h){const a=get(h.aid);return {...h,paid:h.paid||priceFor(a,h.dur),kind:h.st==='done'?'paid':h.st==='ns_you'?'norefund':'refunded'}}
   return null}
+function pdfSafe(t){return String(t).replace(/₹/g,'Rs. ').replace(/[–—]/g,'-').replace(/·/g,'|').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/−/g,'-').replace(/✓/g,'').replace(/[^\x20-\x7E]/g,'')}
+function downloadPdf(file,title,sub,amount,rows,sum,note){
+  const L=[];let y=780;const T=(x,yy,sz,b,t,r)=>L.push({x,y:yy,sz,b,t:pdfSafe(t),r});
+  T(56,y,11,1,'YourDegree Alumni Connect');T(540,y,10,0,new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),1);y-=40;
+  T(56,y,20,1,title);y-=22;T(56,y,11,0,sub);y-=40;T(56,y,26,1,amount);y-=40;
+  rows.forEach(([k,v])=>{T(56,y,10.5,0,k);T(200,y,10.5,1,v);y-=22});y-=12;
+  sum.forEach(([k,v,b])=>{T(56,y,11,b?1:0,k);T(540,y,11,b?1:0,v,1);y-=22});y-=16;
+  (note||'').match(/.{1,95}(\s|$)/g)?.forEach(l=>{T(56,y,9.5,0,l.trim());y-=15});
+  const w=(t,sz,b)=>t.length*sz*(b?0.56:0.5);
+  const esc2=t=>t.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  let cs='0.86 0.87 0.89 RG 0.8 w 56 '+(780-14)+' m 540 '+(780-14)+' l S\n';
+  L.forEach(o=>{const x=o.r?o.x-w(o.t,o.sz,o.b):o.x;cs+=`BT /F${o.b?2:1} ${o.sz} Tf ${x.toFixed(1)} ${o.y} Td (${esc2(o.t)}) Tj ET\n`});
+  const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 596 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',`<< /Length ${cs.length} >>\nstream\n${cs}endstream`];
+  let pdf='%PDF-1.4\n';const off=[];objs.forEach((o,i)=>{off.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const xr=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Receipt downloaded')}
+function rcModal(html,onDl){const root=$('#modalRoot');root.innerHTML=`<div class="scrim" id="scrim"><div class="modal rcpt" role="dialog" aria-label="Receipt">${html}<button class="btn-dark rc-dl-btn" id="rcDl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download receipt (PDF)</button></div></div>`;
+  document.body.style.overflow='hidden';$('#rcx').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};$('#rcDl').onclick=onDl}
+function openAlumReceipt(u,x){if(!x)return;
+  const earn=x.st==='done'||x.st==='ns_learner'||x.st==='up', fd=d=>`${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`;
+  const st=x.st==='up'?['Upcoming · payout after the call','#b26b00']:!earn?['No earning · learner refunded','#6b6e74']:x.paidOut?['Paid out','#1a7f4b']:['Payout on '+fd(nextMonday()),'#b26b00'];
+  const rid=/^YD-/.test(x.id)?x.id:'YD-AC-'+(52000+x.id.replace(/\D/g,'')*3), upi=(u.alum&&u.alum.upi)||'', amt=earn?x.amt:0, lm=lastMonday();
+  const why={done:'Call completed',ns_learner:`${x.who.split(' ')[0]} didn’t join · you’re still paid`,cxl_learner:`Cancelled by ${x.who.split(' ')[0]}`,cxl_alum:'Cancelled by you',declined:'You declined the request',up:'Call not held yet'}[x.st];
+  const rows=[['Booking ID',rid],['Learner',x.who],['Call',`${dFull(x.date)} · ${tShort(x.slot)} IST · ${x.dur} min`],['Status',why],['Payout',x.paidOut?`${lm.getDate()} ${MON[lm.getMonth()].slice(0,3)} ${lm.getFullYear()}${upi?' · UPI '+upi:''}`:earn?`${fd(nextMonday())}${upi?' · UPI '+upi:' · add a UPI ID'}`:'—']];
+  const sum=[[`${x.dur} min call · learner paid`,rupee(x.amt)],...(earn?[]:[['Refunded to learner','− '+rupee(x.amt)]]),['Your earning',rupee(amt),1]];
+  const note=earn?'You keep your full price. YourDegree covers any first-call discount the learner got.':'You aren’t paid for calls that are cancelled or declined.';
+  rcModal(`<div class="rc-h"><div><small>Earnings receipt</small><h2>${rupee(amt)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
+    <dl class="rc-dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <div class="rc-sum">${sum.map(([k,v,b])=>`<div class="${b?'t':''}"><span>${k}</span><span>${v}</span></div>`).join('')}</div><p class="rc-n">${note}</p>`,
+    ()=>downloadPdf(`earnings-${rid}.pdf`,'Earnings receipt',`${u.name} | Alum on YourDegree Alumni Connect`,rupee(amt),rows,sum,note));
+}
 function openReceipt(id){
   const r=findRec(id);if(!r)return;const a=get(r.aid),full=priceFor(a,r.dur),disc=Math.max(0,full-r.paid);
   const paidOn=new Date(r.at||new Date(r.date).getTime()-3*864e5);
   const rid=/^YD-/.test(r.id)?r.id:'YD-AC-'+(47000+r.id.replace(/\D/g,'')*37);
   const st={paid:['Paid','#1a7f4b'],held:['Paid · awaiting alum','#b26b00'],refunded:['Refunded','#2f5bea'],norefund:['Paid · not refundable','#6b6e74']}[r.kind];
-  const root=$('#modalRoot');
-  root.innerHTML=`<div class="scrim" id="scrim"><div class="modal rcpt" role="dialog" aria-label="Payment receipt">
+  const noteT=r.kind==='refunded'?'Refunds reach your account within 5–7 working days of the cancellation.':r.kind==='held'?`If ${a.first} doesn’t accept, you get ${rupee(r.paid)} back in full within 5–7 working days.`:r.kind==='norefund'?'This call wasn’t refunded because you didn’t join.':`You’re refunded in full if ${a.first} cancels or doesn’t join.`;
+  const rowsP=[['Booking ID',rid],['Alum',a.name],['Call',`${dFull(r.date)} · ${tShort(r.slot)} IST · ${r.dur} min`],['Paid on',`${paidOn.getDate()} ${MON[paidOn.getMonth()].slice(0,3)} ${paidOn.getFullYear()} · UPI`],['Status',st[0]]];
+  const sumP=[[`${r.dur} min call`,rupee(full)],...(disc?[['First-call discount','− '+rupee(disc)]]:[]),['Total paid',rupee(r.paid),1],...(r.kind==='refunded'?[['Refunded to original payment method',rupee(r.paid)]]:[])];
+  rcModal(`
     <div class="rc-h"><div><small>Receipt</small><h2>${rupee(r.paid)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
     <dl class="rc-dl">
       <dt>Booking ID</dt><dd>${rid}</dd>
@@ -1974,15 +2015,17 @@ function openReceipt(id){
     <div class="rc-sum"><div><span>${r.dur} min call</span><span>${rupee(full)}</span></div>${disc?`<div><span>First-call discount</span><span>− ${rupee(disc)}</span></div>`:''}<div class="t"><span>Total paid</span><span>${rupee(r.paid)}</span></div>
       ${r.kind==='refunded'?`<div class="rf"><span>Refunded to your original payment method</span><span>${rupee(r.paid)}</span></div>`:''}</div>
     <p class="rc-n">${r.kind==='refunded'?'Refunds reach your account within 5–7 working days of the cancellation.':r.kind==='held'?`If ${a.first} doesn’t accept, you get ${rupee(r.paid)} back in full within 5–7 working days.`:r.kind==='norefund'?'This call wasn’t refunded because you didn’t join.':`You’re refunded in full if ${a.first} cancels or doesn’t join.`} <a href="#/profile/help">Need help?</a></p>
-  </div></div>`;
-  document.body.style.overflow='hidden';
-  $('#rcx').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+`,()=>downloadPdf(`receipt-${rid}.pdf`,'Payment receipt',`${AUTH.user?AUTH.user.name:''} | Call with ${a.name}`,rupee(r.paid),rowsP,sumP,noteT));
 }
 const dShort=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`};
 const dFull=ds=>{const d=new Date(ds);return `${DOW[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`};
 const tShort=sl=>fmtMin(parseSlot(sl));
 function dtile(ds){const d=new Date(ds);return `<div class="dt"><small>${DOW[d.getDay()].slice(0,3).toUpperCase()}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0,3).toUpperCase()}</small></div>`}
 function who(a,tile){return `<div class="bc-top">${tile||''}<img src="${a.img}" alt=""><div><b class="nm">${a.name}</b><span class="rl">${a.role} at ${a.co}</span><span class="rl rl2">Studied at ${a.uni}</span></div></div>`}
+// status badge: [label, tone, detail]
+const STB={done:['Completed','ok',''],cxl_you:['Cancelled','mu','By you'],cxl_alum:['Cancelled','mu','By {f}'],ns_alum:['No-show','bad','{f} didn’t join'],ns_you:['No-show','bad','You didn’t join'],
+  cxl_learner:['Cancelled','mu','By {f}'],ns_learner:['No-show','bad','{f} didn’t join'],declined:['Declined','mu','You declined the request']};
+function stBadge(st,first,extra){const b=STB[st];return `<span class="stb ${b[1]}">${b[0]}</span>${b[2]||extra?`<small class="stb-d">${(b[2]||'').replace('{f}',first)}${extra||''}</small>`:''}`}
 const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],cxl_alum:['Cancelled by {f}','#8b8c8f'],ns_alum:['No-show · {f} didn’t join','#d93a1f'],ns_you:['No-show · You didn’t join','#d93a1f']};
 function Bookings(){
   if(!AUTH.user){$('#app').innerHTML=`<div class="wrap"><div class="bk-page"><h1>Bookings</h1><div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Log in to see your bookings</h3><p>Your upcoming calls, requests and past sessions live here.</p><button class="btn-dark" id="bkLog">Log in</button><p class="alt">New here? <a class="ulink" id="bkSign">Sign up</a></p></div></div></div>`;
@@ -2033,7 +2076,7 @@ function Bookings(){
         const act=h.st==='done'&&!h.reviewed?`<button class="btn-line hx-btn" data-rev="${h.id}">Write review</button>`:h.st==='ns_you'?'':`<a class="hx-link" href="#/alumni/${a.id}">Book again</a>`;
         return `<div class="hx"><div class="hx-who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small class="dk">${a.role} at ${a.co}</small><small class="mb">${dShort(h.date)} · ${tShort(h.slot)}</small></div></div>
           <div class="hx-when"><b>${dShort(h.date)} ${new Date(h.date).getFullYear()}</b><small>${tShort(h.slot)} · ${h.dur} min</small></div>
-          <div class="hx-st"><span class="hx-pill" style="--c:${st[1]}">${st[0].replace('{f}',a.first)}</span>${h.reviewed?'<small class="hx-rv">✓ Reviewed</small>':''}</div>
+          <div class="hx-st">${stBadge(h.st,a.first,h.reviewed?'<span class="hx-rv">✓ Reviewed</span>':'')}</div>
           <button class="hx-amt" data-rcpt="${h.id}" aria-label="View receipt"><b>${rupee(fee)}</b><small class="${mk[1]}">${mk[0]}<span class="dk"> · Receipt</span><span class="mb"> ›</span></small></button>
           <div class="hx-act">${act}</div></div>`}).join('')}</div>`
       :'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
@@ -2110,35 +2153,36 @@ function AlumBookings(){
     return `<div class="payl"><span class="${x.st==='done'||x.st==='ns_learner'?'pd':'nr'}">${m}</span></div>`};
   let body='';
   if(T0==='up') body=up.length?up.map((x,i)=>`${i===0?'<h2 class="bsec-h">Next up</h2>':i===1?'<h2 class="bsec-h" style="margin-top:28px">Later</h2>':''}
-      <div class="bc sx">${wh(x,dtile(x.date))}${q(x)}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call${x.appr?' · new time approved':''}</small><div class="payl"><span class="pd">You earn ${rupee(x.amt)}</span></div></div>
-      <div class="bc-acts"><button class="btn-line" data-sx-cancel="${x.id}">Cancel</button><button class="btn-line" data-sx-move="${x.id}">Suggest new time</button>${i===0?`<button class="btn-dark jn" data-join="1">Join Call</button>`:''}</div></div>`).join('')
+      <div class="bc sx">${wh(x,dtile(x.date))}${q(x)}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call</small>${x.appr?`<span class="st-pill ap" style="--c:#1a9a5a">Reschedule approved</span>`:''}<div class="payl"><span class="pd">Earning ${rupee(x.amt)}</span><button class="rc" data-arc="${x.id}">Receipt</button></div></div>
+      <div class="bc-acts"><button class="btn-line" data-sx-cancel="${x.id}">Cancel</button><button class="btn-line" data-sx-move="${x.id}">Reschedule</button>${i===0?`<button class="btn-dark jn" data-join="1">Join Call</button>`:''}</div></div>`).join('')
     :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No calls booked yet</h3><p>When learners book you, their calls show up here. More open slots means more bookings.</p><a class="btn-dark" href="#/alum">Update availability</a></div>`;
   if(T0==='req'){
     const due=x=>{const h=Math.max(1,Math.round(((u.alum&&u.alum.reply)||6)-(Date.now()-x.asked)/3600e3));return `Reply within ${h} hour${h>1?'s':''}`};
     body=(reqs.length||rs.length||prop.length)?`
-      ${reqs.length?`<h2 class="bsec-h">New booking requests</h2>${reqs.map(x=>`<div class="bc sx hl">${wh(x,dtile(x.date))}${q(x)}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call · <span class="due">${due(x)}</span></small><div class="payl"><span class="hd">You earn ${rupee(x.amt)} if you accept</span></div></div>
-        <div class="bc-acts"><button class="btn-line" data-sx-decline="${x.id}">Decline</button><button class="btn-dark" data-sx-accept="${x.id}">Accept</button></div></div>`).join('')}`:''}
-      ${rs.length?`<h2 class="bsec-h" ${reqs.length?'style="margin-top:28px"':''}>Reschedule requests</h2>${rs.map(x=>`<div class="bc sx hl"><p class="lead">${esc(x.who.split(' ')[0])} asked to move the call</p>${wh(x)}
+      ${(reqs.length||rs.length)?'<h2 class="bsec-h">Needs your reply</h2>':''}${reqs.map(x=>`<div class="bc sx hl"><p class="lead">${esc(x.who.split(' ')[0])} wants to book a call</p>${wh(x,dtile(x.date))}${q(x)}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call · <span class="due">${due(x)}</span></small><div class="payl"><span class="hd">Earning ${rupee(x.amt)} if you accept</span></div></div>
+        <div class="bc-acts"><button class="btn-line" data-sx-decline="${x.id}">Decline</button><button class="btn-dark" data-sx-accept="${x.id}">Accept</button></div>
+        <p class="foot">Declining refunds ${esc(x.who.split(' ')[0])} ${rupee(x.amt)} in full.</p></div>`).join('')}
+      ${rs.map(x=>`<div class="bc sx hl"><p class="lead">${esc(x.who.split(' ')[0])} suggested a new time</p>${wh(x)}
+        <div class="resch"><div><small>Booked time</small><s>${dShort(x.old.date)} · ${tShort(x.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><div><small>New time</small><b>${dShort(x.date)} · ${tShort(x.slot)} IST</b></div></div>
+        <div class="bc-acts"><button class="btn-line" data-sx-keep="${x.id}">Decline</button><button class="btn-dark" data-sx-approve="${x.id}">Accept new time</button></div>
+        <p class="foot">${due(x)} · declining keeps the call at the booked time.</p></div>`).join('')}
+      ${prop.length?`<h2 class="bsec-h" style="margin-top:${(reqs.length||rs.length)?28:6}px">Waiting for the learner</h2>${prop.map(x=>`<div class="bc sx">${wh(x)}
         <div class="resch"><div><small>Booked time</small><s>${dShort(x.old.date)} · ${tShort(x.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><div><small>Requested time</small><b>${dShort(x.date)} · ${tShort(x.slot)} IST</b></div></div>
-        <div class="bc-acts"><button class="btn-line" data-sx-keep="${x.id}">Keep original time</button><button class="btn-dark" data-sx-approve="${x.id}">Approve new time</button></div>
-        <p class="foot">${due(x)} · if you keep the original time, the call stays as booked.</p></div>`).join('')}`:''}
-      ${prop.length?`<h2 class="bsec-h" style="margin-top:28px">Waiting for the learner</h2>${prop.map(x=>`<div class="bc sx">${wh(x)}
-        <div class="resch"><div><small>Booked time</small><s>${dShort(x.old.date)} · ${tShort(x.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><div><small>You suggested</small><b>${dShort(x.date)} · ${tShort(x.slot)} IST</b></div></div>
-        <span class="st-pill" style="--c:#e8a317">Waiting for ${esc(x.who.split(' ')[0])}</span><p class="foot">If they decline, the booking is cancelled and they get a full refund.</p>
-        <div class="bc-acts" style="margin-top:12px"><button class="btn-line" data-sx-withdraw="${x.id}">Withdraw suggestion</button></div>
+        <span class="st-pill" style="--c:#e8a317">Reschedule pending approval</span><p class="foot">If ${esc(x.who.split(' ')[0])} declines, the booking is cancelled and they get a full refund.</p>
+        <div class="bc-acts" style="margin-top:12px"><button class="btn-line" data-sx-withdraw="${x.id}">Withdraw request</button></div>
         <button class="demo-ap" data-sx-lok="${x.id}">Demo: accept as ${esc(x.who.split(' ')[0])}</button></div>`).join('')}`:''}`
-      :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Nothing to reply to</h3><p>${u.alum&&u.alum.instant===false?'New booking requests and reschedule requests show up here.':'You use instant booking, so only reschedule requests show up here.'}</p></div>`}
+      :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No one’s waiting on you</h3><p>${u.alum&&u.alum.instant===false?'New booking requests and reschedule requests show up here.':'You use instant booking, so only reschedule requests show up here.'}</p></div>`}
   if(T0==='hist'){const F={all:()=>1,done:h=>h.st==='done',cxl:h=>/^cxl|declined/.test(h.st),ns:h=>h.st==='ns_learner'};const L=hist.filter(F[S.ahf||'all']);
     const months={};L.forEach(x=>{const d=new Date(x.date),k=d.getFullYear()*12+d.getMonth();(months[k]=months[k]||{d,rows:[]}).rows.push(x)});
     const earn=x=>x.st==='done'||x.st==='ns_learner';
     body=hist.length?`<div class="hchips">${[['all','All'],['done','Completed'],['cxl','Cancelled'],['ns','No-show']].map(c=>`<button class="chip ${(S.ahf||'all')===c[0]?'on':''}" data-ahf="${c[0]}">${c[1]}</button>`).join('')}</div>
       ${L.length?Object.keys(months).sort((x,y)=>y-x).map(k=>{const M=months[k],tot=M.rows.filter(earn).reduce((t,x)=>t+x.amt,0),n=M.rows.filter(x=>x.st==='done').length;
         return `<div class="ax-m"><h3>${MON[M.d.getMonth()]} ${M.d.getFullYear()}</h3><span><b>${rupee(tot)}</b> earned · ${n} call${n===1?'':'s'} completed</span></div>
-        <div class="hx-list ax"><div class="hx-h"><span>Learner</span><span>Date</span><span>Status</span><span class="r">Earned</span><span class="r">Rating</span></div>${M.rows.map(x=>`<div class="hx">
+        <div class="hx-list ax"><div class="hx-h"><span>Learner</span><span>Date</span><span>Status</span><span class="r">Amount</span><span class="r">Rating</span></div>${M.rows.map(x=>`<div class="hx">
           <div class="hx-who"><span class="lav" style="--h:${hue(x.who)}">${ini(x.who)}</span><div><b>${esc(x.who)}</b><small class="dk">${esc(x.ctx)}</small><small class="mb">${dShort(x.date)} · ${tShort(x.slot)}</small></div></div>
           <div class="hx-when"><b>${dShort(x.date)}</b><small>${tShort(x.slot)} · ${x.dur} min</small></div>
-          <div class="hx-st"><span class="hx-pill" style="--c:${HS[x.st][1]}">${HS[x.st][0].replace(' · learner didn’t join','')}</span></div>
-          <div class="hx-amt nb"><b class="${earn(x)?'':'z'}">${earn(x)?rupee(x.amt):'—'}</b><small class="${earn(x)?(x.paidOut?'pd':'hd'):'nr'}">${earn(x)?(x.paidOut?'Paid out':`Payout ${fd(nm)}`):'Learner refunded'}</small></div>
+          <div class="hx-st">${stBadge(x.st,x.who.split(' ')[0])}</div>
+          <button class="hx-amt" data-arc="${x.id}" aria-label="View receipt"><b class="${earn(x)?'':'z'}">${earn(x)?rupee(x.amt):'₹0'}</b><small class="${earn(x)?(x.paidOut?'pd':'hd'):'nr'}">${earn(x)?(x.paidOut?'Paid out':`Payout ${fd(nm)}`):'No earning'}<span class="dk"> · Receipt</span><span class="mb"> ›</span></small></button>
           <div class="hx-act">${x.rating?`<span class="ax-stars" title="${x.rating} out of 5">★ ${x.rating}.0</span>`:'<span class="ax-none">No rating</span>'}</div>
           ${x.review?`<p class="ax-rv">“${esc(x.review)}”</p>`:''}</div>`).join('')}</div>`}).join(''):'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
       :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No past calls yet</h3><p>Completed calls, earnings and reviews from learners show up here.</p></div>`}
@@ -2146,7 +2190,7 @@ function AlumBookings(){
   $('#app').innerHTML=`<div class="wrap"><div class="bk-page">
     <h1>Bookings</h1>${bmodeSw('alum')}
     <div class="asum"><div><b>${up.length}</b><small>Upcoming</small></div><div><b>${rupee(mo.month)}</b><small>This month</small></div><div><b>${mo.rating?'★ '+mo.rating:'New'}</b><small>Rating</small></div><a href="#/alum">Earnings & payouts ›</a></div>
-    <div class="btabs" role="tablist">${[['up','Upcoming'],['req','Requests'],['hist','History']].map(t=>`<button role="tab" class="${T0===t[0]?'on':''}" data-at="${t[0]}">${t[1]}${t[0]==='req'&&nReq?` <em class="tb">${nReq}</em>`:''}</button>`).join('')}</div>
+    <div class="btabs" role="tablist">${[['up','Upcoming'],['req','Pending'],['hist','History']].map(t=>`<button role="tab" class="${T0===t[0]?'on':''}" data-at="${t[0]}">${t[1]}${t[0]==='req'&&nReq?` <em class="tb">${nReq}</em>`:''}</button>`).join('')}</div>
     ${body}</div></div>`;
   const on=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
   const F=id=>u.sess.find(x=>x.id===id), save=(m)=>{saveUser();if(m)toast(m);AlumBookings()};
@@ -2155,27 +2199,28 @@ function AlumBookings(){
   on('[data-ahf]',b=>{S.ahf=b.dataset.ahf;AlumBookings()});
   on('[data-join]',()=>toast('Your call link opens 10 minutes before the start time'));
   on('[data-sx-accept]',b=>{F(b.dataset.sxAccept).st='up';save('Booking accepted · added to Upcoming')});
-  on('[data-sx-decline]',b=>{F(b.dataset.sxDecline).st='declined';save('Request declined · learner gets a full refund')});
-  on('[data-sx-approve]',b=>{const x=F(b.dataset.sxApprove);x.st='up';x.appr=1;delete x.old;save(`New time approved · ${dShort(x.date)} · ${tShort(x.slot)}`)});
-  on('[data-sx-keep]',b=>{const x=F(b.dataset.sxKeep);x.date=x.old.date;x.slot=x.old.slot;delete x.old;x.st='up';save('Kept the original time · learner notified')});
-  on('[data-sx-withdraw]',b=>{const x=F(b.dataset.sxWithdraw);x.date=x.old.date;x.slot=x.old.slot;delete x.old;x.st='up';save('Suggestion withdrawn · call stays at the booked time')});
+  on('[data-sx-decline]',b=>{F(b.dataset.sxDecline).st='declined';save('Booking declined · learner refunded in full')});
+  on('[data-sx-approve]',b=>{const x=F(b.dataset.sxApprove);x.st='up';x.appr=1;delete x.old;save(`New time accepted · ${dShort(x.date)} · ${tShort(x.slot)}`)});
+  on('[data-sx-keep]',b=>{const x=F(b.dataset.sxKeep);x.date=x.old.date;x.slot=x.old.slot;delete x.old;x.st='up';save('Declined · call stays at the booked time')});
+  on('[data-sx-withdraw]',b=>{const x=F(b.dataset.sxWithdraw);x.date=x.old.date;x.slot=x.old.slot;delete x.old;x.st='up';save('Request withdrawn · call stays at the booked time')});
   on('[data-sx-lok]',b=>{const x=F(b.dataset.sxLok);delete x.old;x.st='up';x.appr=1;save(`${x.who.split(' ')[0]} accepted · call moved`)});
   on('[data-sx-cancel]',b=>{const x=F(b.dataset.sxCancel),root=$('#modalRoot');
-    root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pf-dm" role="dialog" aria-label="Cancel call"><h2>Cancel this call?</h2><p>${esc(x.who)} gets a full refund of ${rupee(x.amt)}. Cancelling often lowers how high you appear in Browse Alumni. Suggesting a new time is usually better.</p><div class="pf-acts"><button class="btn-line" id="cxNo">Keep call</button><button class="btn-dark pf-red" id="cxYes">Cancel call</button></div></div></div>`;
+    root.innerHTML=`<div class="scrim" id="scrim"><div class="modal pf-dm" role="dialog" aria-label="Cancel call"><h2>Cancel this booking?</h2><p>${esc(x.who)} gets a full refund of ${rupee(x.amt)}. Cancelling often lowers how high you appear in Browse Alumni. Rescheduling is usually better.</p><div class="pf-acts"><button class="btn-line" id="cxNo">Keep booking</button><button class="btn-dark pf-red" id="cxYes">Cancel booking</button></div></div></div>`;
     document.body.style.overflow='hidden';$('#cxNo').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
-    $('#cxYes').onclick=()=>{x.st='cxl_alum';closeModal();save('Call cancelled · learner refunded in full')}});
+    $('#cxYes').onclick=()=>{x.st='cxl_alum';closeModal();save('Booking cancelled · learner refunded in full')}});
+  on('[data-arc]',b=>openAlumReceipt(u,F(b.dataset.arc)));
   on('[data-sx-move]',b=>{const x=F(b.dataset.sxMove),a=alumMe(u)||{off:[0],slots:[x.slot]};
     const days=[];for(let i=1;days.length<7&&i<40;i++){const d=new Date(today);d.setDate(d.getDate()+i);if(!a.off.includes(d.getDay()))days.push(d.toDateString())}
     let sd=days[0],ss=null;const root=$('#modalRoot');
-    const draw=()=>{root.innerHTML=`<div class="scrim" id="scrim"><div class="modal sxm" role="dialog" aria-label="Suggest a new time"><div class="as-pmh"><b>Suggest a new time</b><button class="bx" id="mvx" aria-label="Close">${I.x}</button></div>
+    const draw=()=>{root.innerHTML=`<div class="scrim" id="scrim"><div class="modal sxm" role="dialog" aria-label="Suggest a new time"><div class="as-pmh"><b>Reschedule call</b><button class="bx" id="mvx" aria-label="Close">${I.x}</button></div>
       <p class="ob-hint">${esc(x.who.split(' ')[0])} is booked for ${dShort(x.date)} · ${tShort(x.slot)}. They can accept your new time or cancel for a full refund.</p>
       <div class="ob-l">Date</div><div class="sx-days">${days.map(d=>{const t=new Date(d);return `<button class="${d===sd?'on':''}" data-d="${d}"><small>${DOW[t.getDay()].slice(0,3)}</small><b>${t.getDate()}</b></button>`}).join('')}</div>
       <div class="ob-l">Time (IST)</div><div class="slotg">${a.slots.map(sl=>{const same=sd===x.date&&sl===x.slot;return `<button class="${ss===sl?'on':''}" data-s="${sl}" ${same?'disabled':''}>${sl.replace(/^0/,'')}</button>`}).join('')}</div>
-      <button class="btn-dark sxgo" id="mvGo" ${ss?'':'disabled'}>Send to ${esc(x.who.split(' ')[0])}</button></div></div>`;
+      <button class="btn-dark sxgo" id="mvGo" ${ss?'':'disabled'}>Send request to ${esc(x.who.split(' ')[0])}</button></div></div>`;
       $('#mvx').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
       root.querySelectorAll('[data-d]').forEach(z=>z.onclick=()=>{sd=z.dataset.d;ss=null;draw()});
       root.querySelectorAll('[data-s]').forEach(z=>z.onclick=()=>{ss=z.dataset.s;draw()});
-      $('#mvGo').onclick=()=>{x.old={date:x.date,slot:x.slot};x.date=sd;x.slot=ss;x.st='prop';closeModal();S.atab='req';save(`New time sent to ${x.who.split(' ')[0]}`)}};
+      $('#mvGo').onclick=()=>{x.old={date:x.date,slot:x.slot};x.date=sd;x.slot=ss;x.st='prop';closeModal();S.atab='req';save(`Reschedule request sent to ${x.who.split(' ')[0]}`)}};
     draw();document.body.style.overflow='hidden'});
 }
 
