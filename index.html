@@ -1272,6 +1272,49 @@ select.ain{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   .bc.sx>.resch{display:flex;align-items:center;gap:18px}.bc.sx>.resch svg{transform:rotate(-90deg);margin:0}
 }
 @media (max-width:860px){.asum{grid-template-columns:repeat(3,1fr)}.asum a{grid-column:1/-1;padding:2px 0 0}.asum>div{padding:10px}.asum b{font-size:16px}.bmode{display:flex}.bmode button{flex:1;padding:0 8px;font-size:13.5px}.sxm{width:100%;border-radius:24px 24px 0 0}}
+
+/* history lists (learner + alum) */
+.hx-list{border:1px solid #ececee;border-radius:18px;padding:0 18px;margin-bottom:22px}
+.hx-h{display:none}
+.hx{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who amt" "st act";gap:12px 12px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.hx-list .hx-h+.hx,.hx-list>.hx:first-child{border-top:0}
+.hx-who{grid-area:who;display:flex;align-items:center;gap:12px;min-width:0}
+.hx-who img,.hx-who .lav{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.hx-who .lav{font-size:13.5px}
+.hx-who>div{min-width:0}.hx-who b{display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-who small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-who small.dk{display:none}
+.hx-when{display:none}
+.hx-st{grid-area:st;display:flex;align-items:center;gap:8px;min-width:0}
+.hx-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.hx-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.hx-rv{font-size:12.5px;color:#1a7f4b}
+.hx-amt{grid-area:amt;text-align:right;display:flex;flex-direction:column;align-items:flex-end;padding:0;border-radius:8px}
+.hx-amt b{font-size:15.5px;font-weight:700}.hx-amt b.z{color:var(--muted);font-weight:500}
+.hx-amt small{font-size:12px;font-weight:500;white-space:nowrap}
+.hx-amt small.pd{color:#1a7f4b}.hx-amt small.rf{color:#2f5bea}.hx-amt small.nr{color:var(--muted)}.hx-amt small.hd{color:#b26b00}
+button.hx-amt:hover small{text-decoration:underline}
+.hx-act{grid-area:act;display:flex;justify-content:flex-end}
+.hx-btn{height:36px;padding:0 14px;font-size:14px;border-width:1px;white-space:nowrap}
+.hx-link{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ax-m{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 2px 10px}
+.ax-m h3{font-size:17px;font-weight:700;margin:0}.ax-m span{font-size:13.5px;color:var(--muted)}.ax-m b{color:var(--ink)}
+.ax-stars{font-size:13.5px;font-weight:600;color:#b8860b;white-space:nowrap}.ax-none{font-size:12.5px;color:var(--muted)}
+.hx-amt .dk{display:none}
+@media (max-width:860px){.ax-m{flex-direction:column;gap:2px}.ax-none{display:none}.hx-who small.mb{overflow:visible}}
+.ax-rv{grid-column:1/-1;margin:-2px 0 0;font-size:13.5px;color:var(--ink2);background:#fafafa;border-radius:10px;padding:8px 12px}
+@media (min-width:861px){
+  .hx-list{padding:0 22px}
+  .hx-h,.hx{display:grid;grid-template-columns:minmax(0,1fr) 150px 190px 120px 130px;grid-template-areas:none;column-gap:20px;align-items:center}
+  .hx-h{padding:16px 0 12px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+  .hx-h .r{text-align:right}
+  .hx>*{grid-area:auto!important}
+  .hx{padding:18px 0}
+  .hx-who small.dk{display:block}.hx-who small.mb{display:none}.hx-amt .dk{display:inline}.hx-amt .mb{display:none}
+  .hx-when{display:block}.hx-when b{display:block;font-size:14.5px;font-weight:500}.hx-when small{font-size:13px;color:var(--muted)}
+  .hx-st{flex-direction:column;align-items:flex-start;gap:3px}
+  .ax .ax-rv{grid-column:1/-1!important;margin-left:52px}
+}
 </style>
 </head>
 <body>
@@ -1985,12 +2028,14 @@ function Bookings(){
     const F={all:()=>1,done:h=>h.st==='done',cxl:h=>h.st.startsWith('cxl'),ns:h=>h.st.startsWith('ns')};
     const L=hist.filter(F[S.hf]);
     body=hist.length?`<div class="hchips">${[['all','All'],['done','Completed'],['cxl','Cancelled'],['ns','No-show']].map(c=>`<button class="chip ${S.hf===c[0]?'on':''}" data-hf="${c[0]}">${c[1]}</button>`).join('')}</div>
-      ${L.length?`<div class="hlist"><div class="hh"><span>Mentor</span><span>Date and session</span><span>Status</span><span></span></div>${L.map(h=>{const a=get(h.aid),st=HST[h.st],fee=h.paid||a.price,
-        amt=payl(h.st==='done'?'paid':h.st==='ns_you'?'norefund':'refunded',fee,h.id);
-        return `<div class="hi">${who(a)}<div class="when"><b>${dFull(h.date)}</b><small>${tShort(h.slot)} · ${h.dur} min video call</small></div>
-          <div class="hst"><span class="st-pill" style="--c:${st[1]}">${st[0].replace('{f}',a.first)}</span>${amt}</div>
-          <div class="ha">${h.st==='ns_you'?'':`<a class="again" href="#/alumni/${a.id}">Book again</a>`}
-          ${h.st==='done'?(h.reviewed?'<div class="wr"><span class="done-rv">✓ Review submitted</span></div>':`<div class="wr"><button class="btn-line" data-rev="${h.id}">Write Review</button></div>`):''}</div></div>`}).join('')}</div>`
+      ${L.length?`<div class="hx-list"><div class="hx-h"><span>Mentor</span><span>Date</span><span>Status</span><span class="r">Amount</span><span></span></div>${L.map(h=>{const a=get(h.aid),st=HST[h.st],fee=h.paid||a.price,
+        mk=h.st==='done'?['Paid','pd']:h.st==='ns_you'?['Not refunded','nr']:['Refunded','rf'];
+        const act=h.st==='done'&&!h.reviewed?`<button class="btn-line hx-btn" data-rev="${h.id}">Write review</button>`:h.st==='ns_you'?'':`<a class="hx-link" href="#/alumni/${a.id}">Book again</a>`;
+        return `<div class="hx"><div class="hx-who"><img src="${a.img}" alt=""><div><b>${a.name}</b><small class="dk">${a.role} at ${a.co}</small><small class="mb">${dShort(h.date)} · ${tShort(h.slot)}</small></div></div>
+          <div class="hx-when"><b>${dShort(h.date)} ${new Date(h.date).getFullYear()}</b><small>${tShort(h.slot)} · ${h.dur} min</small></div>
+          <div class="hx-st"><span class="hx-pill" style="--c:${st[1]}">${st[0].replace('{f}',a.first)}</span>${h.reviewed?'<small class="hx-rv">✓ Reviewed</small>':''}</div>
+          <button class="hx-amt" data-rcpt="${h.id}" aria-label="View receipt"><b>${rupee(fee)}</b><small class="${mk[1]}">${mk[0]}<span class="dk"> · Receipt</span><span class="mb"> ›</span></small></button>
+          <div class="hx-act">${act}</div></div>`}).join('')}</div>`
       :'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
       :empty2('Nothing here yet','Your first call is waiting for you. Go find someone who’s been where you’re headed.');
   }
@@ -2084,9 +2129,18 @@ function AlumBookings(){
         <button class="demo-ap" data-sx-lok="${x.id}">Demo: accept as ${esc(x.who.split(' ')[0])}</button></div>`).join('')}`:''}`
       :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Nothing to reply to</h3><p>${u.alum&&u.alum.instant===false?'New booking requests and reschedule requests show up here.':'You use instant booking, so only reschedule requests show up here.'}</p></div>`}
   if(T0==='hist'){const F={all:()=>1,done:h=>h.st==='done',cxl:h=>/^cxl|declined/.test(h.st),ns:h=>h.st==='ns_learner'};const L=hist.filter(F[S.ahf||'all']);
+    const months={};L.forEach(x=>{const d=new Date(x.date),k=d.getFullYear()*12+d.getMonth();(months[k]=months[k]||{d,rows:[]}).rows.push(x)});
+    const earn=x=>x.st==='done'||x.st==='ns_learner';
     body=hist.length?`<div class="hchips">${[['all','All'],['done','Completed'],['cxl','Cancelled'],['ns','No-show']].map(c=>`<button class="chip ${(S.ahf||'all')===c[0]?'on':''}" data-ahf="${c[0]}">${c[1]}</button>`).join('')}</div>
-      ${L.map(x=>`<div class="bc sx sh">${wh(x)}<div class="bc-time"><b>${dFull(x.date)}</b><small>${tShort(x.slot)} · ${x.dur} min video call</small></div>
-        <div class="bst"><span class="st-pill" style="--c:${HS[x.st][1]}">${HS[x.st][0]}</span>${money(x)}${x.rating?`<p class="rv"><span>${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</span>${x.review?` “${esc(x.review)}”`:''}</p>`:''}</div></div>`).join('')||'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
+      ${L.length?Object.keys(months).sort((x,y)=>y-x).map(k=>{const M=months[k],tot=M.rows.filter(earn).reduce((t,x)=>t+x.amt,0),n=M.rows.filter(x=>x.st==='done').length;
+        return `<div class="ax-m"><h3>${MON[M.d.getMonth()]} ${M.d.getFullYear()}</h3><span><b>${rupee(tot)}</b> earned · ${n} call${n===1?'':'s'} completed</span></div>
+        <div class="hx-list ax"><div class="hx-h"><span>Learner</span><span>Date</span><span>Status</span><span class="r">Earned</span><span class="r">Rating</span></div>${M.rows.map(x=>`<div class="hx">
+          <div class="hx-who"><span class="lav" style="--h:${hue(x.who)}">${ini(x.who)}</span><div><b>${esc(x.who)}</b><small class="dk">${esc(x.ctx)}</small><small class="mb">${dShort(x.date)} · ${tShort(x.slot)}</small></div></div>
+          <div class="hx-when"><b>${dShort(x.date)}</b><small>${tShort(x.slot)} · ${x.dur} min</small></div>
+          <div class="hx-st"><span class="hx-pill" style="--c:${HS[x.st][1]}">${HS[x.st][0].replace(' · learner didn’t join','')}</span></div>
+          <div class="hx-amt nb"><b class="${earn(x)?'':'z'}">${earn(x)?rupee(x.amt):'—'}</b><small class="${earn(x)?(x.paidOut?'pd':'hd'):'nr'}">${earn(x)?(x.paidOut?'Paid out':`Payout ${fd(nm)}`):'Learner refunded'}</small></div>
+          <div class="hx-act">${x.rating?`<span class="ax-stars" title="${x.rating} out of 5">★ ${x.rating}.0</span>`:'<span class="ax-none">No rating</span>'}</div>
+          ${x.review?`<p class="ax-rv">“${esc(x.review)}”</p>`:''}</div>`).join('')}</div>`}).join(''):'<p style="color:var(--muted);text-align:center;padding:30px 0">Nothing in this filter.</p>'}`
       :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No past calls yet</h3><p>Completed calls, earnings and reviews from learners show up here.</p></div>`}
   const mo=alumMoney(u), nReq=reqs.length+rs.length;
   $('#app').innerHTML=`<div class="wrap"><div class="bk-page">
