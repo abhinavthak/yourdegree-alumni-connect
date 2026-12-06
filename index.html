@@ -3195,15 +3195,20 @@ function MyProfile(sub){
       return `<section class="pf-card pf-ntf"><div class="pf-nh"><span></span><b>WhatsApp</b><b>SMS</b><b>Email</b></div>
         ${CATS.map(([k,t,d,lock])=>`<div class="pf-nr"><div><b>${t}</b><small>${d}${lock?' · always on':''}</small></div>${['wa','sms','em'].map(ch=>`<label class="pf-cb" data-l="${ch==='wa'?'WhatsApp':ch==='sms'?'SMS':'Email'}"><input type="checkbox" data-n="${k}|${ch}" ${(n[k]||{})[ch]?'checked':''} ${lock?'disabled':''}><span></span></label>`).join('')}</div>`).join('')}</section>
         <p class="pf-note">Booking updates can’t be turned off, so you never miss a call.</p>`},
-    help:()=>`<section class="pf-card pf-faq">${[
-        ['How do calls work?','Calls are 1:1 video calls. You get the joining link by WhatsApp and email once the booking is confirmed.'],
-        ['Where are my receipts and refunds?','On each booking in My bookings. Tap Receipt to see what you paid and any refund.'],
-        ['Can I reschedule or cancel?','Yes, from My bookings. A reschedule is a request that the alum approves. Cancel more than 24 hours before the call for a full refund.'],
-        ['What if the alum doesn’t join?','You get a full refund automatically, back to your original payment method in 5–7 working days.']
+    help:()=>{const YD='https://www.yourdegree.com/';return `<h3 class="pf-gh">About YourDegree</h3><section class="pf-card pf-faq">${[
+        ['What is YourDegree?','YourDegree helps you explore online degree programmes, compare universities and get honest guidance before you apply. It’s a counselling and discovery platform, not a university.'],
+        ['Are the programmes on YourDegree UGC-recognised?','YourDegree lists UGC-entitled online programmes. Each programme page shows the university’s accreditations so you can check them before you apply.'],
+        ['Does YourDegree charge for counselling?','No. Counselling is free. You pay fees only to the university you choose, never to YourDegree for admission.'],
+        ['How do I apply to a programme?','You apply directly to the university. The university decides admission and handles everything after you apply.'],
+        ['How can I compare programmes?','Use Compare programs on yourdegree.com to see fees, duration, accreditation and specialisations side by side.'],
+        ['Who is Disha?','Disha is YourDegree’s AI counsellor. Tell her what you enjoy and what you’re balancing, and she suggests programmes that fit, with no pressure to decide.']
       ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
       <h3 class="pf-gh">Still need help?</h3>
-      <section class="pf-card pf-list"><div class="pf-li"><div><b>Chat with support</b><small>Mon–Sat, 10 AM – 7 PM</small></div><a class="ulink" href="https://www.yourdegree.com/" target="_blank" rel="noopener">Open chat ↗</a></div>
-        <div class="pf-li"><div><b>Talk to Disha</b><small>YourDegree’s AI voice counsellor</small></div><a class="ulink" href="https://www.yourdegree.com/" target="_blank" rel="noopener">Talk now ↗</a></div></section>`
+      <section class="pf-card pf-list">
+        <div class="pf-li"><div><b>Book a free counselling session</b><small>Talk to a YourDegree counsellor about your options</small></div><a class="ulink" href="${YD}" target="_blank" rel="noopener">Book ↗</a></div>
+        <div class="pf-li"><div><b>Talk to Disha</b><small>YourDegree’s AI voice counsellor</small></div><a class="ulink" href="${YD}" target="_blank" rel="noopener">Talk now ↗</a></div>
+        <div class="pf-li"><div><b>Visit yourdegree.com</b><small>Programmes, universities, articles and contact details</small></div><a class="ulink" href="${YD}" target="_blank" rel="noopener">Open ↗</a></div></section>
+      <p class="pf-note">Question about a specific call? Open it in <a href="#/bookings">My Booking</a> for receipts, refunds and rescheduling.</p>`}
   };
   const page=PAGES.find(x=>x[0]===sub);
   $('#app').innerHTML=`<div class="wrap"><div class="pf ${sub?'sub':''}">
