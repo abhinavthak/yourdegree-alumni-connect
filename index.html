@@ -1710,6 +1710,30 @@ button.hx-amt:hover small{text-decoration:underline}
   .abk-i{padding:12px;gap:10px}.abk-d{width:78px}.abk-d b{font-size:13.5px;white-space:nowrap}.abk-i .lav{width:38px;height:38px;font-size:13px}.abk-r{display:none}
   .abk-cta>*{flex:1;justify-content:center}
 }
+
+/* my bookings v2 */
+.abk-sum{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden}
+.abk-sum button{text-align:left;padding:16px 20px;background:#fff}.abk-sum button+button{border-left:1px solid #e5e7eb}.abk-sum button:hover{background:#fafafa}
+.abk-sum b{display:block;font-family:var(--yd-disp);font-size:26px;font-weight:600;line-height:1.1}.abk-sum small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.abk-sum .hot b{color:#c22424}
+.as2 .abk-alert{margin-top:16px}
+.abk-h{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px}
+.abk-h h3{margin:0;font-family:var(--yd-disp);font-size:17px;font-weight:600;color:#1a202c}.abk-h .ulink{font-size:14px}
+.abk-tile{width:48px;flex:none;border-radius:12px;background:#f6f6f7;text-align:center;padding:6px 0;line-height:1.15}
+.abk-tile small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}.abk-tile b{display:block;font-size:18px;font-weight:700}
+.abk-i{gap:14px;padding:14px 18px}
+.abk-m small{display:block;margin-top:2px}
+.abk-r{text-align:right;color:inherit}.abk-r b{display:block;font-size:15px;font-weight:600;color:#1a7f4b}.abk-r small{font-size:12px;color:var(--muted);font-weight:400}
+.abk-c{font-size:20px;color:#a0a3a8}
+.abk-past{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:16px 0 24px;padding:14px 18px;border:1px solid #e5e7eb;border-radius:16px;background:#fff}
+.abk-past:hover{background:#fafafa}.abk-past svg{width:22px;height:22px;color:#5b616b;flex:none}
+.abk-past span{flex:1}.abk-past b{display:block;font-size:14.5px;font-weight:600}.abk-past small{font-size:13px;color:var(--muted)}.abk-past em{font-style:normal;font-size:20px;color:#a0a3a8}
+@media (max-width:860px){
+  .abk-sum{margin-top:16px}.abk-sum button{padding:12px}.abk-sum b{font-size:21px}.abk-sum small{font-size:12px;line-height:15px}
+  .abk-h{margin:22px 0 10px}
+  .abk-i{padding:12px;gap:12px}.abk-c{display:none}.abk-r{display:block}.abk-r small{display:none}
+  .abk-past{padding:12px 14px}.abk-du{display:none}
+}
 </style>
 </head>
 <body>
@@ -2942,11 +2966,14 @@ function AlumSettings(){
       const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase(), hue=n=>[...n].reduce((t,ch)=>t+ch.charCodeAt(0),0)%360;
       const day=d=>{const x=new Date(d),t=new Date(today);t.setHours(0,0,0,0);const df=Math.round((x-t)/864e5);return df===0?'Today':df===1?'Tomorrow':`${DOW[x.getDay()].slice(0,3)}, ${x.getDate()} ${MON[x.getMonth()].slice(0,3)}`};
       const go=t=>`data-gob="${t}"`;
+      const dt=d=>{const x=new Date(d);return `<span class="abk-tile"><small>${DOW[x.getDay()].slice(0,3)}</small><b>${x.getDate()}</b><small>${MON[x.getMonth()].slice(0,3)}</small></span>`};
       return `
-      <div class="abk-st"><button ${go('up')}><b>${up.length}</b><small>Upcoming</small></button><button ${go('req')} class="${pend.length?'hot':''}"><b>${pend.length}</b><small>Needs your reply</small></button><button ${go('hist')}><b>${done}</b><small>Completed</small></button></div>
+      <div class="abk-sum"><button ${go('up')}><b>${up.length}</b><small>Upcoming</small></button><button ${go('req')} class="${pend.length?'hot':''}"><b>${pend.length}</b><small>Needs your reply</small></button><button ${go('hist')}><b>${done}</b><small>Completed</small></button></div>
       ${pend.length?`<button class="abk-alert" ${go('req')}><span class="dot"></span><span><b>${pend.length} request${pend.length>1?'s':''} waiting for your reply</b><small>${pend.map(x=>esc(x.who.split(' ')[0])).join(', ')} · reply soon so they can plan</small></span><em>Reply ›</em></button>`:''}
-      ${row('Next calls','',up.length?`<div class="abk-list">${up.slice(0,3).map(x=>`<button class="abk-i" ${go('up')}><span class="abk-d"><b>${day(x.date)}</b><small>${tShort(x.slot)}</small></span><span class="lav" style="--h:${hue(x.who)}">${ini(x.who)}</span><span class="abk-m"><b>${esc(x.who)}</b><small>${x.dur} min · ${range(x.slot,x.dur)}</small></span><span class="abk-r">${rupee(x.amt)}</span></button>`).join('')}</div>${up.length>3?`<p class="abk-more">+ ${up.length-3} more</p>`:''}`:'<p class="as-txt muted">No upcoming calls yet. Learners can book you once you’re live.</p>')}
-      <div class="abk-cta"><button class="yd-cta" ${go('up')}>Open My bookings ${HI.arr}</button><button class="yd-ol" ${go('hist')}>Past calls & receipts</button></div>`},
+      <div class="abk-h"><h3>Next calls</h3>${up.length?`<button class="ulink" ${go('up')}>View all ${up.length} ›</button>`:''}</div>
+      ${up.length?`<div class="abk-list">${up.slice(0,3).map(x=>`<button class="abk-i" ${go('up')}>${dt(x.date)}<span class="abk-m"><b>${esc(x.who)}</b><small>${(d=>d==='Today'||d==='Tomorrow'?d+' · ':'')(day(x.date))}${range(x.slot,x.dur)}<span class="abk-du"> · ${x.dur} min</span></small></span><span class="abk-r"><b>${rupee(x.amt)}</b><small>Earning</small></span><span class="abk-c" aria-hidden="true">›</span></button>`).join('')}</div>`
+        :'<p class="as-txt muted">No upcoming calls yet. Learners can book you once you’re live.</p>'}
+      <button class="abk-past" ${go('hist')}>${LU('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>')}<span><b>Past calls & receipts</b><small>${done} completed · download earnings receipts</small></span><em>›</em></button>`},
     earn:()=>{const P=payouts(u),mo=alumMoney(u),dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`,paid=P.filter(g=>g.paid),nx=P.filter(g=>!g.paid).sort((a,b)=>a.date-b.date)[0];
       const total=paid.reduce((t,g)=>t+g.amt,0), M={};paid.forEach(g=>{const k=g.date.getFullYear()+'-'+g.date.getMonth();(M[k]=M[k]||{d:g.date,list:[]}).list.push(g)});
       const hold=!c.upi||!upiOk();
