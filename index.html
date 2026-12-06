@@ -1653,6 +1653,21 @@ button.hx-amt:hover small{text-decoration:underline}
 }
 .ydm-ava.al{background:#fcf0f1;color:#de2232}.ydm-ava.al svg{width:20px;height:20px}
 .ydm-alum{border-top:1px solid #f0f0f0}
+
+.bmode2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 22px;max-width:640px}
+.bm2{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:1px solid #e5e7eb;border-radius:18px;background:#fff;position:relative;transition:border-color .15s,background .15s}
+.bm2:hover{border-color:#c9cbd0}
+.bm2-i{width:42px;height:42px;border-radius:12px;background:#f4f4f5;color:#4a5568;display:grid;place-items:center;flex:none}.bm2-i svg{width:22px;height:22px}
+.bm2-t{min-width:0}.bm2-t b{display:block;font-size:15.5px;font-weight:600;color:#1a202c}.bm2-t small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.bm2.on{border:1.5px solid #de2232;background:#fff8f8;box-shadow:0 4px 14px rgba(222,34,50,.08)}
+.bm2.on .bm2-i{background:#de2232;color:#fff}
+.bm2 em{position:absolute;top:10px;right:12px;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#de2232;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+@media (max-width:860px){
+  .bmode2{gap:8px;margin:0 0 16px}.bm2 .bl{display:none}
+  .bm2{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:16px}
+  .bm2-i{width:34px;height:34px;border-radius:10px}.bm2-i svg{width:18px;height:18px}
+  .bm2-t b{font-size:14px}.bm2-t small{font-size:12px;line-height:16px}
+}
 </style>
 </head>
 <body>
@@ -1826,6 +1841,9 @@ const firstCall = () => S.bookings.length===0;
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rupee = n=>'₹'+n.toLocaleString('en-IN');
+const GST=0.18, r2=n=>Math.round(n*100)/100, rp2=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+/* prices are GST-inclusive; split them so tax shows on its own line and the lines add up exactly */
+function taxSplit(full,total){const fee=r2(full/(1+GST)),net=r2(total/(1+GST));return {fee,off:r2(fee-net),gst:r2(total-net)}}
 const disc = p=>Math.round(p*0.75);
 const priceFor = (a,dur)=>Math.round(a.price*dur/15);
 const today = (()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
@@ -2237,8 +2255,8 @@ function openPay(a){
       <div class="kv">Time<b>${range(P.slot,P.dur)}</b></div>
       <div class="kv">Session<b>${P.dur} min video call</b></div>
     </div>
-    <div class="grp"><div class="kv">Session fee<b>${rupee(base)}</b></div>${fc?`<div class="kv">First-call discount (25%)<b>–${rupee(off)}</b></div>`:''}</div>
-    <div class="tot"><div><b>Total</b><small>Including taxes</small></div><span class="big">${rupee(total)}</span></div>
+    <div class="grp">${(t=>`<div class="kv">Session fee<b>${rp2(t.fee)}</b></div>${fc?`<div class="kv">First-call discount (25%)<b>–${rp2(t.off)}</b></div>`:''}<div class="kv">GST (18%)<b>${rp2(t.gst)}</b></div>`)(taxSplit(base,total))}</div>
+    <div class="tot"><div><b>Total</b><small>Session fee + GST</small></div><span class="big">${rupee(total)}</span></div>
     <button class="btn-dark" id="payBtn">Pay ${rupee(total)}</button>
     <div class="ok">${I.tick} Full refund if ${a.first} cancels or doesn't join</div>
   </div></div>`;
@@ -2334,7 +2352,8 @@ function openReceipt(id){
   const st={paid:['Paid','#1a7f4b'],held:['Paid · awaiting alum','#b26b00'],refunded:['Refunded','#2f5bea'],norefund:['Paid · not refundable','#6b6e74']}[r.kind];
   const noteT=r.kind==='refunded'?'Refunds reach your account within 5–7 working days of the cancellation.':r.kind==='held'?`If ${a.first} doesn’t accept, you get ${rupee(r.paid)} back in full within 5–7 working days.`:r.kind==='norefund'?'This call wasn’t refunded because you didn’t join.':`You’re refunded in full if ${a.first} cancels or doesn’t join.`;
   const rowsP=[['Booking ID',rid],['Alum',a.name],['Call',`${dFull(r.date)} · ${tShort(r.slot)} IST · ${r.dur} min`],['Paid on',`${paidOn.getDate()} ${MON[paidOn.getMonth()].slice(0,3)} ${paidOn.getFullYear()} · UPI`],['Status',st[0]]];
-  const sumP=[[`${r.dur} min call`,rupee(full)],...(disc?[['First-call discount','− '+rupee(disc)]]:[]),['Total paid',rupee(r.paid),1],...(r.kind==='refunded'?[['Refunded to original payment method',rupee(r.paid)]]:[])];
+  const tx=taxSplit(full,r.paid);
+  const sumP=[[`${r.dur} min call`,rp2(tx.fee)],...(disc?[['First-call discount','− '+rp2(tx.off)]]:[]),['GST (18%)',rp2(tx.gst)],['Total paid',rupee(r.paid),1],...(r.kind==='refunded'?[['Refunded to original payment method',rupee(r.paid)]]:[])];
   rcModal(`
     <div class="rc-h"><div><small>Receipt</small><h2>${rupee(r.paid)}</h2><span class="rc-st" style="--c:${st[1]}">${st[0]}</span></div><button class="bx" id="rcx" aria-label="Close">${I.x}</button></div>
     <dl class="rc-dl">
@@ -2343,7 +2362,7 @@ function openReceipt(id){
       <dt>Call</dt><dd>${dFull(r.date)} · ${tShort(r.slot)} IST · ${r.dur} min</dd>
       <dt>Paid on</dt><dd>${paidOn.getDate()} ${MON[paidOn.getMonth()].slice(0,3)} ${paidOn.getFullYear()} · UPI</dd>
     </dl>
-    <div class="rc-sum"><div><span>${r.dur} min call</span><span>${rupee(full)}</span></div>${disc?`<div><span>First-call discount</span><span>− ${rupee(disc)}</span></div>`:''}<div class="t"><span>Total paid</span><span>${rupee(r.paid)}</span></div>
+    <div class="rc-sum"><div><span>${r.dur} min call</span><span>${rp2(tx.fee)}</span></div>${disc?`<div><span>First-call discount</span><span>− ${rp2(tx.off)}</span></div>`:''}<div><span>GST (18%)</span><span>${rp2(tx.gst)}</span></div><div class="t"><span>Total paid</span><span>${rupee(r.paid)}</span></div>
       ${r.kind==='refunded'?`<div class="rf"><span>Refunded to your original payment method</span><span>${rupee(r.paid)}</span></div>`:''}</div>
     <p class="rc-n">${r.kind==='refunded'?'Refunds reach your account within 5–7 working days of the cancellation.':r.kind==='held'?`If ${a.first} doesn’t accept, you get ${rupee(r.paid)} back in full within 5–7 working days.`:r.kind==='norefund'?'This call wasn’t refunded because you didn’t join.':`You’re refunded in full if ${a.first} cancels or doesn’t join.`} <a href="#/profile/help">Need help?</a></p>
 `,()=>downloadPdf(`receipt-${rid}.pdf`,'Payment receipt',`${AUTH.user?AUTH.user.name:''} | Call with ${a.name}`,rupee(r.paid),rowsP,sumP,noteT));
@@ -2436,7 +2455,12 @@ function Bookings(){
 }
 
 /* ============ ALUM-SIDE BOOKINGS (calls learners booked with me) ============ */
-function bmodeSw(cur){return `<div class="bmode" role="tablist" aria-label="Whose calls"><button role="tab" class="${cur==='alum'?'on':''}" data-bmode="alum">Calls with learners</button><button role="tab" class="${cur==='learner'?'on':''}" data-bmode="learner">Calls I booked</button></div>`}
+function bmodeSw(cur){const u=AUTH.user;if(u&&!u.sess)alumMoney(u);
+  const ua=((u&&u.sess)||[]).filter(x=>x.st==='up').length, pa=((u&&u.sess)||[]).filter(x=>x.st==='req'||x.st==='rs').length, ul=S.bookings.length;
+  const ic={alum:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg>',
+    learner:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'};
+  const card=(k,t,sub,badge)=>`<button role="tab" aria-selected="${cur===k}" class="bm2 ${cur===k?'on':''}" data-bmode="${k}"><span class="bm2-i">${ic[k]}</span><span class="bm2-t"><b>${t}</b><small>${sub}</small></span>${badge?`<em>${badge}</em>`:''}</button>`;
+  return `<div class="bmode2" role="tablist" aria-label="Whose calls">${card('alum','Calls with learners',`<span class="bl">You’re the alum · </span>${ua} upcoming`,pa)}${card('learner','Calls I booked',`<span class="bl">You’re the learner · </span>${ul} upcoming`,0)}</div>`}
 const LEARNERS=[['Ishita Sharma','Working professional · Pune','Thinking about the online MBA while working full-time. How heavy is the weekly load?'],
   ['Rohit Mehra','Final-year B.Com · Delhi','Did the degree actually help with placements? Which companies came to campus?'],
   ['Neha Kapoor','Career switcher · Bengaluru','Moving from sales into product. Was the MBA worth it for that switch?'],
