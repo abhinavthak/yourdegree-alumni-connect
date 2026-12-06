@@ -662,6 +662,7 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
   .br{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;grid-template-areas:"lead lead lead" "who resch acts" "foot foot foot";padding:20px 16px 18px;border-radius:18px}
   .br .lead{grid-area:lead;margin:0 0 14px}.br>.bc-top{grid-area:who}.br .resch{grid-area:resch}.br .bc-acts{grid-area:acts}.br .foot{grid-area:foot;margin:14px 0 0;font-size:13px}
   .bq{grid-template-columns:minmax(220px,1fr) auto 230px 190px;grid-template-areas:"who resch st acts" "who resch st demo"}
+  .bw.bw2{grid-template-columns:minmax(0,1fr) 220px 230px 230px}.bw2 .bc-acts{justify-content:flex-end}.bw2 .bc-acts>*{flex:none;padding:0 20px}
   .bq.bq2{grid-template-columns:minmax(200px,1fr) auto 210px 300px}.bq2 .bc-acts{justify-content:flex-end}.bq2 .bc-acts>*{flex:none;padding:0 18px}
   .bq>.bc-top{grid-area:who}.bq .resch{grid-area:resch;gap:20px}.bq .resch>div{white-space:nowrap}.bq .bst{grid-area:st}.bq .bc-acts{grid-area:acts}.bq .demo-ap{grid-area:demo;margin:6px 0 0;justify-self:end}
   .hchips{gap:10px;margin-bottom:40px}
@@ -2632,19 +2633,21 @@ function AlumBookings(){
   if(T0==='req'){
     const due=x=>{const h=Math.max(1,Math.round(((u.alum&&u.alum.reply)||6)-(Date.now()-x.asked)/3600e3));return `Reply within ${h} hour${h>1?'s':''}`};
     body=(reqs.length||rs.length||prop.length)?`
-      ${(reqs.length||rs.length)?'<h2 class="bsec-h">Needs your reply</h2>':''}${reqs.map(x=>`<div class="bc sx hl"><p class="lead">${esc(x.who.split(' ')[0])} wants to book a call</p>${wh(x,dtile(x.date))}${q(x)}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call · <span class="due">${due(x)}</span></small><div class="payl"><span class="hd">Earning ${rupee(x.amt)} if you accept</span></div></div>
-        <div class="bc-acts"><button class="btn-line" data-sx-decline="${x.id}">Decline</button><button class="btn-dark" data-sx-accept="${x.id}">Accept</button></div>
-        <p class="foot">Declining refunds ${esc(x.who.split(' ')[0])} ${rupee(x.amt)} in full.</p></div>`).join('')}
+      ${(reqs.length||rs.length)?'<h2 class="bsec-h">Needs your reply</h2>':''}${reqs.map(x=>`<div class="bc bw bw2">${wh(x,dtile(x.date))}<div class="bc-time"><b>${range(x.slot,x.dur)}</b><small>${x.dur} min video call</small></div>
+        <div class="bst"><span class="st-pill" style="--c:#e8a317">Needs your reply</span><p class="note">Asked${x.asked?' on '+(d=>d.getDate()+' '+MON[d.getMonth()].slice(0,3))(new Date(x.asked)):''} · ${due(x)}</p><div class="payl"><span class="pd">Earning ${rupee(x.amt)} if you accept</span></div></div>
+        <div class="bc-acts"><button class="btn-line" data-sx-decline="${x.id}">Decline</button><button class="btn-dark" data-sx-accept="${x.id}">Accept</button></div></div>`).join('')}
       ${rs.map(x=>`<div class="bc bq bq2">${wh(x,dtile(x.date))}
         <div class="resch"><div><small>Current time</small><s>${dShort(x.old.date)} · ${tShort(x.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
           <div><small>Requested time</small><b>${dShort(x.date)} · ${tShort(x.slot)} IST</b></div></div>
         <div class="bst"><span class="st-pill" style="--c:#e8a317">Needs your reply</span>
         <p class="note">Requested by ${esc(x.who.split(' ')[0])}${x.asked?' on '+(d=>d.getDate()+' '+MON[d.getMonth()].slice(0,3))(new Date(x.asked)):''} · ${due(x)}</p><div class="payl"><span class="pd">Earning ${rupee(x.amt)}</span><button class="rc" data-arc="${x.id}">Receipt</button></div></div>
         <div class="bc-acts"><button class="btn-line" data-sx-keep="${x.id}">Decline</button><button class="btn-dark" data-sx-approve="${x.id}">Accept new time</button></div></div>`).join('')}
-      ${prop.length?`<h2 class="bsec-h" style="margin-top:${(reqs.length||rs.length)?28:6}px">Waiting for the learner</h2>${prop.map(x=>`<div class="bc sx">${wh(x)}
-        <div class="resch"><div><small>Booked time</small><s>${dShort(x.old.date)} · ${tShort(x.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><div><small>Requested time</small><b>${dShort(x.date)} · ${tShort(x.slot)} IST</b></div></div>
-        <span class="st-pill" style="--c:#e8a317">Reschedule pending approval</span><p class="foot">If ${esc(x.who.split(' ')[0])} declines, the booking is cancelled and they get a full refund.</p>
-        <div class="bc-acts" style="margin-top:12px"><button class="btn-line" data-sx-withdraw="${x.id}">Withdraw request</button></div>
+      ${prop.length?`<h2 class="bsec-h" style="margin-top:${(reqs.length||rs.length)?28:6}px">Waiting for the learner</h2>${prop.map(x=>`<div class="bc bq">${wh(x,dtile(x.date))}
+        <div class="resch"><div><small>Current time</small><s>${dShort(x.old.date)} · ${tShort(x.old.slot)}</s></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+          <div><small>Requested time</small><b>${dShort(x.date)} · ${tShort(x.slot)} IST</b></div></div>
+        <div class="bst"><span class="st-pill" style="--c:#e8a317">Reschedule pending approval</span>
+        <p class="note">If ${esc(x.who.split(' ')[0])} declines, the booking is cancelled and they get a full refund</p><div class="payl"><span class="pd">Earning ${rupee(x.amt)}</span><button class="rc" data-arc="${x.id}">Receipt</button></div></div>
+        <div class="bc-acts"><button class="btn-line" data-sx-withdraw="${x.id}">Withdraw request</button></div>
         <button class="demo-ap" data-sx-lok="${x.id}">Demo: accept as ${esc(x.who.split(' ')[0])}</button></div>`).join('')}`:''}`
       :`<div class="empty2"><img src="img/empty-cal.png" alt=""><h3>No one’s waiting on you</h3><p>${u.alum&&u.alum.instant===false?'New booking requests and reschedule requests show up here.':'You use instant booking, so only reschedule requests show up here.'}</p></div>`}
   if(T0==='hist'){const F={all:()=>1,done:h=>h.st==='done',cxl:h=>/^cxl|declined/.test(h.st),ns:h=>h.st==='ns_learner'};const L=hist.filter(F[S.ahf||'all']);
