@@ -1651,6 +1651,8 @@ button.hx-amt:hover small{text-decoration:underline}
   .payw{grid-template-columns:1fr}
   .rcpt .rc-dl{grid-template-columns:112px 1fr;font-size:13.5px}
 }
+.ydm-ava.al{background:#fcf0f1;color:#de2232}.ydm-ava.al svg{width:20px;height:20px}
+.ydm-alum{border-top:1px solid #f0f0f0}
 </style>
 </head>
 <body>
@@ -3094,11 +3096,13 @@ $('#meBtn').onclick=()=>{
   const u=AUTH.user, YD='https://www.yourdegree.com/';
   const ava=u?`<span class="ydm-ava">${initials(u.name)}</span>`:`<span class="ydm-ava out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></span>`;
   const isAlum=u&&u.role==='alum', ver=isAlum&&u.onb&&u.onb.status==='verified';
-  const sub=!u?'Book calls with alumni and save your favourites.':isAlum?`Alum profile · <span class="${ver?'ok':'wip'}">${ver?'Live':!u.onb||!u.onb.status?'Finish setting up':'In verification'}</span>`:`My profile · +91 ${u.phone}`;
+  const sub=!u?'Book calls with alumni and save your favourites.':`My profile · +91 ${u.phone}`;
+  const aSt=isAlum?(ver?((u.alum&&u.alum.paused)?['Paused','wip']:['Live','ok']):!u.onb||!u.onb.status?['Finish setting up','wip']:['In verification','wip']):null;
   const dest='#/profile';
   const m=document.createElement('nav');m.className='menu ydm';m.setAttribute('aria-label','Menu');
   m.innerHTML=`
-    <button class="ydm-hero" ${u?`data-h="${dest}"`:'id="mSign"'}><span class="ydm-t"><b>${u?esc(u.name):'Log in or sign up'}</b><small>${sub}</small></span>${ava}</button>
+    <button class="ydm-hero" ${u?`data-h="${dest}"`:'id="mSign"'}><span class="ydm-t"><b>${u?esc(u.name):'Log in or sign up'}</b><small>${sub}</small></span>${ava}</button>${aSt?`
+    <button class="ydm-hero ydm-alum" data-h="${ver?'#/alum':'#/onboarding'}"><span class="ydm-t"><b>Alum profile</b><small>Calls, pricing &amp; payouts · <span class="${aSt[1]}">${aSt[0]}</span></small></span><span class="ydm-ava al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg></span></button>`:''}
     <hr>
     <a class="ydm-hero" href="${YD}" target="_blank" rel="noopener"><span class="ydm-t"><b>Talk to Disha</b><small>Your AI voice counsellor. Honest suggestions in a few minutes.</small></span><span class="ydm-orb" aria-hidden="true"><i></i></span></a>
     <hr>
@@ -3151,7 +3155,6 @@ function MyProfile(sub){
       return `
         <section class="pf-card"><div class="pf-ch"><h2>Personal details</h2><a class="ulink" href="#/profile/personal">Edit</a></div>
           <dl class="pf-dl"><dt>Full name</dt><dd>${esc(u.name)}</dd><dt>Mobile number</dt><dd>+91 ${u.phone} <span class="pf-ok">✓ Verified</span></dd><dt>Email</dt><dd>${esc(u.email)}</dd></dl></section>
-        ${alumCard}
         <h3 class="pf-gh">Your activity</h3>
         <div class="pf-group">${row('#/bookings','My bookings',up?`${up} upcoming · pending and past calls`:'Upcoming, pending and past calls',PF_ICON.cal)}${row('#/saved','Saved alumni',sv?`${sv} saved`:'None saved yet',PF_ICON.heart)}</div>
         <h3 class="pf-gh">Support</h3>
@@ -3188,7 +3191,7 @@ function MyProfile(sub){
   };
   const page=PAGES.find(x=>x[0]===sub);
   $('#app').innerHTML=`<div class="wrap"><div class="pf ${sub?'sub':''}">
-    ${sub?crumbs(page[1]):`<div class="pf-head"><span class="pf-ava">${initials(u.name)}</span><div><h1>${esc(u.name)}</h1><p>${isAlum?'Alum':'Learner'} account · Alumni Connect</p><div class="pf-chips"><span>✓ Mobile verified</span>${ver?'<span>✓ Verified alum</span>':''}</div></div></div>`}
+    ${sub?crumbs(page[1]):`<div class="pf-head"><span class="pf-ava">${initials(u.name)}</span><div><h1>${esc(u.name)}</h1><p>+91 ${u.phone}</p><div class="pf-chips"><span>✓ Mobile verified</span></div></div></div>`}
     <div class="pf-grid">${side()}<div class="pf-main">${sub?`<h1 class="pf-h1">${page[1]}</h1><p class="pf-sub">${page[2]}</p>`:''}${pages[sub||'overview']()}</div></div>
   </div></div>`;
   window.scrollTo(0,0);
