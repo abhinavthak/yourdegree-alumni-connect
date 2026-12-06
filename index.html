@@ -1606,6 +1606,51 @@ button.hx-amt:hover small{text-decoration:underline}
   .as2 .as-bar .btn-dark{height:42px}
   .rcpt{max-height:88vh;overflow:auto}
 }
+
+/* ---- payouts v2 ---- */
+.ah-stats{display:none}
+.payh{margin-top:24px;border:1px solid #e5e7eb;border-radius:20px;overflow:hidden;background:#fff}
+.payh-top{display:block;width:100%;text-align:left;padding:18px 20px;background:linear-gradient(120deg,#fff7f6,#fdeff0)}
+.payh-top>span:first-child{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px}
+.payh-top small{grid-column:1/-1;font-size:13px;color:#4a5568;font-weight:500}
+.payh-top b{font-family:var(--yd-disp);font-size:34px;font-weight:600;letter-spacing:.3px;color:#1a202c;line-height:1.1}
+.payh-top em{font-style:normal;margin-bottom:6px}
+.payh-sub{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.payh-sub i{font-style:normal;color:var(--ink);font-weight:600;float:right}
+.payh-warn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 20px;background:#fcf0f1;color:#c22424;font-size:13.5px;border-top:1px solid #f6d3d6}
+.payh-warn svg{width:18px;height:18px;flex:none}.payh-warn span{flex:1}.payh-warn b{font-weight:600}
+.payh-st{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e5e7eb}
+.payh-st>div{padding:14px 16px}.payh-st>div+div{border-left:1px solid #e5e7eb}
+.payh-st b{display:block;font-size:17px;font-weight:600}.payh-st small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:16px}
+.po-list{border:1px solid #e5e7eb;border-radius:16px;overflow:hidden}
+.po2{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;background:#fff}
+.po2+.po2{border-top:1px solid #eef0f2}.po2:hover{background:#fafafa}
+.po2-m{flex:1;min-width:0}.po2-m b{display:block;font-size:15px;font-weight:600}.po2-m small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.po2-r{text-align:right}.po2-r b{display:block;font-size:15.5px;font-weight:600}.po2-r small{font-size:12.5px;font-weight:500}.po2-r .ok{color:#1a7f4b}
+.po2-c{font-size:20px;color:#a0a3a8;margin-left:2px}
+.payw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.payw li{background:#fafafa;border:1px solid #eef0f2;border-radius:14px;padding:12px 14px}
+.payw b{display:block;font-size:14px;font-weight:600}.payw span{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:18px}
+.rcpt .rc-dl{grid-template-columns:130px 1fr}
+@media (max-width:860px){
+  /* header */
+  .as2 .ah-chips{display:none}
+  .as2 .ah{align-items:start}
+  .as2 .ah-main{align-self:center}
+  .ah-stats{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid #e5e7eb;border-radius:14px;margin-top:14px}
+  .ah-stats>div{padding:10px 8px;text-align:center}.ah-stats>div+div{border-left:1px solid #e5e7eb}
+  .ah-stats b{display:inline-flex;align-items:center;gap:4px;font-size:15.5px;font-weight:600;color:#1a202c}.ah-stats b svg{width:15px;height:15px}.ah-stats b.g{color:#1a7f4b}
+  .ah-stats small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+  .as2 .ah-side{margin-top:10px}
+  /* payouts */
+  .payh{margin-top:16px;border-radius:18px}
+  .payh-top{padding:16px}.payh-top b{font-size:30px}
+  .payh-warn{padding:12px 16px}
+  .payh-st>div{padding:12px 10px}.payh-st b{font-size:15px}.payh-st small{font-size:11.5px}
+  .po2{padding:13px 14px;gap:10px}.po2-c{display:none}
+  .payw{grid-template-columns:1fr}
+  .rcpt .rc-dl{grid-template-columns:112px 1fr;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -2824,17 +2869,19 @@ function AlumSettings(){
       ${row('Minimum notice','How soon before a call learners can book it.',`<select class="ain" id="asNotice">${[1,3,6,12,24].map(h=>`<option value="${h}" ${c.notice===h?'selected':''}>${h} hour${h>1?'s':''}</option>`).join('')}</select>`)}`,
     earn:()=>{const P=payouts(u),mo=alumMoney(u),dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`,paid=P.filter(g=>g.paid),nx=P.filter(g=>!g.paid).sort((a,b)=>a.date-b.date)[0];
       const total=paid.reduce((t,g)=>t+g.amt,0), M={};paid.forEach(g=>{const k=g.date.getFullYear()+'-'+g.date.getMonth();(M[k]=M[k]||{d:g.date,list:[]}).list.push(g)});
-      const prow=(g,up)=>`<button class="po" data-po="${g.id}"><span class="po-i ${g.paid?'ok':up&&!c.upi?'bad':'wip'}">${g.paid?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'}</span>
-        <span class="po-m"><b>${DOW[g.date.getDay()].slice(0,3)}, ${dm(g.date)}</b><small>${g.calls.length} call${g.calls.length>1?'s':''} · ${dm(g.from)} – ${dm(g.to)}</small><small class="po-ref">${g.paid?`${c.upi?'UPI '+esc(c.upi)+' · ':''}UTR ${g.utr}`:c.upi?`To UPI ${esc(c.upi)}`:'Add a UPI ID to receive this'}</small></span>
-        <span class="po-r"><b>${rupee(g.amt)}</b><span class="stb ${g.paid?'ok':up&&!c.upi?'bad':'wip'}">${g.paid?'Paid':c.upi?'Scheduled':'On hold'}</span></span><span class="po-c">›</span></button>`;
+      const hold=!c.upi||!upiOk();
+      const prow=g=>`<button class="po2" data-po="${g.id}"><span class="po2-m"><b>${DOW[g.date.getDay()].slice(0,3)}, ${dm(g.date)}</b><small>${g.calls.length} call${g.calls.length>1?'s':''} · ${dm(g.from)} – ${dm(g.to)}</small></span><span class="po2-r"><b>${rupee(g.amt)}</b><small class="ok">✓ Paid</small></span><span class="po2-c" aria-hidden="true">›</span></button>`;
       return `
-      <div class="as-earn"><div><b>${rupee(total)}</b><small>Paid out so far</small></div><div><b>${rupee(mo.month)}</b><small>Earned this month</small></div><div><b>${rupee(mo.pending)}</b><small>Waiting to be paid</small></div><div><b>${nx?`Mon, ${dm(nx.date)}`:'—'}</b><small>Next payout</small></div></div>
+      <div class="payh ${nx&&hold?'hold':''}">
+        ${nx?`<button class="payh-top" data-po="${nx.id}"><span><small>Next payout · ${DOW[nx.date.getDay()].slice(0,3)}, ${dm(nx.date)}</small><b>${rupee(nx.amt)}</b><em class="stb ${hold?'bad':'wip'}">${hold?'On hold':'Scheduled'}</em></span><span class="payh-sub">${nx.calls.length} call${nx.calls.length>1?'s':''} from ${dm(nx.from)} – ${dm(nx.to)}${hold?'':' · to '+esc(c.upi)} <i>View ›</i></span></button>`
+          :`<div class="payh-top"><span><small>Next payout</small><b>₹0</b></span><span class="payh-sub">Complete a call to earn your first payout.</span></div>`}
+        ${nx&&hold?`<button class="payh-warn" id="goUpi">${HI.ok.replace('m9 12 2 2 4-4','M12 8v5M12 16h.01')}<span>Add a UPI ID so we can pay you on Monday</span><b>Add ›</b></button>`:''}
+        <div class="payh-st"><div><b>${rupee(total)}</b><small><span class="lg">Paid out so far</span><span class="sh">Paid out</span></small></div><div><b>${rupee(mo.month)}</b><small><span class="lg">Earned this month</span><span class="sh">This month</span></small></div><div><b>${rupee(mo.pending)}</b><small><span class="lg">Waiting to be paid</span><span class="sh">Pending</span></small></div></div>
+      </div>
+      ${row('Payout history','Tap a payout for its calls, bank reference and statement.',paid.length?Object.values(M).map(m=>`<div class="po-g"><div class="po-gh"><b>${MON[m.d.getMonth()]} ${m.d.getFullYear()}</b><span>${rupee(m.list.reduce((t,g)=>t+g.amt,0))} · ${m.list.reduce((t,g)=>t+g.calls.length,0)} calls</span></div><div class="po-list">${m.list.map(prow).join('')}</div></div>`).join('')
+        :`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}
       ${row('Payout method','We send your earnings to this UPI ID.',`<input class="ain" id="asUpi" placeholder="yourname@bank" value="${esc(c.upi||'')}" autocomplete="off" aria-label="UPI ID">${upiOk()?(c.upi?'<p class="as-ok">✓ Payouts go to this UPI ID</p>':'<p class="as-warn">Add a UPI ID so we can pay you for completed calls</p>'):'<p class="aerr">Enter a valid UPI ID, like yourname@bank</p>'}`)}
-      ${row('Payout schedule','',`<p class="as-txt">Every Monday, for calls from the week before (Mon–Sun). You keep your full price, with no platform fee. You’re paid for learner no-shows too, but not for cancelled calls.</p>`)}
-      ${row('Payout history','Tap a payout to see its calls and download a statement.',P.length?`
-        ${nx?`<div class="po-g"><div class="po-gh"><b>Upcoming</b></div>${prow(nx,1)}</div>`:''}
-        ${Object.values(M).map(m=>`<div class="po-g"><div class="po-gh"><b>${MON[m.d.getMonth()]} ${m.d.getFullYear()}</b><span>${rupee(m.list.reduce((t,g)=>t+g.amt,0))} paid · ${m.list.reduce((t,g)=>t+g.calls.length,0)} calls</span></div>${m.list.map(g=>prow(g)).join('')}</div>`).join('')}`
-        :`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}`},
+      ${row('How payouts work','',`<ul class="payw"><li><b>Every Monday</b><span>for calls from the week before (Mon–Sun)</span></li><li><b>Full price, no fee</b><span>YourDegree covers first-call discounts</span></li><li><b>No-shows are paid</b><span>if the learner doesn’t join, you still earn</span></li><li><b>Cancelled calls aren’t paid</b><span>the learner gets a full refund</span></li></ul>`)}`},
     work:()=>{const r=ob.role,e=ob.edu,yrs=sel=>Array.from({length:30},(_,i)=>2026-i).map(y=>`<option ${sel==y?'selected':''}>${y}</option>`).join('');
       const np=needProof().length;
       return `
@@ -2882,6 +2929,7 @@ function AlumSettings(){
         <div class="ah-photo"><img src="${a.img}" alt=""><label class="ah-cam" title="Change photo" aria-label="Change photo"><input type="file" accept="image/*" id="asPhotoH" hidden>${HI.cam}</label></div>
         <div class="ah-main"><small class="ah-k">Your alum profile</small><h1>${esc(u.name)}</h1><p>${esc(a.role)} at ${esc(a.co)} · ${esc(a.course)}’${String(a.yr).padStart(2,'0')}, ${esc(a.uni)}</p>
           <div class="ah-chips"><span class="g">${HI.ok}<b>Verified</b> alum</span>${(()=>{const o=u.onb,n=[o.role,o.edu,...o.past,...o.edu2].filter(x=>x.v==='review').length;return n?`<span class="w"><b>${n}</b> under verification</span>`:''})()}<span>${HI.star}<b>${mo.rating||'New'}</b>${mo.rating?' rating':''}</span><span>${HI.vid}<b>${mo.done}</b> call${mo.done===1?'':'s'} done</span></div></div>
+        <div class="ah-stats"><div><b class="g">${HI.ok}Verified</b><small>${ob.recheck?'':'Alum'}${(()=>{const o=u.onb,n=[o.role,o.edu,...o.past,...o.edu2].filter(x=>x.v==='review').length;return n?` · ${n} in review`:''})()}</small></div><div><b>${HI.star}${mo.rating||'New'}</b><small>Rating</small></div><div><b>${mo.done}</b><small>Calls done</small></div></div>
         <div class="ah-side"><div class="ah-live ${c.paused?'off':''}"><span><b>${c.paused?'Paused':'Live'}</b><small>${c.paused?'Hidden from Browse':'Accepting bookings'}</small></span><button class="sw ${c.paused?'':'on'}" id="asPause" role="switch" aria-checked="${!c.paused}" aria-label="Accepting bookings"><span></span></button></div>
           <div class="ah-links"><button class="yd-ol" id="asPrev" aria-label="Preview card">${HI.eye}<em>Preview card</em></button><a class="yd-cta" href="#/alumni/${a.id}"><em class="lg">View public profile</em><em class="sh">Public profile</em>${HI.arr}</a></div></div>
       </section>
@@ -2955,6 +3003,7 @@ function AlumSettings(){
     all('[data-papprove]',b=>b.onclick=()=>{const k=b.dataset.papprove;ent(k).v='verified';const bs=baseOf(k);if(bs)bs.v='verified';saveUser();syncAlumni();draw();toast('Marked verified (demo)')});
     all('[data-prm]',b=>b.onclick=()=>ch(()=>{const [k,i]=b.dataset.prm.split('|');ob[k].splice(+i,1)}));
     all('[data-padd]',b=>b.onclick=()=>{const k=b.dataset.padd,_k=Math.random().toString(36).slice(2,9);ch(()=>{ob[k].push(k==='past'?{title:'',co:'',from:'',to:'',_k,v:'none'}:{course:'',uni:'',yr:'',_k,v:'none'})});const L=document.querySelectorAll('.wi');const f=L[L.length-1]&&L[L.length-1].querySelector('.ain');if(f)f.focus()});
+    const gu=q('#goUpi');if(gu)gu.onclick=()=>{const x=q('#asUpi');x.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>x.focus(),350)};
     all('[data-po]',b=>b.onclick=()=>{const g=payouts(u).find(x=>x.id===b.dataset.po);if(g)openPayout({...u,alum:{...u.alum,upi:c.upi}},g)});
     q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));ob=JSON.parse(JSON.stringify(u.onb));ob.past=ob.past||[];ob.edu2=ob.edu2||[];c.price=clampP(c.price);pmsg='';dirty=false;draw()};
     q('#asSave').onclick=()=>{if(!valid())return;let nrev=0;pkeys().forEach(k=>{const e=ent(k);if(changed(k)||(e._want&&e.proof)){e.v='review';e.sub=Date.now();nrev++}else if(!e.proof||e.v!=='review')delete e.proof;delete e._want;delete e._doc;SIG[kind(k)].forEach(f=>{if(typeof e[f]==='string')e[f]=e[f].trim()})});u.onb=JSON.parse(JSON.stringify(ob));u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(nrev?`Saved · ${nrev} item${nrev>1?'s':''} sent for verification`:c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
