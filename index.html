@@ -1687,6 +1687,29 @@ button.hx-amt:hover small{text-decoration:underline}
   .as2 .as-nav button span{overflow:hidden}.as2 .as-nav button b{display:block;overflow:hidden;text-overflow:ellipsis}
   .as2 .as-nav button em{position:static;flex:none;width:18px;height:18px;font-size:11px;margin-left:4px}
 }
+
+.abk-st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.abk-st button{text-align:left;background:#fafafa;border:1px solid #e5e7eb;border-radius:16px;padding:16px}
+.abk-st button:hover{border-color:#c9cbd0}
+.abk-st b{display:block;font-size:24px;font-weight:600;font-family:var(--yd-disp)}.abk-st small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.abk-st .hot{background:#fff8f8;border-color:#f3b7bc}.abk-st .hot b{color:#c22424}
+.abk-alert{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:12px;padding:14px 16px;border-radius:16px;background:#fcf0f1;border:1px solid #f6d3d6}
+.abk-alert .dot{width:10px;height:10px;border-radius:50%;background:#de2232;flex:none;box-shadow:0 0 0 4px rgba(222,34,50,.15)}
+.abk-alert>span:nth-child(2){flex:1;min-width:0}.abk-alert b{display:block;font-size:14.5px;font-weight:600;color:#1a202c}.abk-alert small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.abk-alert em{font-style:normal;font-weight:600;color:#c22424;font-size:14px;white-space:nowrap}
+.abk-list{border:1px solid #e5e7eb;border-radius:16px;overflow:hidden}
+.abk-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;background:#fff}.abk-i+.abk-i{border-top:1px solid #eef0f2}.abk-i:hover{background:#fafafa}
+.abk-d{width:84px;flex:none}.abk-d b{display:block;font-size:14px;font-weight:600}.abk-d small{font-size:12.5px;color:var(--muted)}
+.abk-i .lav{flex:none}
+.abk-m{flex:1;min-width:0}.abk-m b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.abk-m small{font-size:13px;color:var(--muted)}
+.abk-r{font-size:14.5px;font-weight:600;color:#1a7f4b}
+.abk-more{font-size:13px;color:var(--muted);margin:8px 0 0}
+.abk-cta{display:flex;gap:10px;flex-wrap:wrap;padding:4px 0 24px}
+@media (max-width:860px){
+  .abk-st{gap:8px;margin-top:16px}.abk-st button{padding:12px}.abk-st b{font-size:20px}.abk-st small{font-size:12px;line-height:15px}
+  .abk-i{padding:12px;gap:10px}.abk-d{width:78px}.abk-d b{font-size:13.5px;white-space:nowrap}.abk-i .lav{width:38px;height:38px;font-size:13px}.abk-r{display:none}
+  .abk-cta>*{flex:1;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -2890,10 +2913,10 @@ function AlumSettings(){
       <div class="pv-docs">${docs.map(d=>`<button class="${doc===d?'on':''}" data-pdoc="${k}|${d}">${d}</button>`).join('')}</div>
       ${e.proof?`<div class="ob-file"><span class="fi">${I.doc}</span><div><b>${esc(e.proof.name)}</b><small>${e.proof.size} · ${esc(e.proof.doc)}</small></div><button class="ulink" data-prmf="${k}">Remove</button></div>`
         :`<label class="pv-drop"><input type="file" accept=".pdf,.jpg,.jpeg,.png" data-pfile="${k}" hidden>${I.upload}<span><b>Upload ${doc.toLowerCase()}</b><small>PDF, JPG or PNG, up to 5 MB</small></span></label>`}</div>`};
-  const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,prof:()=>!c.topics.length,work:()=>needProof().length>0||!ob.role.title.trim()||!ob.role.co.trim()||!ob.role.field||!ob.edu.uni.trim()||ob.past.some(x=>!x.title.trim()||!x.co.trim())||ob.edu2.some(x=>!x.course||!x.uni.trim()),earn:()=>!upiOk()};
+  const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,book:()=>false,prof:()=>!c.topics.length,work:()=>needProof().length>0||!ob.role.title.trim()||!ob.role.co.trim()||!ob.role.field||!ob.edu.uni.trim()||ob.past.some(x=>!x.title.trim()||!x.co.trim())||ob.edu2.some(x=>!x.course||!x.uni.trim()),earn:()=>!upiOk()};
   const valid=()=>!Object.values(err).some(f=>f());
   const dayTxt=()=>{const on=DAYS.filter(([d])=>!c.off.includes(d)).map(x=>x[1]);return on.length===7?'Every day':on.join()==='Mon,Tue,Wed,Thu,Fri'?'Mon–Fri':on.length?on.join(', '):'No days'};
-  const NAV=[['price','Pricing',I.tag||'',()=>`₹${c.price||0} · up to ${c.maxDur} min`],['avail','Availability',I.cal||'',()=>`${dayTxt()} · ${c.slots.length} slot${c.slots.length===1?'':'s'}`],
+  const NAV=[['book','My bookings','',()=>''],['price','Pricing',I.tag||'',()=>`₹${c.price||0} · up to ${c.maxDur} min`],['avail','Availability',I.cal||'',()=>`${dayTxt()} · ${c.slots.length} slot${c.slots.length===1?'':'s'}`],
     ['rules','Booking rules',I.clock||'',()=>`${c.instant?'Instant':'Approve first'} · ${c.notice}h notice`],['prof','Profile',I.user||'',()=>`${c.topics.length} topic${c.topics.length===1?'':'s'}${c.photo?' · photo':''}`],
     ['work','Experience & education','',()=>`${ob.role.title||'Role'} at ${ob.role.co||'company'}`],
     ['earn','Earnings & payouts','',()=>c.upi&&upiOk()?`UPI · ${c.upi}`:'Add a UPI ID']];
@@ -2912,6 +2935,18 @@ function AlumSettings(){
     rules:()=>`
       ${row('How learners book','',`<div class="radios">${[[true,'Instant booking','Learners book any open slot straight away'],[false,'Approve each request','You accept or decline within your reply time']].map(([v,t,d])=>`<button class="${c.instant===v?'on':''}" data-inst="${v}" role="radio" aria-checked="${c.instant===v}"><i></i><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`)}
       ${row('Minimum notice','How soon before a call learners can book it.',`<select class="ain" id="asNotice">${[1,3,6,12,24].map(h=>`<option value="${h}" ${c.notice===h?'selected':''}>${h} hour${h>1?'s':''}</option>`).join('')}</select>`)}`,
+    book:()=>{if(!u.sess){u.sess=seedSess(u);saveUser()}const me='me'+u.phone;
+      S.bookings.filter(b=>b.aid===me&&!u.sess.some(x=>x.id===b.id)).forEach(b=>u.sess.push({id:b.id,who:b.by||'Learner',ctx:'Booked on Alumni Connect',note:'',date:b.date,slot:b.slot,dur:b.dur,amt:b.paid,st:'up'}));
+      const up=u.sess.filter(x=>x.st==='up'&&new Date(x.date)>=today).sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
+      const pend=u.sess.filter(x=>x.st==='req'||x.st==='rs'), done=u.sess.filter(x=>x.st==='done').length;
+      const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase(), hue=n=>[...n].reduce((t,ch)=>t+ch.charCodeAt(0),0)%360;
+      const day=d=>{const x=new Date(d),t=new Date(today);t.setHours(0,0,0,0);const df=Math.round((x-t)/864e5);return df===0?'Today':df===1?'Tomorrow':`${DOW[x.getDay()].slice(0,3)}, ${x.getDate()} ${MON[x.getMonth()].slice(0,3)}`};
+      const go=t=>`data-gob="${t}"`;
+      return `
+      <div class="abk-st"><button ${go('up')}><b>${up.length}</b><small>Upcoming</small></button><button ${go('req')} class="${pend.length?'hot':''}"><b>${pend.length}</b><small>Needs your reply</small></button><button ${go('hist')}><b>${done}</b><small>Completed</small></button></div>
+      ${pend.length?`<button class="abk-alert" ${go('req')}><span class="dot"></span><span><b>${pend.length} request${pend.length>1?'s':''} waiting for your reply</b><small>${pend.map(x=>esc(x.who.split(' ')[0])).join(', ')} · reply soon so they can plan</small></span><em>Reply ›</em></button>`:''}
+      ${row('Next calls','',up.length?`<div class="abk-list">${up.slice(0,3).map(x=>`<button class="abk-i" ${go('up')}><span class="abk-d"><b>${day(x.date)}</b><small>${tShort(x.slot)}</small></span><span class="lav" style="--h:${hue(x.who)}">${ini(x.who)}</span><span class="abk-m"><b>${esc(x.who)}</b><small>${x.dur} min · ${range(x.slot,x.dur)}</small></span><span class="abk-r">${rupee(x.amt)}</span></button>`).join('')}</div>${up.length>3?`<p class="abk-more">+ ${up.length-3} more</p>`:''}`:'<p class="as-txt muted">No upcoming calls yet. Learners can book you once you’re live.</p>')}
+      <div class="abk-cta"><button class="yd-cta" ${go('up')}>Open My bookings ${HI.arr}</button><button class="yd-ol" ${go('hist')}>Past calls & receipts</button></div>`},
     earn:()=>{const P=payouts(u),mo=alumMoney(u),dm=d=>`${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`,paid=P.filter(g=>g.paid),nx=P.filter(g=>!g.paid).sort((a,b)=>a.date-b.date)[0];
       const total=paid.reduce((t,g)=>t+g.amt,0), M={};paid.forEach(g=>{const k=g.date.getFullYear()+'-'+g.date.getMonth();(M[k]=M[k]||{d:g.date,list:[]}).list.push(g)});
       const hold=!c.upi||!upiOk();
@@ -2951,7 +2986,7 @@ function AlumSettings(){
       ${row('Can help with',`Pick up to ${MAXT}. <span class="as-cnt">${c.topics.length}/${MAXT} selected</span>`,`<div class="tps">${TOPICS.map(t=>{const on=c.topics.includes(t.id);return `<button class="${on?'on':''}" data-tp="${t.id}" ${!on&&c.topics.length>=MAXT?'disabled':''}>${on?I.check||'':''}${t.n}</button>`}).join('')}</div>${c.topics.length?'':'<p class="aerr">Pick at least one topic</p>'}`)}`}
   };
   const LU=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const ASI={prof:LU('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),
+  const ASI={book:LU('<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>'),prof:LU('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),
     work:LU('<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>'),
     price:LU('<path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>'),
     avail:LU('<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>'),
@@ -2962,8 +2997,8 @@ function AlumSettings(){
     vid:LU('<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>'),
     cam:LU('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'),
     arr:LU('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),eye:LU('<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>')};
-  const GRP=[['Your profile',['prof','work']],['Calls',['price','avail','rules']],['Money',['earn']]];
-  const DESC={prof:'Your photo, headline and what you can help with.',work:'Your current role, past jobs and degrees.',price:'What learners pay and how long calls can be.',avail:'The days and times learners can book you.',rules:'How bookings come in and how fast you reply.',earn:'What you’ve earned and where we send it.'};
+  const GRP=[['Your profile',['prof','work']],['Calls',['book','price','avail','rules']],['Money',['earn']]];
+  const DESC={book:'Your upcoming calls and requests from learners.',prof:'Your photo, headline and what you can help with.',work:'Your current role, past jobs and degrees.',price:'What learners pay and how long calls can be.',avail:'The days and times learners can book you.',rules:'How bookings come in and how fast you reply.',earn:'What you’ve earned and where we send it.'};
   const strength=()=>{const L=[[!!c.photo,20,'Add a profile photo','prof'],[(c.about||'').trim().length>=80,20,'Write a short “About you”','prof'],[!!(c.headline||'').trim(),10,'Add a headline','prof'],[c.topics.length>=3,10,'Pick at least 3 topics','prof'],
       [ob.past.length>0,10,'Add an earlier role','work'],[!!c.upi&&upiOk(),15,'Add a UPI ID for payouts','earn'],[c.slots.length>=3,15,'Open at least 3 time slots','avail']];
     return {pct:L.filter(x=>x[0]).reduce((t,x)=>t+x[1],0),todo:L.filter(x=>!x[0])}};
@@ -2981,7 +3016,7 @@ function AlumSettings(){
       ${st.pct<100?`<section class="ps"><div class="ps-t"><b>Profile strength</b><span>${st.pct}%</span></div><div class="ps-bar"><i style="width:${st.pct}%"></i></div>
         <div class="ps-tips">${st.todo.slice(0,3).map(t=>`<button data-tab2="${t[3]}">+ ${t[2]} <em>+${t[1]}%</em></button>`).join('')}</div></section>`:''}
       <div class="as-grid">
-        <nav class="as-nav" role="tablist">${GRP.map(([g,ks])=>`<div class="ng"><div class="ngh">${g}</div>${ks.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''} ${err[k]()?'err':''}" data-tab2="${k}"><i>${ASI[k]}</i><span><b><span class="lg">${n[1]}</span><span class="sh">${({prof:'Profile',work:'Experience',price:'Pricing',avail:'Availability',rules:'Booking rules',earn:'Payouts'})[k]}</span></b></span>${err[k]()?'<em>!</em>':''}</button>`}).join('')}</div>`).join('')}</nav>
+        <nav class="as-nav" role="tablist">${GRP.map(([g,ks])=>`<div class="ng"><div class="ngh">${g}</div>${ks.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button role="tab" aria-selected="${k===tab}" class="${k===tab?'on':''} ${err[k]()?'err':''}" data-tab2="${k}"><i>${ASI[k]}</i><span><b><span class="lg">${n[1]}</span><span class="sh">${({book:'Bookings',prof:'Profile',work:'Experience',price:'Pricing',avail:'Availability',rules:'Booking rules',earn:'Payouts'})[k]}</span></b></span>${err[k]()?'<em>!</em>':''}</button>`}).join('')}</div>`).join('')}</nav>
         <section class="as-panel"><div class="ap-h"><i>${ASI[tab]}</i><div><h2>${cur[1]}</h2></div></div>${sec[tab]()}</section>
       </div>
       <div class="as-bar ${dirty?'show':''}"><span>Unsaved changes</span><div><button class="ulink" id="asReset">Discard</button><button class="btn-dark" id="asSave" ${valid()?'':'disabled'}>Save changes</button></div></div>
@@ -3049,6 +3084,7 @@ function AlumSettings(){
     all('[data-prm]',b=>b.onclick=()=>ch(()=>{const [k,i]=b.dataset.prm.split('|');ob[k].splice(+i,1)}));
     all('[data-padd]',b=>b.onclick=()=>{const k=b.dataset.padd,_k=Math.random().toString(36).slice(2,9);ch(()=>{ob[k].push(k==='past'?{title:'',co:'',from:'',to:'',_k,v:'none'}:{course:'',uni:'',yr:'',_k,v:'none'})});const L=document.querySelectorAll('.wi');const f=L[L.length-1]&&L[L.length-1].querySelector('.ain');if(f)f.focus()});
     const gu=q('#goUpi');if(gu)gu.onclick=()=>{const x=q('#asUpi');x.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>x.focus(),350)};
+    all('[data-gob]',b=>b.onclick=()=>{S.bmode='alum';S.atab=b.dataset.gob;location.hash='#/bookings'});
     all('[data-po]',b=>b.onclick=()=>{const g=payouts(u).find(x=>x.id===b.dataset.po);if(g)openPayout({...u,alum:{...u.alum,upi:c.upi}},g)});
     q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));ob=JSON.parse(JSON.stringify(u.onb));ob.past=ob.past||[];ob.edu2=ob.edu2||[];c.price=clampP(c.price);pmsg='';dirty=false;draw()};
     q('#asSave').onclick=()=>{if(!valid())return;let nrev=0;pkeys().forEach(k=>{const e=ent(k);if(changed(k)||(e._want&&e.proof)){e.v='review';e.sub=Date.now();nrev++}else if(!e.proof||e.v!=='review')delete e.proof;delete e._want;delete e._doc;SIG[kind(k)].forEach(f=>{if(typeof e[f]==='string')e[f]=e[f].trim()})});u.onb=JSON.parse(JSON.stringify(ob));u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(nrev?`Saved · ${nrev} item${nrev>1?'s':''} sent for verification`:c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
