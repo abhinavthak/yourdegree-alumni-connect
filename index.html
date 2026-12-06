@@ -1774,6 +1774,8 @@ button.hx-amt:hover small{text-decoration:underline}
   .bc.bq,.bc.bw{overflow:hidden}
   .bst .note{line-height:19px}
 }
+.auth .aback{position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#1a202c}.auth .aback:hover{background:#f2f2f3}.auth .aback svg{width:22px;height:22px}.auth .aback~h3{margin-top:28px}
+.auth .otpw{margin-top:8px}
 </style>
 </head>
 <body>
@@ -2340,7 +2342,7 @@ function wireBook(a){
   const prev=el.querySelector('#dprev');if(prev&&P.date){const d=new Date(P.date);d.setDate(d.getDate()-1);let any=false;for(;d>=today;d.setDate(d.getDate()-1))if(isAvail(a,d)){any=true;break}prev.disabled=!any}
   el.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{P.slot=P.slot===b.dataset.slot?null:b.dataset.slot;re()});
   const cal=el.querySelector('#cal'); if(cal) cal.onclick=e=>e.stopPropagation();
-  const bb=el.querySelector('#bookBtn'); if(bb) bb.onclick=()=>{if(AUTH.user)return openPay(a);restoreBook();openAuth({mode:'signup',why:`to book your call with ${a.first}`,then:()=>openPay(a)})};
+  const bb=el.querySelector('#bookBtn'); if(bb) bb.onclick=()=>{if(AUTH.user)return openPay(a);restoreBook();openAuth({why:`to book your call with ${a.first}`,then:()=>openPay(a)})};
   updateMbar(a);
 }
 document.addEventListener('click',e=>{
@@ -2485,8 +2487,8 @@ const STB={done:['Completed','ok',''],cxl_you:['Cancelled','mu','By you'],cxl_al
 function stBadge(st,first){const b=STB[st];const why=(b[2]||'').replace('{f}',first);return `<span class="stb ${b[1]}"${why?` title="${why}"`:''}>${b[0]}</span>`}
 const HST={done:['Completed','#1a9a5a'],cxl_you:['Cancelled by you','#8b8c8f'],cxl_alum:['Cancelled by {f}','#8b8c8f'],ns_alum:['No-show · {f} didn’t join','#b42318'],ns_you:['No-show · You didn’t join','#b42318']};
 function Bookings(){
-  if(!AUTH.user){$('#app').innerHTML=`<div class="wrap"><div class="bk-page"><h1>Bookings</h1><div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Log in to see your bookings</h3><p>Your upcoming calls, requests and past sessions live here.</p><button class="btn-dark" id="bkLog">Log in</button><p class="alt">New here? <a class="ulink" id="bkSign">Sign up</a></p></div></div></div>`;
-    $('#bkLog').onclick=()=>openAuth({mode:'login',then:Bookings});$('#bkSign').onclick=()=>openAuth({mode:'signup',then:Bookings});return}
+  if(!AUTH.user){$('#app').innerHTML=`<div class="wrap"><div class="bk-page"><h1>Bookings</h1><div class="empty2"><img src="img/empty-cal.png" alt=""><h3>Log in to see your bookings</h3><p>Your upcoming calls, requests and past sessions live here.</p><button class="btn-dark" id="bkLog">Log in or sign up</button></div></div></div>`;
+    $('#bkLog').onclick=()=>openAuth({then:Bookings});return}
   const AU=AUTH.user, isVA=AU.role==='alum'&&AU.onb&&AU.onb.status==='verified';
   if(isVA&&S.bmode!=='learner') return AlumBookings();
   const up=S.bookings.filter(b=>new Date(b.date)>=today&&!(b.rs&&b.rs.state==='pending')).sort((x,y)=>new Date(x.date)-new Date(y.date)||parseSlot(x.slot)-parseSlot(y.slot));
@@ -2785,7 +2787,7 @@ function blankOnb(){return {step:0,src:'',srcFile:'',auto:false,
   edu:{uni:'',course:'',yr:'',mode:'Online',doc:'',file:null,email:'',emailSent:false},past:[],edu2:[],status:''}}
 function Onboarding(){
   const u=AUTH.user;
-  if(!u){location.hash='#/';setTimeout(()=>openAuth({mode:'signup'}),50);return}
+  if(!u){location.hash='#/';setTimeout(()=>openAuth({role:'alum'}),50);return}
   if(u.role!=='alum'){location.hash='#/';return}
   if(!u.onb){u.onb=blankOnb();saveUser()}
   const O=u.onb; O.past=O.past||[]; O.edu2=O.edu2||[]; let edK=null, edI=-1;
@@ -3166,72 +3168,74 @@ function AlumSettings(){
 }
 /* ============ SIGN UP / LOG IN ============ */
 function openAuth(o){
-  const st={mode:o.mode||'signup',role:'learner',name:'',phone:'',email:'',otpSent:false,verified:false,otp:'',err:'',t:0};
+  // one combined flow: phone → OTP → (new number only) a few details
+  const st={step:'phone',role:o.role||'learner',name:'',phone:'',email:'',otp:'',err:'',t:0};
   const root=$('#modalRoot'); let timer=null;
   const okPhone=()=>/^[6-9]\d{9}$/.test(st.phone), okEmail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(st.email);
   const find=ph=>AUTH.accounts.find(x=>x.phone===ph);
-  const tick=()=>{clearInterval(timer);st.t=30;timer=setInterval(()=>{st.t--;const r=root.querySelector('#rs');if(r)r.innerHTML=`${st.t>0?`Didn’t get it? Resend in 0:${String(st.t).padStart(2,'0')}`:'Didn’t get it? <a class="ulink" id="rsend">Resend code</a>'}`;wireRs();if(st.t<=0)clearInterval(timer)},1000)};
+  const fmt=()=>`+91 ${st.phone.slice(0,5)} ${st.phone.slice(5)}`;
+  const rsTxt=()=>st.t>0?`Didn’t get it? Resend in 0:${String(st.t).padStart(2,'0')}`:'Didn’t get it? <a class="ulink" id="rsend">Resend code</a>';
+  const tick=()=>{clearInterval(timer);st.t=30;timer=setInterval(()=>{st.t--;const r=root.querySelector('#rs');if(r)r.innerHTML=rsTxt();wireRs();if(st.t<=0)clearInterval(timer)},1000)};
   const wireRs=()=>{const x=root.querySelector('#rsend');if(x)x.onclick=()=>{tick();toast('New code sent');draw()}};
-  const otpBox=()=>`<div class="otpw ${st.err?'bad':''}"><p class="otpl">Enter the 4-digit code sent to <b>+91 ${st.phone.slice(0,5)} ${st.phone.slice(5)}</b></p>
-      <div class="otp">${[0,1,2,3].map(i=>`<input inputmode="numeric" autocomplete="${i?'off':'one-time-code'}" maxlength="1" data-o="${i}" value="${st.otp[i]||''}" class="${st.otp[i]?'f':''}" aria-label="Digit ${i+1}">`).join('')}</div>
-      ${st.err?`<p class="aerr">${st.err}</p>`:''}
-      <div class="otpf"><span id="rs">${st.t>0?`Didn’t get it? Resend in 0:${String(st.t).padStart(2,'0')}`:'Didn’t get it? <a class="ulink" id="rsend">Resend code</a>'}</span><span class="hint">Demo code: 1234</span></div></div>`;
-  const phoneRow=(btn)=>`<div class="aph ${st.verified?'ok':''}"><span class="cc">🇮🇳 +91 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></span>
-      <input id="aPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Phone Number*" value="${st.phone}" ${st.otpSent||st.verified?'disabled':''}>
-      ${st.verified?`<span class="vok">${I.tick} Verified</span>`:st.otpSent?'<button class="pedit" id="chg">Edit</button>':btn?`<button class="vfy" id="vfy" ${okPhone()?'':'disabled'}>Verify</button>`:''}</div>`;
+  const close=()=>{clearInterval(timer);closeModal()};
+  const done=u=>{AUTH.user=u;saveAuth();close();drawMe()};
   const draw=()=>{
     let body;
-    if(st.mode==='signup'){
-      body=`<h3>Sign up</h3>${o.why?`<p class="asub">Create your free account ${o.why}</p>`:'<div style="height:12px"></div>'}
+    if(st.step==='phone'){
+      body=`<h3>Log in or sign up</h3><p class="asub">${o.why?`Continue with your phone number ${o.why}`:'Enter your phone number to continue'}</p>
+      <div class="aph"><span class="cc">🇮🇳 +91 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></span>
+        <input id="aPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Phone Number*" autocomplete="tel-national" value="${st.phone}"></div>
+      ${st.err?`<p class="aerr">${st.err}</p>`:''}
+      <button class="abtn" id="aNext">Get OTP</button>
+      <p class="atc">We’ll send a 4-digit code. New here? We’ll create your free account. By continuing, I accept the <a>T&amp;C</a> and <a>Privacy Policy</a></p>`;
+    } else if(st.step==='otp'){
+      body=`<button class="aback" id="aBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <h3>Enter the code</h3><p class="asub">Sent to <b>${fmt()}</b> · <a class="ulink" id="chg">Edit</a></p>
+      <div class="otpw ${st.err?'bad':''}"><div class="otp">${[0,1,2,3].map(i=>`<input inputmode="numeric" autocomplete="${i?'off':'one-time-code'}" maxlength="1" data-o="${i}" value="${st.otp[i]||''}" class="${st.otp[i]?'f':''}" aria-label="Digit ${i+1}">`).join('')}</div>
+      ${st.err?`<p class="aerr">${st.err}</p>`:''}
+      <div class="otpf"><span id="rs">${rsTxt()}</span><span class="hint">Demo code: 1234</span></div></div>
+      <button class="abtn" id="aVer">Continue</button>`;
+    } else {
+      body=`<h3>Create your account</h3><p class="asub">You’re new here. Just a few details${o.why?` ${o.why}`:''}</p>
+      <div class="aph ok"><span class="cc">🇮🇳 +91</span><input value="${st.phone}" disabled><span class="vok">${I.tick} Verified</span></div>
       <div class="arole" role="radiogroup" aria-label="I am joining as">
         <button role="radio" aria-checked="${st.role==='learner'}" class="${st.role==='learner'?'on':''}" data-role="learner"><b>I’m a learner</b><small>I want to talk to alumni</small></button>
         <button role="radio" aria-checked="${st.role==='alum'}" class="${st.role==='alum'?'on':''}" data-role="alum"><b>I’m an alum</b><small>I want to mentor learners</small></button></div>
       <input class="ain" id="aName" placeholder="Full Name*" autocomplete="name" value="${esc(st.name)}">
-      ${phoneRow(true)}${st.otpSent&&!st.verified?otpBox():''}
       <input class="ain" id="aEmail" type="email" placeholder="Email*" autocomplete="email" value="${esc(st.email)}">
-      <button class="abtn" id="aGo">Sign up</button>
-      <p class="atc">By clicking, I accept the <a>T&amp;C</a> and <a>Privacy Policy</a></p>
-      <p class="asw">Already have an account? <a class="ulink" id="toLog">Log in</a></p>`;
-    } else {
-      body=`<h3>Log in</h3><p class="asub">${o.why?`Log in ${o.why}`:'Welcome back! Log in with your phone number'}</p>
-      ${phoneRow(false)}${st.otpSent?otpBox():''}
-      ${st.otpSent?'':`${st.err?`<p class="aerr">${st.err}</p>`:''}<button class="abtn" id="aOtp">Get OTP</button>`}
-      ${st.otpSent?'<button class="abtn" id="aGo">Log in</button>':''}
-      <p class="asw">New to YourDegree? <a class="ulink" id="toSign">Sign up</a></p>`;
+      <button class="abtn" id="aGo">Create account</button>`;
     }
-    root.innerHTML=`<div class="scrim" id="scrim"><div class="modal auth" role="dialog" aria-label="${st.mode==='signup'?'Sign up':'Log in'}"><div class="grab"></div><button class="ax" id="ax" aria-label="Close">${I.x}</button>${body}</div></div>`;
+    root.innerHTML=`<div class="scrim" id="scrim"><div class="modal auth" role="dialog" aria-label="Log in or sign up"><div class="grab"></div><button class="ax" id="ax" aria-label="Close">${I.x}</button>${body}</div></div>`;
     document.body.style.overflow='hidden';
     const q=x=>root.querySelector(x);
-    const refresh=()=>{const go=q('#aGo');
-      if(go) go.disabled=st.mode==='signup'?!(st.name.trim().length>1&&st.verified&&okEmail()):st.otp.length<4;
-      const v=q('#vfy'); if(v) v.disabled=!okPhone()||st.otpSent;
-      const g=q('#aOtp'); if(g) g.disabled=!okPhone();};
-    q('#ax').onclick=()=>{clearInterval(timer);closeModal()};
-    q('#scrim').onclick=e=>{if(e.target.id==='scrim'){clearInterval(timer);closeModal()}};
+    const refresh=()=>{
+      const n=q('#aNext');if(n)n.disabled=!okPhone();
+      const v=q('#aVer');if(v)v.disabled=st.otp.length<4;
+      const g=q('#aGo');if(g)g.disabled=!(st.name.trim().length>1&&okEmail());};
+    q('#ax').onclick=close;
+    q('#scrim').onclick=e=>{if(e.target.id==='scrim')close()};
+    const ph=q('#aPhone'); if(ph){ph.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);st.phone=e.target.value;st.err='';refresh()};ph.onkeydown=e=>{if(e.key==='Enter'&&okPhone())q('#aNext').click()};setTimeout(()=>ph.focus(),30)}
+    const nx=q('#aNext'); if(nx) nx.onclick=()=>{st.step='otp';st.otp='';st.err='';tick();draw();const f=q('[data-o="0"]');if(f)f.focus()};
+    const back=()=>{st.step='phone';st.otp='';st.err='';clearInterval(timer);draw()};
+    const bk=q('#aBack'); if(bk) bk.onclick=back; const c=q('#chg'); if(c) c.onclick=back;
+    wireRs();
+    const verify=()=>{
+      if(st.otp!=='1234'){st.err='That code isn’t right. Try again.';st.otp='';draw();q('[data-o="0"]').focus();return}
+      clearInterval(timer);const acc=find(st.phone);
+      if(acc){done(acc);toast(`Welcome back, ${acc.name.split(' ')[0]}!`);if(o.then)o.then();else route();return}
+      st.step='details';st.err='';draw();q('#aName').focus()};
+    const vb=q('#aVer'); if(vb) vb.onclick=verify;
+    const boxes=[...root.querySelectorAll('[data-o]')];
+    boxes.forEach((b,i)=>{
+      b.oninput=()=>{b.value=b.value.replace(/\D/g,'').slice(-1);b.classList.toggle('f',!!b.value);st.otp=boxes.map(x=>x.value).join('');st.err='';if(b.value&&boxes[i+1])boxes[i+1].focus();refresh();if(st.otp.length===4)verify()};
+      b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&boxes[i-1])boxes[i-1].focus()};
+      b.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(!t)return;e.preventDefault();t.split('').forEach((d,j)=>{if(boxes[j])boxes[j].value=d});st.otp=t;refresh();if(t.length===4)verify()};});
     root.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{st.role=b.dataset.role;draw()});
     const nm=q('#aName'); if(nm) nm.oninput=e=>{st.name=e.target.value;refresh()};
     const em=q('#aEmail'); if(em) em.oninput=e=>{st.email=e.target.value.trim();refresh()};
-    const ph=q('#aPhone'); if(ph) ph.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);st.phone=e.target.value;st.err='';refresh()};
-    const sendOtp=()=>{st.otpSent=true;st.otp='';st.err='';tick();toast('Code sent');draw();const f=q('[data-o="0"]');if(f)f.focus()};
-    const v=q('#vfy'); if(v) v.onclick=()=>{if(find(st.phone)){st.err='';toast('This number already has an account · log in instead');st.mode='login';sendOtp();return}sendOtp()};
-    const g=q('#aOtp'); if(g) g.onclick=()=>{if(!find(st.phone)){st.err='No account with this number yet. Sign up to get started.';draw();return}sendOtp()};
-    const c=q('#chg'); if(c) c.onclick=()=>{st.otpSent=false;st.otp='';st.err='';clearInterval(timer);draw();q('#aPhone').focus()};
-    wireRs();
-    const boxes=[...root.querySelectorAll('[data-o]')];
-    const check=()=>{ if(st.otp.length<4) return;
-      if(st.otp!=='1234'){st.err='That code isn’t right. Try again.';st.otp='';draw();q('[data-o="0"]').focus();return}
-      if(st.mode==='signup'){st.verified=true;st.otpSent=false;st.err='';clearInterval(timer);draw();toast('Phone number verified');const e=q('#aEmail');if(e&&!st.email)e.focus()} else refresh(); };
-    boxes.forEach((b,i)=>{
-      b.oninput=()=>{b.value=b.value.replace(/\D/g,'').slice(-1);b.classList.toggle('f',!!b.value);st.otp=boxes.map(x=>x.value).join('');st.err='';if(b.value&&boxes[i+1])boxes[i+1].focus();refresh();if(st.mode==='signup')check()};
-      b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&boxes[i-1])boxes[i-1].focus()};
-      b.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(!t)return;e.preventDefault();t.split('').forEach((d,j)=>{if(boxes[j])boxes[j].value=d});st.otp=t;refresh();if(st.mode==='signup')check()};});
-    const tl=q('#toLog'); if(tl) tl.onclick=()=>{st.mode='login';st.otpSent=false;st.otp='';st.err='';clearInterval(timer);draw()};
-    const ts=q('#toSign'); if(ts) ts.onclick=()=>{st.mode='signup';st.otpSent=false;st.verified=false;st.otp='';st.err='';clearInterval(timer);draw()};
     const go=q('#aGo'); if(go) go.onclick=()=>{
-      if(st.mode==='login'){ if(st.otp!=='1234'){st.err='That code isn’t right. Try again.';st.otp='';draw();return}
-        AUTH.user=find(st.phone); saveAuth(); clearInterval(timer); closeModal(); drawMe(); toast(`Welcome back, ${AUTH.user.name.split(' ')[0]}!`); if(o.then)o.then(); else route(); return}
       const u={name:st.name.trim(),phone:st.phone,email:st.email,role:st.role};
-      AUTH.accounts.push(u); AUTH.user=u; saveAuth(); clearInterval(timer); closeModal(); drawMe(); syncAlumni();
+      AUTH.accounts.push(u); done(u); syncAlumni();
       if(st.role==='alum'){toast(`Welcome, ${u.name.split(' ')[0]}! Let’s set up your alum profile`);if(location.hash==='#/onboarding')route();else location.hash='#/onboarding';return}
       toast(`Welcome, ${u.name.split(' ')[0]}! Your account is ready`);
       if(o.then)o.then(); else route();
@@ -3263,7 +3267,7 @@ $('#meBtn').onclick=()=>{
     <hr>
     <button class="ydm-i ydm-out" id="mOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg>Sign out</button>`:''}`;
   document.querySelector('.mewrap').appendChild(m);$('#meBtn').setAttribute('aria-expanded','true');
-  const sg=m.querySelector('#mSign');if(sg)sg.onclick=()=>{closeMenu();openAuth({mode:'signup'})};
+  const sg=m.querySelector('#mSign');if(sg)sg.onclick=()=>{closeMenu();openAuth({})};
   const so=m.querySelector('#mOut');if(so)so.onclick=()=>{closeMenu();AUTH.user=null;saveAuth();drawMe();toast('Signed out');if(['#/profile','#/alum','#/onboarding'].includes(location.hash))location.hash='#/';else route()};
   m.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{closeMenu();location.hash=b.dataset.h});
   m.querySelectorAll('a').forEach(x=>x.addEventListener('click',closeMenu));
@@ -3287,7 +3291,7 @@ const PF_ICON={
 const NOTIF_DEF={book:{wa:true,sms:true,em:true},remind:{wa:true,sms:false,em:true},req:{wa:true,sms:false,em:true},offers:{wa:false,sms:false,em:true}};
 function MyProfile(sub){
   const u=AUTH.user;
-  if(!u){$('#app').innerHTML=`<div class="wrap"><div class="pf-empty"><span class="pf-ei">${PF_ICON.user}</span><h1>Your profile</h1><p>Log in to manage your details, bookings and settings.</p><button class="btn-dark" id="pfIn">Log in or sign up</button></div></div>`;$('#pfIn').onclick=()=>openAuth({mode:'signup',then:()=>route()});return}
+  if(!u){$('#app').innerHTML=`<div class="wrap"><div class="pf-empty"><span class="pf-ei">${PF_ICON.user}</span><h1>Your profile</h1><p>Log in to manage your details, bookings and settings.</p><button class="btn-dark" id="pfIn">Log in or sign up</button></div></div>`;$('#pfIn').onclick=()=>openAuth({then:()=>route()});return}
   const isAlum=u.role==='alum', ver=isAlum&&u.onb&&u.onb.status==='verified', inRev=isAlum&&u.onb&&u.onb.status==='review';
   const PAGES=[
     ['personal','Personal details','Name, mobile number and email',PF_ICON.user],
