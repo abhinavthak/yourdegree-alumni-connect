@@ -1466,6 +1466,25 @@ button.hx-amt:hover small{text-decoration:underline}
   .as2 .as-panel{border:0;border-radius:0}
   .as2 .sl .as-cnt{margin-left:0}
 }
+
+.vbadge.need{color:#c22424;background:#fcf0f1}.vbadge.no{color:#6b6e74;background:#f2f2f3}
+.wib{flex:1;min-width:0}.wst{margin-top:8px}.wst .vbadge{margin-top:0}
+.pv{margin-top:14px;border:1px solid #e5e7eb;border-radius:16px;padding:14px;background:#fafafa}
+.pv.need{border-color:#f3b7bc;background:#fff8f8}
+.pv-h b{display:block;font-size:14.5px;font-weight:600}.pv-h small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:18px}
+.pv-docs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pv-docs button{height:32px;padding:0 12px;border-radius:999px;border:1px solid #dfe1e6;background:#fff;font-size:13px}
+.pv-docs button.on{border-color:#de2232;background:#fcf0f1;color:#c22424}
+.pv-drop{display:flex;align-items:center;gap:12px;border:1.5px dashed #c9cbd0;border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer}
+.pv-drop:hover{border-color:var(--ink)}.pv-drop svg{width:22px;height:22px;flex:none}
+.pv-drop b{display:block;font-size:14px;font-weight:600}.pv-drop small{font-size:12.5px;color:var(--muted)}
+.pv .ob-file{background:#fff;margin:0}
+.pv.rev{display:flex;align-items:center;gap:12px;background:#fffaf0;border-color:#f3dfb6}
+.pv.rev .fi{width:36px;height:36px;border-radius:10px;background:#fff3da;color:#b26b00;display:grid;place-items:center;flex:none}.pv.rev .fi svg{width:18px;height:18px}
+.pv.rev>div{flex:1;min-width:0}.pv.rev b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pv.rev small{font-size:12.5px;color:var(--muted)}
+.pv.rev .ulink{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pv-add{display:inline-block;margin-top:10px;font-size:13.5px}
+@media (max-width:860px){.pv.rev{flex-wrap:wrap}.pv.rev .ulink{margin-left:48px}}
 </style>
 </head>
 <body>
@@ -2608,6 +2627,8 @@ function AlumSettings(){
   if(!u||u.role!=='alum'){location.hash='#/';return}
   if(!u.onb||u.onb.status!=='verified'){location.hash='#/onboarding';return}
   if(!u.alum){u.alum=defaultAlum(u);saveUser();syncAlumni()}
+  {const o=u.onb;let ch0=false;o.past=o.past||[];o.edu2=o.edu2||[];if(!o.role.v){o.role.v=o.recheck?'review':'verified';ch0=true}if(!o.edu.v){o.edu.v='verified';ch0=true}if(o.recheck){delete o.recheck;ch0=true}
+    [...o.past,...o.edu2].forEach(x=>{if(!x._k){x._k=Math.random().toString(36).slice(2,9);ch0=true}if(!x.v){x.v='none';ch0=true}});if(ch0)saveUser()}
   let c=JSON.parse(JSON.stringify(u.alum)), ob=JSON.parse(JSON.stringify(u.onb)), dirty=false, tab=window.__asTab||'prof';
   ob.past=ob.past||[];ob.edu2=ob.edu2||[];
   const DAYS=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
@@ -2616,8 +2637,25 @@ function AlumSettings(){
   const PMIN=99,PMAX=499,PSTEP=10; const clampP=v=>Math.min(PMAX,Math.max(PMIN,Math.round(v)||PMIN)); c.price=clampP(c.price); let pmsg='';
   const priceOk=()=>c.price>=PMIN&&c.price<=PMAX;
   const upiOk=()=>!c.upi||/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(c.upi);
-  const roleChanged=()=>ob.role.title.trim()!==u.onb.role.title||ob.role.co.trim()!==u.onb.role.co;
-  const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,prof:()=>!c.topics.length,work:()=>!ob.role.title.trim()||!ob.role.co.trim()||!ob.role.field||ob.past.some(x=>!x.title.trim()||!x.co.trim())||ob.edu2.some(x=>!x.course||!x.uni.trim()),earn:()=>!upiOk()};
+  const SIG={role:['title','co','sm','sy'],edu:['course','uni','yr','mode'],past:['title','co','from','to'],edu2:['course','uni','yr']};
+  const kind=k=>k.split('|')[0];
+  const ent=k=>{const [a,i]=k.split('|');return i==null?ob[a]:ob[a][+i]};
+  const baseOf=k=>{const [a,i]=k.split('|');if(i==null)return u.onb[a];const x=ob[a][+i];return x&&u.onb[a].find(y=>y._k===x._k)};
+  const changed=k=>{const e=ent(k),b=baseOf(k);if(!b)return true;return SIG[kind(k)].some(f=>String(e[f]??'').trim()!==String(b[f]??'').trim())};
+  const pkeys=()=>['role','edu',...ob.past.map((_,i)=>'past|'+i),...ob.edu2.map((_,i)=>'edu2|'+i)];
+  const needProof=()=>pkeys().filter(k=>changed(k)&&!ent(k).proof);
+  const isWork=k=>kind(k)==='role'||kind(k)==='past';
+  const vBadge=k=>{const e=ent(k);if(changed(k))return e.proof?'<span class="vbadge wip">Proof attached</span>':'<span class="vbadge need">Proof needed</span>';
+    return e.v==='verified'?'<span class="vbadge">✓ Verified</span>':e.v==='review'?'<span class="vbadge wip">Under verification</span>':'<span class="vbadge no">Not verified</span>'};
+  const proofBox=k=>{const e=ent(k),ch=changed(k);
+    if(!ch&&e.v==='review')return `<div class="pv rev"><span class="fi">${I.doc}</span><div><b>${esc(e.proof?e.proof.name:'Document')}</b><small>${esc(e.proof?e.proof.doc:'Proof')} · Our team usually checks it within 48 hours</small></div><button class="ulink" data-papprove="${k}" title="Prototype only">Approve (demo)</button></div>`;
+    if(!ch&&!e._want)return e.v==='none'?`<button class="ulink pv-add" data-pwant="${k}">+ Add proof to get this verified</button>`:'';
+    const docs=isWork(k)?PROOF_W:PROOF_E,doc=e.proof?e.proof.doc:(e._doc||docs[0]);
+    return `<div class="pv ${ch&&!e.proof?'need':''}"><div class="pv-h"><b>${ch?(baseOf(k)?'Attach proof for this change':'Attach proof'):'Attach proof'}</b><small>${ch?'Required. ':''}Only our verification team sees it, never learners. It stays “Under verification” until we approve it.</small></div>
+      <div class="pv-docs">${docs.map(d=>`<button class="${doc===d?'on':''}" data-pdoc="${k}|${d}">${d}</button>`).join('')}</div>
+      ${e.proof?`<div class="ob-file"><span class="fi">${I.doc}</span><div><b>${esc(e.proof.name)}</b><small>${e.proof.size} · ${esc(e.proof.doc)}</small></div><button class="ulink" data-prmf="${k}">Remove</button></div>`
+        :`<label class="pv-drop"><input type="file" accept=".pdf,.jpg,.jpeg,.png" data-pfile="${k}" hidden>${I.upload}<span><b>Upload ${doc.toLowerCase()}</b><small>PDF, JPG or PNG, up to 5 MB</small></span></label>`}</div>`};
+  const err={price:()=>!priceOk(),avail:()=>!c.slots.length||c.off.length===7,rules:()=>false,prof:()=>!c.topics.length,work:()=>needProof().length>0||!ob.role.title.trim()||!ob.role.co.trim()||!ob.role.field||!ob.edu.uni.trim()||ob.past.some(x=>!x.title.trim()||!x.co.trim())||ob.edu2.some(x=>!x.course||!x.uni.trim()),earn:()=>!upiOk()};
   const valid=()=>!Object.values(err).some(f=>f());
   const dayTxt=()=>{const on=DAYS.filter(([d])=>!c.off.includes(d)).map(x=>x[1]);return on.length===7?'Every day':on.join()==='Mon,Tue,Wed,Thu,Fri'?'Mon–Fri':on.length?on.join(', '):'No days'};
   const NAV=[['price','Pricing',I.tag||'',()=>`₹${c.price||0} · up to ${c.maxDur} min`],['avail','Availability',I.cal||'',()=>`${dayTxt()} · ${c.slots.length} slot${c.slots.length===1?'':'s'}`],
@@ -2645,22 +2683,22 @@ function AlumSettings(){
       ${row('Payout schedule','',`<p class="as-txt">Every Monday, for calls completed the week before. You keep your full price — YourDegree covers first-call discounts for learners.</p>`)}
       ${row('Payout history','',(u.sess||[]).some(x=>x.paidOut)?`<div class="as-ph"><div><span>${(()=>{const d=lastMonday();return `Mon, ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`})()}</span><b>${rupee((u.sess||[]).filter(x=>x.paidOut).reduce((t,x)=>t+x.amt,0))}</b><small>Paid${c.upi?' to '+esc(c.upi):''}</small></div></div>`:`<p class="as-txt muted">No payouts yet. They appear here after your first completed call.</p>`)}`},
     work:()=>{const r=ob.role,e=ob.edu,yrs=sel=>Array.from({length:30},(_,i)=>2026-i).map(y=>`<option ${sel==y?'selected':''}>${y}</option>`).join('');
-      const vb=ob.recheck?'<span class="vbadge wip">Re-checking</span>':'<span class="vbadge">✓ Verified</span>';
+      const np=needProof().length;
       return `
-      ${row('Latest role',`What learners see on your card and profile.<br>${vb}`,`<div class="ob-g2"><div><div class="ob-l">Job title</div><input class="ain" data-w="title" value="${esc(r.title)}"></div><div><div class="ob-l">Company</div><input class="ain" data-w="co" value="${esc(r.co)}"></div></div>
-        ${roleChanged()?'<p class="as-warn" style="margin:-6px 0 14px">A new title or company needs new proof of work. After you save, we’ll ask for it by email. Your profile stays live while we check.</p>':''}
+      ${row('Latest role',`What learners see on your card and profile.<br>${vBadge('role')}`,`<div class="ob-g2"><div><div class="ob-l">Job title</div><input class="ain" data-w="title" value="${esc(r.title)}"></div><div><div class="ob-l">Company</div><input class="ain" data-w="co" value="${esc(r.co)}"></div></div>
         <div class="ob-l">Job field</div><div class="tps" style="margin-bottom:16px">${FIELDS.map(([k,n])=>`<button class="${r.field===k?'on':''}" data-wf="${k}">${n}</button>`).join('')}</div>
         <div class="ob-g2"><div><div class="ob-l">Started</div><div class="ob-g2 tight"><select class="ain" data-w="sm">${MONTHS.map(m=>`<option ${r.sm===m?'selected':''}>${m}</option>`).join('')}</select><select class="ain" data-w="sy">${yrs(r.sy)}</select></div></div>
-        <div><div class="ob-l">&nbsp;</div><label class="as-chk"><input type="checkbox" id="wCur" ${r.cur?'checked':''}> I currently work here</label></div></div>`)}
-      ${row('Earlier roles','Past jobs help learners see your path.',`<div class="wl">${ob.past.map((x,i)=>`<div class="wi"><div class="wg"><input class="ain" data-pl="past|${i}|title" value="${esc(x.title)}" placeholder="Job title" aria-label="Job title"><input class="ain" data-pl="past|${i}|co" value="${esc(x.co)}" placeholder="Company" aria-label="Company">
-          <select class="ain" data-pl="past|${i}|from" aria-label="From"><option value="">From</option>${yrs(x.from)}</select><select class="ain" data-pl="past|${i}|to" aria-label="To"><option value="">To</option>${yrs(x.to)}</select></div><button class="ob-x" data-prm="past|${i}" aria-label="Remove role">${I.x}</button></div>`).join('')}
+        <div><div class="ob-l">&nbsp;</div><label class="as-chk"><input type="checkbox" id="wCur" ${r.cur?'checked':''}> I currently work here</label></div></div>${proofBox('role')}`)}
+      ${row('Earlier roles','Past jobs help learners see your path.',`<div class="wl">${ob.past.map((x,i)=>`<div class="wi"><div class="wib"><div class="wg"><input class="ain" data-pl="past|${i}|title" value="${esc(x.title)}" placeholder="Job title" aria-label="Job title"><input class="ain" data-pl="past|${i}|co" value="${esc(x.co)}" placeholder="Company" aria-label="Company">
+          <select class="ain" data-pl="past|${i}|from" aria-label="From"><option value="">From</option>${yrs(x.from)}</select><select class="ain" data-pl="past|${i}|to" aria-label="To"><option value="">To</option>${yrs(x.to)}</select></div><div class="wst">${vBadge('past|'+i)}</div>${proofBox('past|'+i)}</div><button class="ob-x" data-prm="past|${i}" aria-label="Remove role">${I.x}</button></div>`).join('')}
         <button class="ob-add" data-padd="past">+ Add earlier role</button></div>`)}
-      ${row('Degree',`The degree learners book you to talk about.<br><span class="vbadge">✓ Verified</span>`,`<div class="wlock"><div><small>Course</small><b>${esc((Object.values(COURSES).flat().find(x=>x[0]===e.course)||[0,e.course])[1])}</b></div><div><small>University</small><b>${esc(e.uni)}</b></div><div><small>Graduated</small><b>${e.yr}</b></div><div><small>How you studied</small><b>${e.mode}</b></div></div>
-        <p class="as-txt muted" style="margin-top:10px;font-size:13px">A verified degree can’t be edited here. To correct it, contact <a href="#/profile/help">Help & support</a>.</p>`)}
-      ${row('Other degrees','Any other qualifications you’d like on your profile.',`<div class="wl">${ob.edu2.map((x,i)=>`<div class="wi"><div class="wg"><select class="ain" data-pl="edu2|${i}|course" aria-label="Course"><option value="">Course</option>${ALL_COURSES.map(cc=>`<option ${x.course===cc?'selected':''}>${cc}</option>`).join('')}</select><input class="ain" data-pl="edu2|${i}|uni" value="${esc(x.uni)}" placeholder="University or college" aria-label="University">
-          <select class="ain" data-pl="edu2|${i}|yr" aria-label="Graduation year"><option value="">Year</option>${yrs(x.yr)}</select></div><button class="ob-x" data-prm="edu2|${i}" aria-label="Remove degree">${I.x}</button></div>`).join('')}
+      ${row('Degree',`The degree learners book you to talk about.<br>${vBadge('edu')}`,`<div class="ob-g2"><div><div class="ob-l">Course</div><select class="ain" data-e2="course">${ALL_COURSES.map(cc=>`<option ${e.course===cc?'selected':''}>${cc}</option>`).join('')}</select></div><div><div class="ob-l">Graduation year</div><select class="ain" data-e2="yr">${yrs(e.yr)}</select></div></div>
+        <div class="ob-l">University</div><input class="ain" data-e2="uni" value="${esc(e.uni)}" style="margin-bottom:16px">
+        <div class="ob-l">How you studied</div><div class="tps">${['Online','On-campus','Distance'].map(m=>`<button class="${e.mode===m?'on':''}" data-em2="${m}">${m}</button>`).join('')}</div>${proofBox('edu')}`)}
+      ${row('Other degrees','Any other qualifications you’d like on your profile.',`<div class="wl">${ob.edu2.map((x,i)=>`<div class="wi"><div class="wib"><div class="wg"><select class="ain" data-pl="edu2|${i}|course" aria-label="Course"><option value="">Course</option>${ALL_COURSES.map(cc=>`<option ${x.course===cc?'selected':''}>${cc}</option>`).join('')}</select><input class="ain" data-pl="edu2|${i}|uni" value="${esc(x.uni)}" placeholder="University or college" aria-label="University">
+          <select class="ain" data-pl="edu2|${i}|yr" aria-label="Graduation year"><option value="">Year</option>${yrs(x.yr)}</select></div><div class="wst">${vBadge('edu2|'+i)}</div>${proofBox('edu2|'+i)}</div><button class="ob-x" data-prm="edu2|${i}" aria-label="Remove degree">${I.x}</button></div>`).join('')}
         <button class="ob-add" data-padd="edu2">+ Add another degree</button></div>`)}
-      ${err.work()?'<p class="aerr" style="margin:0 0 18px">Fill in job title, company and job field, and complete or remove any empty rows.</p>':''}`},
+      ${np?`<p class="aerr" style="margin:0 0 18px">Attach proof for ${np} new or edited item${np>1?'s':''} to save.</p>`:err.work()?'<p class="aerr" style="margin:0 0 18px">Fill in job title, company, job field and university, and complete or remove any empty rows.</p>':''}`},
     prof:()=>{const a=alumFromUser({...u,alum:c,onb:ob});return `
       ${row('Photo','A clear, friendly photo gets more bookings.',`<div class="as-photo"><img src="${a.img}" alt=""><label class="btn-line sm"><input type="file" accept="image/*" id="asPhoto" hidden>${c.photo?'Change':'Upload photo'}</label>${c.photo?'<button class="ulink" id="asPhotoRm">Remove</button>':''}</div>`)}
       ${row('Headline','Leave empty to use your role and degree.',`<input class="ain" id="asHead" maxlength="120" placeholder="${esc(a.headline)}" value="${esc(c.headline)}"><div class="as-cc"><span id="hdN">${c.headline.length}</span>/120</div>`)}
@@ -2690,7 +2728,7 @@ function AlumSettings(){
       <section class="ah">
         <div class="ah-photo"><img src="${a.img}" alt=""><label class="ah-cam" title="Change photo" aria-label="Change photo"><input type="file" accept="image/*" id="asPhotoH" hidden>${HI.cam}</label></div>
         <div class="ah-main"><small class="ah-k">Your alum profile</small><h1>${esc(u.name)}</h1><p>${esc(a.role)} at ${esc(a.co)} · ${esc(a.course)}’${String(a.yr).padStart(2,'0')}, ${esc(a.uni)}</p>
-          <div class="ah-chips"><span class="g">${HI.ok}<b>Verified</b> alum</span>${ob.recheck?'<span class="w"><b>Role</b> re-checking</span>':''}<span>${HI.star}<b>${mo.rating||'New'}</b>${mo.rating?' rating':''}</span><span>${HI.vid}<b>${mo.done}</b> call${mo.done===1?'':'s'} done</span></div></div>
+          <div class="ah-chips"><span class="g">${HI.ok}<b>Verified</b> alum</span>${(()=>{const o=u.onb,n=[o.role,o.edu,...o.past,...o.edu2].filter(x=>x.v==='review').length;return n?`<span class="w"><b>${n}</b> under verification</span>`:''})()}<span>${HI.star}<b>${mo.rating||'New'}</b>${mo.rating?' rating':''}</span><span>${HI.vid}<b>${mo.done}</b> call${mo.done===1?'':'s'} done</span></div></div>
         <div class="ah-side"><div class="ah-live ${c.paused?'off':''}"><span><b>${c.paused?'Paused':'Live'}</b><small>${c.paused?'Hidden from Browse':'Accepting bookings'}</small></span><button class="sw ${c.paused?'':'on'}" id="asPause" role="switch" aria-checked="${!c.paused}" aria-label="Accepting bookings"><span></span></button></div>
           <div class="ah-links"><button class="yd-ol" id="asPrev">${HI.eye} Preview card</button><a class="yd-cta" href="#/alumni/${a.id}">View public profile ${HI.arr}</a></div></div>
       </section>
@@ -2748,11 +2786,22 @@ function AlumSettings(){
     all('[data-w]',el=>{const f=el.dataset.w,h=()=>{ob.role[f]=el.value;soft()};el.oninput=h;el.onchange=()=>{h();if(f==='title'||f==='co')setTimeout(()=>{if(document.contains(el))draw()},0)}});
     all('[data-wf]',b=>b.onclick=()=>ch(()=>{ob.role.field=b.dataset.wf}));
     const wc=q('#wCur');if(wc)wc.onchange=()=>ch(()=>{ob.role.cur=wc.checked});
-    all('[data-pl]',el=>{const [k,i,f]=el.dataset.pl.split('|'),h=()=>{ob[k][+i][f]=el.value;soft()};el.oninput=h;el.onchange=h});
+    all('[data-pl]',el=>{const [k,i,f]=el.dataset.pl.split('|'),h=()=>{ob[k][+i][f]=el.value;soft()};el.oninput=h;el.onchange=()=>{h();setTimeout(()=>{if(document.contains(el))draw()},0)}});
+    all('[data-e2]',el=>{const f=el.dataset.e2,h=()=>{ob.edu[f]=el.value;soft()};el.oninput=h;el.onchange=()=>{h();setTimeout(()=>{if(document.contains(el))draw()},0)}});
+    all('[data-em2]',b=>b.onclick=()=>ch(()=>{ob.edu.mode=b.dataset.em2}));
+    all('[data-pwant]',b=>b.onclick=()=>{ent(b.dataset.pwant)._want=true;draw()});
+    all('[data-pdoc]',b=>b.onclick=()=>{const [k1,k2,d]=b.dataset.pdoc.split('|');const k=d==null?k1:k1+'|'+k2,dd=d==null?k2:d;const e=ent(k);if(e.proof)e.proof.doc=dd;else e._doc=dd;draw()});
+    all('[data-pfile]',inp=>inp.onchange=()=>{const k=inp.dataset.pfile,f=inp.files[0];if(!f)return;
+      if(!/\.(pdf|jpe?g|png)$/i.test(f.name)){toast('Please upload a PDF, JPG or PNG');return}
+      if(f.size>5*1048576){toast('That file is over 5 MB');return}
+      const e=ent(k),docs=isWork(k)?PROOF_W:PROOF_E;const fsz=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+      ch(()=>{e.proof={doc:e._doc||docs[0],name:f.name,size:fsz(f.size)}})});
+    all('[data-prmf]',b=>b.onclick=()=>ch(()=>{delete ent(b.dataset.prmf).proof}));
+    all('[data-papprove]',b=>b.onclick=()=>{const k=b.dataset.papprove;ent(k).v='verified';const bs=baseOf(k);if(bs)bs.v='verified';saveUser();syncAlumni();draw();toast('Marked verified (demo)')});
     all('[data-prm]',b=>b.onclick=()=>ch(()=>{const [k,i]=b.dataset.prm.split('|');ob[k].splice(+i,1)}));
-    all('[data-padd]',b=>b.onclick=()=>{const k=b.dataset.padd;ch(()=>{ob[k].push(k==='past'?{title:'',co:'',from:'',to:''}:{course:'',uni:'',yr:''})});const L=document.querySelectorAll('.wi');const f=L[L.length-1]&&L[L.length-1].querySelector('.ain');if(f)f.focus()});
+    all('[data-padd]',b=>b.onclick=()=>{const k=b.dataset.padd,_k=Math.random().toString(36).slice(2,9);ch(()=>{ob[k].push(k==='past'?{title:'',co:'',from:'',to:'',_k,v:'none'}:{course:'',uni:'',yr:'',_k,v:'none'})});const L=document.querySelectorAll('.wi');const f=L[L.length-1]&&L[L.length-1].querySelector('.ain');if(f)f.focus()});
     q('#asReset').onclick=()=>{c=JSON.parse(JSON.stringify(u.alum));ob=JSON.parse(JSON.stringify(u.onb));ob.past=ob.past||[];ob.edu2=ob.edu2||[];c.price=clampP(c.price);pmsg='';dirty=false;draw()};
-    q('#asSave').onclick=()=>{if(!valid())return;const rc=roleChanged();ob.role.title=ob.role.title.trim();ob.role.co=ob.role.co.trim();if(rc){ob.recheck=true;toast('Saved · we’ve emailed you to upload new proof of work')}u.onb=JSON.parse(JSON.stringify(ob));u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
+    q('#asSave').onclick=()=>{if(!valid())return;let nrev=0;pkeys().forEach(k=>{const e=ent(k);if(changed(k)||(e._want&&e.proof)){e.v='review';e.sub=Date.now();nrev++}else if(!e.proof||e.v!=='review')delete e.proof;delete e._want;delete e._doc;SIG[kind(k)].forEach(f=>{if(typeof e[f]==='string')e[f]=e[f].trim()})});u.onb=JSON.parse(JSON.stringify(ob));u.alum=JSON.parse(JSON.stringify(c));saveUser();syncAlumni();dirty=false;draw();toast(nrev?`Saved · ${nrev} item${nrev>1?'s':''} sent for verification`:c.paused?'Saved · bookings paused':'Saved · learners see your changes now')};
   };
   draw();
 }
