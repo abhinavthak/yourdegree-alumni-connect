@@ -1897,34 +1897,44 @@ body.obx-on #app{padding:0}
   .obx-cta{height:48px;padding:0 24px}
 }
 
-/* homepage · alumni distribution */
+/* homepage · who you can talk to */
 .dist{padding-top:72px}
-.dist-h p{margin:8px 0 28px;color:#6b6e75;font-size:16px}
-.dist-g{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.dist-c{border:1px solid #e5e7eb;border-radius:20px;padding:24px 24px 16px;background:#fff}
-.dist-ch{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.dist-ch h3{margin:0;font-size:18px;font-weight:600;color:#1a202c}
-.dist-ch span{font-size:13.5px;color:#6b6e75}
-.dist-r{display:grid;grid-template-columns:32px 132px 1fr 72px;align-items:center;gap:12px;width:100%;padding:8px;margin:0 -8px;width:calc(100% + 16px);border-radius:12px;text-align:left;cursor:pointer}
-.dist-r:hover,.dist-r:focus-visible{background:#f7f7f8;outline:0}
-.dist-r img{width:32px;height:32px;object-fit:contain}
-.dist-l{font-size:15px;color:#1a202c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dist-t{height:10px;display:block;background:#f2f2f3;border-radius:0 4px 4px 0}
-.dist-t i{display:block;height:100%;background:#1a202c;border-radius:0 4px 4px 0;transition:width .5s ease}
-.dist-r:hover .dist-t i{background:#000}
-.dist-v{text-align:right;font-size:15px;color:#1a202c;white-space:nowrap}
-.dist-v small{color:#6b6e75;font-size:13px;margin-left:2px}
-.dist-none{margin:12px 0 4px;padding-top:12px;border-top:1px solid #eef0f2;font-size:13px;line-height:19px;color:#6b6e75}
-.dist-tip{position:fixed;z-index:60;pointer-events:none;background:#1a202c;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);min-width:150px}
-.dist-tip b{display:block;font-size:14px}.dist-tip span{display:block}.dist-tip small{display:block;color:#b8bac0;margin-top:2px}
+.dt2-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.dt2-top p{margin:8px 0 0;color:#4a5568;font-size:16px}.dt2-top p b{color:#1a202c;font-weight:600}
+.dt2-seg{display:flex;background:#f2f2f2;border-radius:999px;padding:4px;flex:none}
+.dt2-seg button{height:40px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:500;color:#4a5568}
+.dt2-seg button.on{background:#fff;color:#1a202c;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.03),0 4px 12px rgba(0,0,0,.08)}
+.dt2-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;animation:obxIn .3s ease both}
+.dt2{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:18px;border-radius:24px;background:#f7f7f8;border:1px solid #ececee;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;min-width:0}
+.dt2:hover{background:#fff;transform:translateY(-3px);box-shadow:0 12px 28px rgba(26,32,44,.10)}
+.dt2-h{display:flex;align-items:flex-start;justify-content:space-between;width:100%;margin-bottom:16px}
+.dt2-h>img{width:56px;height:56px;object-fit:contain}
+.dt2-av{display:flex;align-items:center;flex:none;padding-left:8px}
+.dt2-av img{flex:none;min-width:28px;width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:top;background:#dfe1e6;border:2px solid #f7f7f8;margin-left:-8px}
+.dt2:hover .dt2-av img{border-color:#fff}
+.dt2-av em{font-style:normal;margin-left:-8px;height:28px;min-width:28px;padding:0 6px;border-radius:14px;background:#1a202c;color:#fff;font-size:11.5px;font-weight:600;display:grid;place-items:center;border:2px solid #f7f7f8}
+.dt2-n{font-size:17px;font-weight:600;color:#1a202c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dt2-c{display:flex;align-items:baseline;gap:4px;width:100%;margin:4px 0 12px;font-size:14px;color:#4a5568}
+.dt2-c strong{font-family:var(--disp);font-size:26px;font-weight:700;color:#1a202c;letter-spacing:-.4px;margin-right:2px}
+.dt2-c small{margin-left:auto;font-size:13px;color:#6b6e75}
+.dt2-m{display:block;width:100%;height:6px;border-radius:3px;background:#e6e7ea;overflow:hidden}
+.dt2-m i{display:block;height:100%;background:#1a202c;border-radius:0 3px 3px 0}
+.dt2-none{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;font-size:13.5px;color:#6b6e75}
+.dt2-none span{margin-right:4px}
+.dt2-none em{font-style:normal;padding:5px 12px;border-radius:999px;border:1px dashed #d0d2d7;color:#6b6e75}
+@media (max-width:1100px){.dt2-grid{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:860px){
-  .dist{padding-top:48px}.dist-h p{font-size:14.5px;margin-bottom:20px}
-  .dist-g{grid-template-columns:1fr;gap:16px}
-  .dist-c{padding:18px 16px 12px;border-radius:18px}
-  .dist-ch{flex-direction:column;gap:2px}
-  .dist-r{grid-template-columns:28px 120px 1fr 54px;gap:8px}
-  .dist-r img{width:28px;height:28px}.dist-l{font-size:14px}.dist-v{font-size:14px}.dist-v small{font-size:12px}
-  .dist-tip{display:none}
+  .dist{padding-top:48px}
+  .dt2-top{flex-direction:column;align-items:stretch;gap:16px;margin-bottom:20px}
+  .dt2-top p{font-size:14.5px;text-align:center}
+  .dt2-seg button{flex:1;height:40px;padding:0 10px;font-size:14.5px}
+  .dt2-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 12px;scrollbar-width:none}
+  .dt2-grid::-webkit-scrollbar{display:none}
+  .dt2{flex:none;width:168px;padding:14px;border-radius:20px;scroll-snap-align:start}
+  .dt2:hover{transform:none;box-shadow:none}
+  .dt2-h{margin-bottom:12px}.dt2-h>img{width:44px;height:44px}
+  .dt2-av img{width:24px;height:24px;min-width:24px}.dt2-av em{height:24px;min-width:24px;font-size:10.5px}
+  .dt2-n{font-size:15.5px}.dt2-c strong{font-size:22px}.dt2-c{font-size:13px}
 }
 </style>
 </head>
@@ -2168,12 +2178,17 @@ const FAQS=[
  ['How do I join my call?','Once you book, we send the call details to your phone and email. You can also add the call to your calendar and see it any time under My Booking.'],
  ['What can I ask?','Anything about the programme: fees, exams, live classes, faculty, placements, recognition, or balancing work and study. Each profile lists the topics that alum can help with.']
 ];
-function distCard(t,sub,rows,kind){
-  const tot=rows.reduce((n,r)=>n+r[3],0)||1, live=rows.filter(r=>r[3]>0).sort((a,b)=>b[3]-a[3]), none=rows.filter(r=>!r[3]), mx=Math.max(1,...live.map(r=>r[3]));
-  return `<div class="dist-c"><div class="dist-ch"><h3>${t}</h3><span>${sub}</span></div>
-    <div class="dist-rows" role="list">${live.map(r=>{const pc=Math.round(r[3]/tot*100);return `<button class="dist-r" role="listitem" data-dk="${kind}" data-dv="${esc(r[0])}" data-tip="${esc(r[1])}|${r[3]}|${pc}" aria-label="${esc(r[1])}: ${r[3]} alumni, ${pc}%. Show them">
-      <img src="${r[2]}" alt=""><span class="dist-l">${esc(r[1])}</span><span class="dist-t"><i style="width:${Math.max(4,r[3]/mx*100)}%"></i></span><span class="dist-v"><b>${r[3]}</b> <small>${pc}%</small></span></button>`}).join('')}</div>
-    ${none.length?`<p class="dist-none">No alumni yet in ${none.map(r=>esc(r[1])).join(', ')}</p>`:''}</div>`}
+function distData(kind){
+  const rows=kind==='field'?FIELDS.map(f=>[f[0],f[1],`img/job-${f[0]}.png`]):Object.values(COURSES).flat().map(c=>[c[0],c[0],`img/deg-${c[2]}.png`]);
+  return rows.map(r=>({k:r[0],n:r[1],img:r[2],L:A.filter(a=>(kind==='field'?a.field:a.course)===r[0])}))}
+function distBody(kind){
+  const D=distData(kind),tot=A.length||1,live=D.filter(d=>d.L.length).sort((a,b)=>b.L.length-a.L.length),none=D.filter(d=>!d.L.length),mx=Math.max(1,...live.map(d=>d.L.length));
+  return `<div class="dt2-grid">${live.map((d,i)=>{const c=d.L.length,pc=Math.round(c/tot*100);return `<button class="dt2 ${i===0?'top':''}" data-dk="${kind}" data-dv="${esc(d.k)}" aria-label="${esc(d.n)}: ${c} alumni, ${pc}% of all. Show them">
+      <div class="dt2-h"><img src="${d.img}" alt=""><span class="dt2-av">${d.L.slice(0,3).map(a=>`<img src="${a.img}" alt="">`).join('')}${c>3?`<em>+${c-3}</em>`:''}</span></div>
+      <b class="dt2-n">${esc(d.n)}</b>
+      <span class="dt2-c"><strong>${c}</strong> ${c===1?'alum':'alumni'}<small>${pc}%</small></span>
+      <span class="dt2-m"><i style="width:${Math.max(6,c/mx*100)}%"></i></span></button>`}).join('')}</div>
+    ${none.length?`<div class="dt2-none"><span>Coming soon</span>${none.map(d=>`<em>${esc(d.n)}</em>`).join('')}</div>`:''}`}
 function Home(){
   const rec=filtered(blankF(),'').slice(0,8);
   $('#app').innerHTML=`
@@ -2203,10 +2218,10 @@ function Home(){
       <div class="below">${arrows('jf')}</div>
     </section>
     <section class="block dist" aria-labelledby="distH">
-      <div class="dist-h"><h2 class="h2" id="distH">Who you can talk to</h2><p>${A.length} verified alumni, by what they do today and the degree they studied. Tap a bar to see them.</p></div>
-      <div class="dist-g">${distCard('By profession','What alumni do today',FIELDS.map(f=>[f[0],f[1],`img/job-${f[0]}.png`,A.filter(a=>a.field===f[0]).length]),'field')}
-      ${distCard('By degree','The course they studied',Object.values(COURSES).flat().map(c=>[c[0],c[0],`img/deg-${c[2]}.png`,A.filter(a=>a.course===c[0]).length]),'course')}</div>
-      <div class="dist-tip" id="distTip" role="tooltip" hidden></div>
+      <div class="dt2-top"><div><h2 class="h2" id="distH">Who you can talk to</h2>
+        <p><b>${A.length} verified alumni</b> across ${distData('field').filter(d=>d.L.length).length} professions and ${distData('course').filter(d=>d.L.length).length} degrees</p></div>
+        <div class="dt2-seg" role="tablist" aria-label="Group alumni by"><button role="tab" class="${(S.dk||'field')==='field'?'on':''}" data-dseg="field">By profession</button><button role="tab" class="${S.dk==='course'?'on':''}" data-dseg="course">By degree</button></div></div>
+      <div id="distBody">${distBody(S.dk||'field')}</div>
     </section>
     <section class="block" style="padding:94px 0 90px">
       <div class="rowhead rh-rec" style="margin-top:20px"><h2 class="h2">Recommended to meet</h2><div style="display:flex;gap:22px;align-items:center">${arrows('rc')}<a class="ulink" href="#/browse">See All</a></div></div>
@@ -2226,13 +2241,9 @@ function Home(){
   document.querySelectorAll('.deg[data-course]').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.courses=[b.dataset.course];S.q='';location.hash='#/browse'});
   document.querySelectorAll('.deg[data-field]').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.fields=[b.dataset.field];S.q='';location.hash='#/browse'});
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash='#/alumni/'+b.dataset.go);
-  {const tip=$('#distTip');
-   document.querySelectorAll('.dist-r').forEach(b=>{
-    b.onclick=()=>{S.f=blankF();if(b.dataset.dk==='field')S.f.fields=[b.dataset.dv];else S.f.courses=[b.dataset.dv];S.q='';location.hash='#/browse'};
-    const show=e=>{const [n,c,pc]=b.dataset.tip.split('|');tip.innerHTML=`<b>${n}</b><span>${c} alumni · ${pc}% of all</span><small>Click to see them</small>`;tip.hidden=false;
-      const r=b.getBoundingClientRect(),x=e&&e.clientX?e.clientX:r.left+r.width/2;tip.style.left=Math.min(innerWidth-tip.offsetWidth-12,Math.max(12,x-tip.offsetWidth/2))+'px';tip.style.top=(r.top-tip.offsetHeight-8)+'px'};
-    b.onmousemove=show;b.onfocus=()=>show();b.onmouseleave=b.onblur=()=>{tip.hidden=true}});
-   addEventListener('scroll',()=>{if(tip)tip.hidden=true},{passive:true,once:true})}
+  {const wireD=()=>document.querySelectorAll('.dt2').forEach(b=>b.onclick=()=>{S.f=blankF();if(b.dataset.dk==='field')S.f.fields=[b.dataset.dv];else S.f.courses=[b.dataset.dv];S.q='';location.hash='#/browse'});
+   document.querySelectorAll('[data-dseg]').forEach(b=>b.onclick=()=>{S.dk=b.dataset.dseg;document.querySelectorAll('[data-dseg]').forEach(x=>x.classList.toggle('on',x===b));$('#distBody').innerHTML=distBody(S.dk);wireD()});
+   wireD()}
   wireArrows();
 }
 function arrows(id){return `<div class="arrows" data-for="${id}"><button data-d="-1" aria-label="Previous">${I.l}</button><button data-d="1" aria-label="Next">${I.r}</button></div>`}
