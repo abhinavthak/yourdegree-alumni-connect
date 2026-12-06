@@ -1936,6 +1936,15 @@ body.obx-on #app{padding:0}
   .dt2-av img{width:24px;height:24px;min-width:24px}.dt2-av em{height:24px;min-width:24px;font-size:10.5px}
   .dt2-n{font-size:15.5px}.dt2-c strong{font-size:22px}.dt2-c{font-size:13px}
 }
+
+/* simpler tiles (user pick): icon, name, count, faces — centred like Browse-by-degree tiles */
+.dt2s{align-items:center;text-align:center;padding:22px 14px 18px}
+.dt2s .dt2-ic{height:72px;max-width:96px;object-fit:contain;margin-bottom:14px;transition:transform .2s}
+.dt2s:hover .dt2-ic{transform:scale(1.06)}
+.dt2s .dt2-n{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.dt2s .dt2-k{font-size:14px;color:#4a5568;margin:2px 0 12px}
+.dt2s .dt2-av{padding-left:8px}
+@media (max-width:860px){.dt2s{width:150px;padding:18px 12px 14px}.dt2s .dt2-ic{height:60px;margin-bottom:10px}.dt2s .dt2-n{font-size:16px}.dt2s .dt2-k{font-size:13px;margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -2182,12 +2191,10 @@ function distData(kind){
   const rows=kind==='field'?FIELDS.map(f=>[f[0],f[1],`img/job-${f[0]}.png`]):Object.values(COURSES).flat().map(c=>[c[0],c[0],`img/deg-${c[2]}.png`]);
   return rows.map(r=>({k:r[0],n:r[1],img:r[2],L:A.filter(a=>(kind==='field'?a.field:a.course)===r[0])}))}
 function distBody(kind){
-  const D=distData(kind),tot=A.length||1,live=D.filter(d=>d.L.length).sort((a,b)=>b.L.length-a.L.length),none=D.filter(d=>!d.L.length),mx=Math.max(1,...live.map(d=>d.L.length));
-  return `<div class="dt2-grid">${live.map((d,i)=>{const c=d.L.length,pc=Math.round(c/tot*100);return `<button class="dt2 ${i===0?'top':''}" data-dk="${kind}" data-dv="${esc(d.k)}" aria-label="${esc(d.n)}: ${c} alumni, ${pc}% of all. Show them">
-      <div class="dt2-h"><img src="${d.img}" alt=""><span class="dt2-av">${d.L.slice(0,3).map(a=>`<img src="${a.img}" alt="">`).join('')}${c>3?`<em>+${c-3}</em>`:''}</span></div>
-      <b class="dt2-n">${esc(d.n)}</b>
-      <span class="dt2-c"><strong>${c}</strong> ${c===1?'alum':'alumni'}<small>${pc}%</small></span>
-      <span class="dt2-m"><i style="width:${Math.max(6,c/mx*100)}%"></i></span></button>`}).join('')}</div>
+  const D=distData(kind),live=D.filter(d=>d.L.length).sort((a,b)=>b.L.length-a.L.length),none=D.filter(d=>!d.L.length);
+  return `<div class="dt2-grid">${live.map(d=>{const c=d.L.length;return `<button class="dt2 dt2s" data-dk="${kind}" data-dv="${esc(d.k)}" aria-label="${esc(d.n)}: ${c} ${c===1?'alum':'alumni'}. Show them">
+      <img class="dt2-ic" src="${d.img}" alt=""><b class="dt2-n">${esc(d.n)}</b><span class="dt2-k">${c} ${c===1?'alum':'alumni'}</span>
+      <span class="dt2-av">${d.L.slice(0,3).map(a=>`<img src="${a.img}" alt="">`).join('')}${c>3?`<em>+${c-3}</em>`:''}</span></button>`}).join('')}</div>
     ${none.length?`<div class="dt2-none"><span>Coming soon</span>${none.map(d=>`<em>${esc(d.n)}</em>`).join('')}</div>`:''}`}
 function Home(){
   const rec=filtered(blankF(),'').slice(0,8);
