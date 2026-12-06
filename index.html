@@ -2922,7 +2922,7 @@ function Onboarding(){
   if(!u){location.hash='#/';setTimeout(()=>openAuth({role:'alum'}),50);return}
   if(u.role!=='alum'){location.hash='#/';return}
   if(!u.onb){u.onb=blankOnb();saveUser()}
-  const O=u.onb; O.past=O.past||[]; O.edu2=O.edu2||[]; let edK=null, edI=-1, dir=1;
+  const O=u.onb; O.past=O.past||[]; O.edu2=O.edu2||[]; let edK=null, edI=-1, dir=1, lastW=null;
   if(O.status){document.body.classList.remove('obx-on');return obStatus(u)}
   if(typeof O.i!=='number') O.i=0;
   const fsz=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
@@ -3000,18 +3000,18 @@ function Onboarding(){
         <div><span>${OBI.live}</span><p><b>Go live</b>Learners can find and book a call with you.</p></div></div></div>
       <label class="ob-chk big obx-decl"><input type="checkbox" id="obDecl" ${O.decl?'checked':''}> I confirm these details are true and the documents are mine</label>`}
   }};
-  const ph=OB_PH[cur()];
-  const segFill=n=>{if(ph>n)return 100;if(ph<n)return 0;const L=OB_SCR.filter(x=>OB_PH[x]===n);return Math.round(L.indexOf(cur())/L.length*100)};
+  const segFill=n=>{const ph=OB_PH[cur()];if(ph>n)return 100;if(ph<n)return 0;const L=OB_SCR.filter(x=>OB_PH[x]===n);return Math.round((L.indexOf(cur())+1)/L.length*100)};
   const draw=()=>{
     document.body.classList.add('obx-on');
     const c=cur(),last=c==='review',intro=c==='intro';
     $('#app').innerHTML=`<div class="obx">
       <div class="obx-top"><a class="obx-logo" href="#/"><img src="img/yourdegree-logo.svg" alt="YourDegree"></a><div><button class="obx-pill" id="obQ">Questions?</button>${intro?'':'<button class="obx-pill" id="obSave">Save &amp; exit</button>'}</div></div>
       <div class="obx-body ${['intro','s1','s2','s3'].includes(c)?'wide':''} ${dir<0?'back':''}">${screen()}</div>
-      <div class="obx-foot">${intro?'':`<div class="obx-prog">${[1,2,3].map(n=>`<i><b style="width:${segFill(n)}%"></b></i>`).join('')}</div>`}
+      <div class="obx-foot">${intro?'':`<div class="obx-prog">${[1,2,3].map(n=>`<i><b data-w="${segFill(n)}" style="width:${lastW?lastW[n-1]:segFill(n)}%"></b></i>`).join('')}</div>`}
         <div class="obx-fr">${intro?'<span></span>':'<button class="obx-back" id="obBack">Back</button>'}
         <button class="${intro||last?'obx-cta red':'obx-cta'}" id="obNext" ${valid()?'':'disabled'}>${intro?'Get started':last?'Submit for verification':c==='past'&&!O.past.length||c==='edu2'&&!O.edu2.length?'Skip':'Next'}</button></div></div>
     </div>`;
+    const bars=[...document.querySelectorAll('.obx-prog b')];requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(b=>b.style.width=b.dataset.w+'%')));lastW=bars.length?bars.map(b=>+b.dataset.w):null;
     wire();
   };
   const go=d=>{edK=null;edI=-1;dir=d;O.i=Math.max(0,Math.min(OB_SCR.length-1,O.i+d));persistO();draw();scrollTo(0,0)};
