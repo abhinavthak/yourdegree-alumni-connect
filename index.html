@@ -2055,6 +2055,11 @@ body.adm-on{background:#f7f7f8}
 input.adm-in{flex:0 1 360px}
 .adm-cnt{margin-left:auto;font-size:13.5px;color:#6b6e75}
 .adm-pg{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid #ececee;font-size:13.5px;color:#6b6e75}.adm-pg div{display:flex;gap:8px}.adm-pg .btn-line{height:36px;padding:0 14px;font-size:13.5px}
+  .adm-set{margin-bottom:18px}.adm-sub{color:#6b6e75;font-size:14px;margin:0 0 16px;max-width:620px}.adm-cr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.adm-cr label{font-weight:600;font-size:14.5px}.adm-cr small{color:#6b6e75;font-size:12.5px}
+  .adm-pct{display:flex;align-items:center;gap:8px}.adm-pct input{width:72px;height:40px;border:1px solid #dfe1e6;border-radius:10px;text-align:center;font:inherit;font-size:16px}.adm-pct .adm-btn{width:40px;height:40px;padding:0;font-size:18px}
+  .adm-ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}.adm-ex>div{background:#f7f7f8;border-radius:12px;padding:12px 14px}.adm-ex span{display:block;font-size:12.5px;color:#6b6e75}.adm-ex b{font-size:18px}.adm-ex small{grid-column:1/-1;color:#6b6e75;font-size:12.5px}
+  .adm-sbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}.adm-hint{font-size:13px;color:#6b6e75;margin:8px 0 14px}.adm-hint.err{color:#b42318}.adm-pm .adm-mh img.av{width:44px;height:44px;border-radius:50%;object-fit:cover}.adm-pm select.adm-in{width:100%;height:44px}
+  @media (max-width:860px){.adm-ex{grid-template-columns:1fr 1fr}}
   .adm-st.live{background:#fdecec;color:#b42318;font-weight:600}.adm-btn.join{background:#c22424;color:#fff;border-color:#c22424}.adm-t td .nw{white-space:nowrap}
 .adm-empty{background:#fff;border:1px dashed #d0d2d7;border-radius:18px;padding:40px;text-align:center;color:#6b6e75}.adm-empty.in{border:0;border-radius:0}
 .adm-m{width:560px;max-width:100%;position:relative}
@@ -2273,7 +2278,7 @@ const GST=0.18, r2=n=>Math.round(n*100)/100, rp2=n=>'₹'+n.toLocaleString('en-I
 /* prices are GST-inclusive; split them so tax shows on its own line and the lines add up exactly */
 function taxSplit(full,total){const fee=r2(full/(1+GST)),net=r2(total/(1+GST));return {fee,off:r2(fee-net),gst:r2(total-net)}}
 /* YourDegree keeps a fixed commission on the session fee (excl. GST); GST is collected from the learner and paid to the government */
-const COMM=0.20, COMM_PCT=Math.round(COMM*100);
+let COMM=(()=>{try{const v=JSON.parse(localStorage.getItem('yd-ac-admin')||'null');return v&&typeof v.comm==='number'?v.comm:0.20}catch(e){return 0.20}})(), COMM_PCT=Math.round(COMM*100);
 const exGst=p=>r2(p/(1+GST)), commOf=p=>r2(exGst(p)*COMM), earnOf=p=>r2(exGst(p)-commOf(p));
 const priceFor = (a,dur)=>Math.round(a.price*dur/15);
 const today = (()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
@@ -3352,6 +3357,8 @@ function obStatus(u){
 const LSAD='yd-ac-admin';
 const ADM=JSON.parse(localStorage.getItem(LSAD)||'null')||{dec:{},paid:{}};
 const saveAdm=()=>localStorage.setItem(LSAD,JSON.stringify(ADM));
+ADM.prices=ADM.prices||{};ADM.log=ADM.log||[];
+Object.entries(ADM.prices).forEach(([id,pr])=>{const a=A.find(x=>x.id===id);if(a)a.price=pr});
 const ADI={
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
   ver:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
@@ -3362,6 +3369,7 @@ const ADI={
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 14 5-5 5 5"/></svg>',
+  set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
   dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>'
 };
 function admRng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -3407,17 +3415,17 @@ function admPayouts(){
 const admKey=id=>{const d=String(id).replace(/\D/g,'');if(d.length>=4)return d;let h=7;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))%9000;return String(1000+h)};
 const admInvNo=p=>invNo(p.id.split('-').slice(0,2).join('-'),admKey(p.aid));
 function Admin(tab){
-  tab=['overview','verify','alumni','bookings','payouts'].includes(tab)?tab:'overview';
+  tab=['overview','verify','alumni','bookings','payouts','settings'].includes(tab)?tab:'overview';
   document.body.classList.add('adm-on');
   const apps=admApps(),pend=apps.filter(a=>a.st==='pending');
-  const NAV=[['overview','Overview',ADI.home],['verify','Verifications',ADI.ver,pend.length],['alumni','Alumni',ADI.alum],['bookings','Bookings',ADI.book],['payouts','Payouts',ADI.pay]];
-  const T={overview:'Overview',verify:'Verifications',alumni:'Alumni',bookings:'Bookings',payouts:'Payouts'}[tab];
+  const NAV=[['overview','Overview',ADI.home],['verify','Verifications',ADI.ver,pend.length],['alumni','Alumni',ADI.alum],['bookings','Bookings',ADI.book],['payouts','Payouts',ADI.pay],['settings','Settings',ADI.set]];
+  const T={overview:'Overview',verify:'Verifications',alumni:'Alumni',bookings:'Bookings',payouts:'Payouts',settings:'Settings'}[tab];
   $('#app').innerHTML=`<div class="adm">
     <aside class="adm-side"><a class="adm-logo" href="#/"><img src="img/yourdegree-logo.svg" alt="YourDegree"><span>Alumni Connect<small>Admin</small></span></a>
       <nav>${NAV.map(n=>`<a href="#/admin/${n[0]}" class="${tab===n[0]?'on':''}">${n[2]}<span>${n[1]}</span>${n[3]?`<em>${n[3]}</em>`:''}</a>`).join('')}</nav>
       <a class="adm-exit" href="#/">${ADI.back}Back to site</a></aside>
     <main class="adm-main"><header class="adm-top"><div><h1>${T}</h1><p>${admFmt(today)} ${today.getFullYear()} · <span class="adm-demo">Demo data</span></p></div></header>
-      <div id="admBody">${({overview:admOverview,verify:admVerify,alumni:admAlumni,bookings:admBk,payouts:admPay})[tab]()}</div></main></div>`;
+      <div id="admBody">${({overview:admOverview,verify:admVerify,alumni:admAlumni,bookings:admBk,payouts:admPay,settings:admSet})[tab]()}</div></main></div>`;
   admWire(tab);
 }
 function admKpi(label,val,cur,prev,fmt){const d=prev?Math.round((cur-prev)/prev*100):0;
@@ -3501,9 +3509,9 @@ function admAlumni(){
   const rows=A.map(a=>{const L=B.filter(b=>b.aid===a.id),d=L.filter(b=>b.st==='completed');return {a,calls:d.length,gmv:d.reduce((n,b)=>n+b.paid,0),up:L.filter(b=>b.st==='upcoming').length}})
     .filter(r=>(!f||r.a.field===f)&&(!q||(r.a.name+' '+r.a.co+' '+r.a.course+' '+r.a.uni).toLowerCase().includes(q))).sort((x,y)=>y.gmv-x.gmv);
   return `<div class="adm-bar"><input class="adm-in" id="admQ" placeholder="Search name, company, degree" value="${esc(S.adq||'')}"><select class="adm-in" id="admF"><option value="">All professions</option>${FIELDS.map(x=>`<option value="${x[0]}" ${f===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><span class="adm-cnt">${rows.length} ${rows.length===1?'alum':'alumni'}</span></div>
-    <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Alum</th><th>Works at</th><th>Degree</th><th class="r">Price / 15 min</th><th class="r">Calls</th><th class="r">Rating</th><th class="r">Bookings value</th><th>Status</th></tr></thead><tbody>
+    <div class="adm-card flush"><table class="adm-t"><thead><tr><th>Alum</th><th>Works at</th><th>Degree</th><th class="r">Price / 15 min</th><th class="r">Calls</th><th class="r">Rating</th><th class="r">Bookings value</th><th>Status</th><th></th></tr></thead><tbody>
     ${rows.map(r=>`<tr class="click" data-alum="${r.a.id}"><td><span class="adm-who"><img src="${r.a.img}" alt=""><span><b>${esc(r.a.name)}</b><small>${(FIELDS.find(x=>x[0]===r.a.field)||[0,''])[1]}</small></span></span></td><td>${esc(r.a.role)}<small>${esc(r.a.co)}</small></td><td>${esc(r.a.course)}<small>${esc(r.a.uni)}</small></td>
-      <td class="r">${rupee(r.a.price)}</td><td class="r">${r.calls}${r.up?`<small>${r.up} upcoming</small>`:''}</td><td class="r">${r.a.rating?r.a.rating+' ★':'New'}</td><td class="r">${rupee(r.gmv)}</td><td><span class="adm-st ok">Live</span></td></tr>`).join('')}</tbody></table>${rows.length?'':`<div class="adm-empty in">No alumni match ${q?`“${esc(S.adq)}”`:'this filter'}. Try a different name, company or degree.</div>`}</div>`}
+      <td class="r">${rupee(r.a.price)}</td><td class="r">${r.calls}${r.up?`<small>${r.up} upcoming</small>`:''}</td><td class="r">${r.a.rating?r.a.rating+' ★':'New'}</td><td class="r">${rupee(r.gmv)}</td><td><span class="adm-st ok">Live</span>${ADM.prices[r.a.id]?'<small>Price set by admin</small>':''}</td><td class="r"><button class="adm-btn" data-eprice="${r.a.id}">Edit price</button></td></tr>`).join('')}</tbody></table>${rows.length?'':`<div class="adm-empty in">No alumni match ${q?`“${esc(S.adq)}”`:'this filter'}. Try a different name, company or degree.</div>`}</div>`}
 const ADM_BST={completed:['Completed','ok'],upcoming:['Upcoming','mu'],cancelled:['Cancelled','mu'],no_show:['No-show','wip'],refunded:['Refunded','bad']};
 function admBk(){
   const B=admBookings(),f=S.adb||'all',q=(S.adq2||'').toLowerCase(),pg=S.adp||1,PER=15;
@@ -3529,6 +3537,31 @@ function admPay(){
     ${L.slice(0,40).map(p=>`<tr><td><b class="mono">${p.id.split('-').slice(0,2).join('-')}</b></td><td>${esc(p.alum)}</td><td>Mon, ${admFmt(p.pay)}</td><td class="r">${p.calls}</td><td class="r"><b>${rupee(p.amt)}</b></td>
       <td><span class="adm-st ${p.st==='paid'?'ok':p.st==='hold'?'bad':'mu'}">${p.st==='paid'?'Paid':p.st==='hold'?'On hold · no UPI':'Scheduled'}</span></td><td><button class="adm-inv" data-inv="${p.id}">${ADI.doc}${admInvNo(p)}</button></td>${f==='paid'?'':`<td class="r">${p.st==='hold'?`<button class="adm-btn" data-remind="${esc(p.alum)}">Remind</button>`:`<button class="adm-btn" data-markpaid="${p.id}">Mark paid</button>`}</td>`}</tr>`).join('')}</tbody></table>
     ${L.length?'':'<div class="adm-empty in">Nothing here.</div>'}</div>`}
+function admSet(){
+  const pct=Math.round(COMM*100),ex=149,fee=exGst(ex);
+  return `<section class="adm-card adm-set"><div class="adm-ch"><h2>Commission</h2><span>Kept by YourDegree from each booking</span></div>
+    <p class="adm-sub">A fixed share of the session fee, excluding GST. A new rate applies to bookings made after you save. Bookings already made keep the rate they were made at.</p>
+    <div class="adm-cr"><label for="admComm">Commission rate</label><div class="adm-pct"><button class="adm-btn" id="cDn" aria-label="Lower by 1%">−</button><input id="admComm" inputmode="numeric" value="${pct}" aria-label="Commission rate in percent"><span>%</span><button class="adm-btn" id="cUp" aria-label="Raise by 1%">+</button></div><small>Allowed 0–50%</small></div>
+    <div class="adm-ex" id="admEx"></div>
+    <div class="adm-sbar"><button class="btn-dark" id="admCSave">Save commission</button><span class="adm-cnt">Alumni are emailed before a new rate starts</span></div></section>
+    <section class="adm-card adm-set"><div class="adm-ch"><h2>Change history</h2><span>Commission and alum price changes</span></div>
+    ${ADM.log.length?`<table class="adm-t sm"><thead><tr><th>When</th><th>Change</th><th>Reason</th></tr></thead><tbody>${ADM.log.slice().reverse().map(l=>`<tr><td class="nw">${admFmt(new Date(l.at))}</td><td>${esc(l.what)}</td><td>${esc(l.why||'–')}</td></tr>`).join('')}</tbody></table>`:'<div class="adm-empty in">No changes yet. Commission is 20%, the launch rate.</div>'}</section>`}
+function admExample(pct){const ex=149,fee=exGst(ex),cm=r2(fee*pct/100);return `<div><span>Learner pays</span><b>₹149.00</b></div><div><span>GST (18%)</span><b>${rp2(r2(ex-fee))}</b></div><div><span>YourDegree keeps</span><b>${rp2(cm)}</b></div><div><span>Alum earns</span><b>${rp2(r2(fee-cm))}</b></div><small>Example: a 15 min call at ₹149</small>`}
+function admPriceModal(id){
+  const a=A.find(x=>x.id===id);if(!a)return;let v=a.price;const PMIN=99,PMAX=499,PSTEP=10;
+  $('#modalRoot').innerHTML=`<div class="scrim" id="scrim"><div class="modal adm-m adm-pm" role="dialog" aria-label="Edit price"><button class="ax" id="ax" aria-label="Close">${I.x}</button>
+    <div class="adm-mh"><img src="${a.img}" alt="" class="av"><div><h3>Edit price · ${esc(a.name)}</h3><p>${esc(a.role)} at ${esc(a.co)} · now ${rupee(a.price)} per 15 min</p></div></div>
+    <div class="adm-mb"><h4>New price per 15 minutes</h4><div class="adm-pct"><button class="adm-btn" id="pmDn" aria-label="Lower by ₹${PSTEP}">−</button><span>₹</span><input id="pmV" inputmode="numeric" value="${v}" aria-label="New price"><button class="adm-btn" id="pmUp" aria-label="Raise by ₹${PSTEP}">+</button></div>
+    <p class="adm-hint" id="pmHint"></p>
+    <h4>Reason</h4><select id="pmWhy" class="adm-in"><option value="">Choose a reason</option><option>Alum asked us to change it</option><option>Price outside our guidelines for this degree</option><option>Correcting a mistake</option></select>
+    <p class="adm-hint">Applies to new bookings. Upcoming bookings keep the price the learner paid. ${esc(a.first)} is emailed about the change.</p></div>
+    <div class="adm-mf"><button class="btn-line" id="pmNo">Cancel</button><button class="btn-dark" id="pmYes" disabled>Save price</button></div></div></div>`;
+  document.body.style.overflow='hidden';
+  const inp=$('#pmV'),why=$('#pmWhy'),yes=$('#pmYes'),hint=$('#pmHint');
+  const upd=()=>{const n=+inp.value;const ok=n>=PMIN&&n<=PMAX;hint.textContent=ok?`Learners pay ${rupee(n)} for 15 min · ${a.first} earns ${rp2(earnOf(n))} after GST and ${COMM_PCT}% commission`:`Enter a price from ₹${PMIN} to ₹${PMAX}`;hint.classList.toggle('err',!ok);yes.disabled=!ok||n===a.price||!why.value};
+  inp.oninput=upd;why.onchange=upd;$('#pmDn').onclick=()=>{inp.value=Math.max(PMIN,(+inp.value||PMIN)-PSTEP);upd()};$('#pmUp').onclick=()=>{inp.value=Math.min(PMAX,(+inp.value||PMIN)+PSTEP);upd()};upd();
+  $('#ax').onclick=closeModal;$('#pmNo').onclick=closeModal;$('#scrim').onclick=e=>{if(e.target.id==='scrim')closeModal()};
+  yes.onclick=()=>{const n=+inp.value;ADM.log.push({at:Date.now(),what:`${a.name}: price ${rupee(a.price)} → ${rupee(n)} per 15 min`,why:why.value});ADM.prices[a.id]=n;a.price=n;saveAdm();closeModal();toast(`Price updated · ${a.first} notified`);Admin('alumni')}}
 function admWire(tab){
   const all=(x,f)=>document.querySelectorAll(x).forEach(f), re=()=>Admin(tab);
   const tip=$('#admTip');
@@ -3544,6 +3577,10 @@ function admWire(tab){
     openInvoice({no:admInvNo(p),date:p.pay,name:p.alum,phone:a.mine?a.id.replace(/\D/g,''):'98xxxx'+admKey(p.aid),email:'',upi:p.st==='hold'?'':(p.alum.split(' ')[0].toLowerCase()+'@okaxis'),from:fr,to,paid:p.st==='paid',amt:p.amt,lines:p.lines.sort((x,y)=>x.d-y.d)})});
   all('[data-ajoin]',b=>b.onclick=e=>{e.stopPropagation();toast(`Demo: opens booking ${b.dataset.ajoin}’s Google Meet as admin · join logged`)});
   all('[data-golive]',a=>a.onclick=()=>{S.adb='live';S.adp=1});
+  all('[data-eprice]',b=>b.onclick=e=>{e.stopPropagation();admPriceModal(b.dataset.eprice)});
+  const ci=$('#admComm');if(ci){const ex=$('#admEx'),cl=v=>Math.max(0,Math.min(50,Math.round(+v||0))),u=()=>{ex.innerHTML=admExample(cl(ci.value))};u();ci.oninput=u;
+    $('#cDn').onclick=()=>{ci.value=cl(ci.value)-1<0?0:cl(ci.value)-1;u()};$('#cUp').onclick=()=>{ci.value=Math.min(50,cl(ci.value)+1);u()};
+    $('#admCSave').onclick=()=>{const n=cl(ci.value);if(n===Math.round(COMM*100)){toast('No change to save');return}ADM.log.push({at:Date.now(),what:`Commission ${Math.round(COMM*100)}% → ${n}%`,why:'Applies to new bookings'});ADM.comm=n/100;COMM=n/100;COMM_PCT=n;saveAdm();toast(`Commission set to ${n}% · alumni will be emailed`);re()}}
   all('[data-remind]',b=>b.onclick=()=>toast(`Reminder sent to ${b.dataset.remind} to add a UPI ID`));
   const q=$('#admQ');if(q)q.oninput=()=>{S.adq=q.value;clearTimeout(admWire.t);admWire.t=setTimeout(()=>{re();const n=$('#admQ');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
   const q2=$('#admQ2');if(q2)q2.oninput=()=>{S.adq2=q2.value;S.adp=1;clearTimeout(admWire.t);admWire.t=setTimeout(()=>{re();const n=$('#admQ2');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
