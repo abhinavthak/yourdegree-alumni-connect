@@ -1936,6 +1936,29 @@ body.obx-on #app{padding:0}
   .dt2-av img{width:24px;height:24px;min-width:24px}.dt2-av em{height:24px;min-width:24px;font-size:10.5px}
   .dt2-n{font-size:15.5px}.dt2-c strong{font-size:22px}.dt2-c{font-size:13px}
 }
+
+/* who-you-can-talk-to tiles v3 · same language as Recommended cards */
+.dt2-grid{gap:16px}
+.dt3{display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid #ececee;border-radius:18px;padding:7px 7px 14px;box-shadow:0 1px 3px rgba(0,0,0,.03);transition:box-shadow .15s,transform .15s;cursor:pointer;min-width:0}
+.dt3:hover{box-shadow:0 8px 22px rgba(0,0,0,.07);transform:translateY(-2px)}
+.dt3-ph{position:relative;display:grid;place-items:center;height:132px;border-radius:12px;background:#f4f4f5}
+.dt3-ph>img{height:72px;max-width:96px;object-fit:contain;transition:transform .2s}
+.dt3:hover .dt3-ph>img{transform:scale(1.06)}
+.dt3-pc{position:absolute;left:8px;top:8px;background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;color:#1a202c;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.dt3-m{position:absolute;left:12px;right:12px;bottom:12px;height:4px;border-radius:2px;background:#fff;overflow:hidden}
+.dt3-m i{display:block;height:100%;background:#1a202c;border-radius:0 2px 2px 0}
+.dt3-b{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 7px 0}
+.dt3-t{min-width:0}
+.dt3-t b{display:block;font-size:16.5px;font-weight:600;color:#1a202c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt3-t small{display:block;font-size:13.5px;color:#4a5568;margin-top:2px}
+.dt3 .dt2-av img,.dt3 .dt2-av em{border-color:#fff}
+@media (max-width:860px){
+  .dt3{flex:none;width:160px;scroll-snap-align:start}
+  .dt3:hover{transform:none;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+  .dt3-ph{height:112px}.dt3-ph>img{height:60px}
+  .dt3-b{flex-direction:column;align-items:flex-start;gap:8px}
+  .dt3-t b{font-size:15.5px}
+}
 </style>
 </head>
 <body>
@@ -2183,11 +2206,10 @@ function distData(kind){
   return rows.map(r=>({k:r[0],n:r[1],img:r[2],L:A.filter(a=>(kind==='field'?a.field:a.course)===r[0])}))}
 function distBody(kind){
   const D=distData(kind),tot=A.length||1,live=D.filter(d=>d.L.length).sort((a,b)=>b.L.length-a.L.length),none=D.filter(d=>!d.L.length),mx=Math.max(1,...live.map(d=>d.L.length));
-  return `<div class="dt2-grid">${live.map((d,i)=>{const c=d.L.length,pc=Math.round(c/tot*100);return `<button class="dt2 ${i===0?'top':''}" data-dk="${kind}" data-dv="${esc(d.k)}" aria-label="${esc(d.n)}: ${c} alumni, ${pc}% of all. Show them">
-      <div class="dt2-h"><img src="${d.img}" alt=""><span class="dt2-av">${d.L.slice(0,3).map(a=>`<img src="${a.img}" alt="">`).join('')}${c>3?`<em>+${c-3}</em>`:''}</span></div>
-      <b class="dt2-n">${esc(d.n)}</b>
-      <span class="dt2-c"><strong>${c}</strong> ${c===1?'alum':'alumni'}<small>${pc}%</small></span>
-      <span class="dt2-m"><i style="width:${Math.max(6,c/mx*100)}%"></i></span></button>`}).join('')}</div>
+  return `<div class="dt2-grid">${live.map((d,i)=>{const c=d.L.length,pc=Math.round(c/tot*100);return `<button class="dt3" data-dk="${kind}" data-dv="${esc(d.k)}" aria-label="${esc(d.n)}: ${c} alumni, ${pc}% of all. Show them">
+      <span class="dt3-ph"><span class="dt3-pc">${pc}%</span><img src="${d.img}" alt=""><span class="dt3-m" title="${pc}% of all alumni"><i style="width:${Math.max(4,pc)}%"></i></span></span>
+      <span class="dt3-b"><span class="dt3-t"><b>${esc(d.n)}</b><small>${c} ${c===1?'alum':'alumni'}</small></span>
+      <span class="dt2-av">${d.L.slice(0,3).map(a=>`<img src="${a.img}" alt="">`).join('')}${c>3?`<em>+${c-3}</em>`:''}</span></span></button>`}).join('')}</div>
     ${none.length?`<div class="dt2-none"><span>Coming soon</span>${none.map(d=>`<em>${esc(d.n)}</em>`).join('')}</div>`:''}`}
 function Home(){
   const rec=filtered(blankF(),'').slice(0,8);
@@ -2241,7 +2263,7 @@ function Home(){
   document.querySelectorAll('.deg[data-course]').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.courses=[b.dataset.course];S.q='';location.hash='#/browse'});
   document.querySelectorAll('.deg[data-field]').forEach(b=>b.onclick=()=>{S.f=blankF();S.f.fields=[b.dataset.field];S.q='';location.hash='#/browse'});
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash='#/alumni/'+b.dataset.go);
-  {const wireD=()=>document.querySelectorAll('.dt2').forEach(b=>b.onclick=()=>{S.f=blankF();if(b.dataset.dk==='field')S.f.fields=[b.dataset.dv];else S.f.courses=[b.dataset.dv];S.q='';location.hash='#/browse'});
+  {const wireD=()=>document.querySelectorAll('.dt3').forEach(b=>b.onclick=()=>{S.f=blankF();if(b.dataset.dk==='field')S.f.fields=[b.dataset.dv];else S.f.courses=[b.dataset.dv];S.q='';location.hash='#/browse'});
    document.querySelectorAll('[data-dseg]').forEach(b=>b.onclick=()=>{S.dk=b.dataset.dseg;document.querySelectorAll('[data-dseg]').forEach(x=>x.classList.toggle('on',x===b));$('#distBody').innerHTML=distBody(S.dk);wireD()});
    wireD()}
   wireArrows();
