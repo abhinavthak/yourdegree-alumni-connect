@@ -2175,6 +2175,24 @@ input.adm-in{flex:0 1 360px}
 .adm-m .ax,.obx-faq .ax{position:absolute;right:16px;top:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;z-index:2;color:#1a202c}
 .adm-m .ax:hover,.obx-faq .ax:hover{background:#f2f2f3}.adm-m .ax svg,.obx-faq .ax svg{width:16px;height:16px}
 .adm-mh{padding-right:64px}
+
+  /* text alignment pass */
+  .adm-t{font-variant-numeric:tabular-nums}.adm-kpi>b,.adm-out .v,.st-t b{font-variant-numeric:tabular-nums}
+  .adm-t td{white-space:nowrap}.adm-t th,.adm-t td{padding-left:12px;padding-right:12px}.adm-t th:first-child,.adm-t td:first-child{padding-left:18px}.adm-t th:last-child,.adm-t td:last-child{padding-right:18px}.adm-t td small{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .adm-t.sm th,.adm-t.sm td{padding-left:0;padding-right:0}.adm-t.sm .r{padding-left:14px}.adm-t.sm th:first-child,.adm-t.sm td:first-child{padding-left:0}.adm-t.sm th:last-child,.adm-t.sm td:last-child{padding-right:0}.adm-t.sm td small{max-width:240px}
+  .adm-t td.r small{margin-left:auto}.adm-t th.r{text-align:right}
+  .adm-t td:last-child,.adm-t th:last-child{text-align:right}
+  .adm-out>div{grid-template-columns:120px 1fr 88px}.adm-card:has(>.adm-out){display:flex;flex-direction:column}.adm-card>.adm-out{flex:1;align-content:space-evenly}
+  .adm-out .v{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;white-space:nowrap}.adm-out .v small{display:inline;font-size:12.5px}
+  .adm-ch h2{white-space:nowrap}.adm-ch span{text-align:right}
+  .adm-att div{min-width:0}.adm-att em{white-space:nowrap}
+  .adm-kpi>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:860px){
+    .adm-ch{flex-direction:column;align-items:flex-start;gap:2px}.adm-ch span{text-align:left}
+    .adm-out>div{grid-template-columns:100px 1fr 78px;gap:10px}
+    .adm-kpi>span{white-space:normal}
+    .adm-t td small{max-width:170px}
+  }
 </style>
 </head>
 <body>
@@ -3630,7 +3648,7 @@ function admBk(){
     <div class="adm-pg"><span>Page ${pg} of ${pages}</span><div><button class="btn-line" data-pg="${pg-1}" ${pg<=1?'disabled':''}>Previous</button><button class="btn-line" data-pg="${pg+1}" ${pg>=pages?'disabled':''}>Next</button></div></div></div>`}
 function admPay(){
   const PO=admPayouts(),f=S.adpo||'review',L=PO.filter(p=>p.st===f),c=k=>PO.filter(p=>p.st===k),run=PO.filter(p=>p.st==='review');
-  const tot=k=>rupee(r2(c(k).reduce((n,p)=>n+p.net,0))),rt=rupee(r2(run.reduce((n,p)=>n+p.net,0)));
+  const tot=k=>rp2(r2(c(k).reduce((n,p)=>n+p.net,0))),rt=rp2(r2(run.reduce((n,p)=>n+p.net,0)));
   return `<div class="adm-kpis three">
       <div class="adm-kpi"><span>Waiting for approval</span><b>${rt}</b><small class="mu">${run.length} ${run.length===1?'payout':'payouts'} · prepared ${run[0]?'Mon '+admFmt(admMon(run[0].pay)):'–'}</small></div>
       <div class="adm-kpi"><span>On hold</span><b>${tot('hold')}</b><small class="mu">No UPI ID added yet</small></div>
