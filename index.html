@@ -813,7 +813,7 @@ footer.yf .wrap{padding-left:112px;padding-right:112px}
 .otpf .ulink{font-size:13px}
 .otpf .hint{font-size:12px;color:#a0a4ab}
 .pedit{margin-right:12px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;flex:none}
-.aerr{color:#b42318;font-size:13px;margin:8px 0 0}
+.aerr{color:#b42318;font-size:13px;margin:8px 0 0}.aerr[hidden]{display:none}.aph.bad,.ain.bad{border-color:#d92d20!important}#aEmErr{margin:-4px 0 12px}
 .otpw .aerr{margin:10px 0 -2px}
 .auth>.aerr{margin:-6px 0 12px}
 .anote{font-size:13px;color:var(--ink2);background:#f7f7f8;border-radius:8px;padding:10px 12px;margin:-2px 0 14px;line-height:18px}
@@ -4068,7 +4068,7 @@ function openAuth(o){
       body=`<h3>Log in or sign up</h3><p class="asub">${o.why?`Continue with your phone number ${o.why}`:'Enter your phone number to continue'}</p>
       <div class="aph"><span class="cc">🇮🇳 +91 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg></span>
         <input id="aPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Phone Number*" autocomplete="tel-national" value="${st.phone}"></div>
-      ${st.err?`<p class="aerr">${st.err}</p>`:''}
+      <p class="aerr" id="aPhErr"${st.err?'':' hidden'}>${st.err}</p>
       <button class="abtn" id="aNext">Get OTP</button>
       <p class="atc">We’ll send a 4-digit code. New here? We’ll create your free account. By continuing, I accept the <a>T&amp;C</a> and <a>Privacy Policy</a></p>`;
     } else if(st.step==='otp'){
@@ -4085,7 +4085,7 @@ function openAuth(o){
         <button role="radio" aria-checked="${st.role==='learner'}" class="${st.role==='learner'?'on':''}" data-role="learner"><b>I’m a learner</b><small>I want to talk to alumni</small></button>
         <button role="radio" aria-checked="${st.role==='alum'}" class="${st.role==='alum'?'on':''}" data-role="alum"><b>I’m an alum</b><small>I want to mentor learners</small></button></div>
       <input class="ain" id="aName" placeholder="Full Name*" autocomplete="name" value="${esc(st.name)}">
-      <input class="ain" id="aEmail" type="email" placeholder="Email*" autocomplete="email" value="${esc(st.email)}">
+      <input class="ain${st.eErr?' bad':''}" id="aEmail" type="email" placeholder="Email*" autocomplete="email" value="${esc(st.email)}"><p class="aerr" id="aEmErr"${st.eErr?'':' hidden'}>Enter a valid email, like name@example.com</p>
       <button class="abtn" id="aGo">Create account</button>`;
     }
     root.innerHTML=`<div class="scrim" id="scrim"><div class="modal auth" role="dialog" aria-label="Log in or sign up"><div class="grab"></div><button class="ax" id="ax" aria-label="Close">${I.x}</button>${body}</div></div>`;
@@ -4097,7 +4097,7 @@ function openAuth(o){
       const g=q('#aGo');if(g)g.disabled=!(st.name.trim().length>1&&okEmail());};
     q('#ax').onclick=close;
     q('#scrim').onclick=e=>{if(e.target.id==='scrim')close()};
-    const ph=q('#aPhone'); if(ph){ph.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);st.phone=e.target.value;st.err='';refresh()};ph.onkeydown=e=>{if(e.key==='Enter'&&okPhone())q('#aNext').click()};setTimeout(()=>ph.focus(),30)}
+    const ph=q('#aPhone'); if(ph){ph.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);st.phone=e.target.value;st.err=st.phone.length===10&&!okPhone()?'Enter a valid 10-digit mobile number. Indian mobile numbers start with 6, 7, 8 or 9.':'';const ex=q('#aPhErr');if(ex){ex.textContent=st.err;ex.hidden=!st.err}ph.parentNode.classList.toggle('bad',!!st.err);refresh()};ph.onkeydown=e=>{if(e.key==='Enter'&&okPhone())q('#aNext').click()};setTimeout(()=>ph.focus(),30)}
     const nx=q('#aNext'); if(nx) nx.onclick=()=>{st.step='otp';st.otp='';st.err='';tick();draw();const f=q('[data-o="0"]');if(f)f.focus()};
     const back=()=>{st.step='phone';st.otp='';st.err='';clearInterval(timer);draw()};
     const bk=q('#aBack'); if(bk) bk.onclick=back; const c=q('#chg'); if(c) c.onclick=back;
@@ -4115,7 +4115,7 @@ function openAuth(o){
       b.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(!t)return;e.preventDefault();t.split('').forEach((d,j)=>{if(boxes[j])boxes[j].value=d});st.otp=t;refresh();if(t.length===4)verify()};});
     root.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{st.role=b.dataset.role;draw()});
     const nm=q('#aName'); if(nm) nm.oninput=e=>{st.name=e.target.value;refresh()};
-    const em=q('#aEmail'); if(em) em.oninput=e=>{st.email=e.target.value.trim();refresh()};
+    const em=q('#aEmail'); if(em){em.oninput=e=>{st.email=e.target.value.trim();if(st.eErr&&okEmail()){st.eErr=false;em.classList.remove('bad');q('#aEmErr').hidden=true}refresh()};em.onblur=()=>{st.eErr=!!st.email&&!okEmail();em.classList.toggle('bad',st.eErr);q('#aEmErr').hidden=!st.eErr}}
     const go=q('#aGo'); if(go) go.onclick=()=>{
       const u={name:st.name.trim(),phone:st.phone,email:st.email,role:st.role};
       AUTH.accounts.push(u); done(u); syncAlumni();
